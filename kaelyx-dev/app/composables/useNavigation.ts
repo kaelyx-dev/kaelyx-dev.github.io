@@ -1,26 +1,46 @@
 import type { RouteRecordNormalized } from "vue-router"
-import type { NavigationMeta, NavigationNode } from '~~/shared/types/page-meta.types'
+import type { NavigationMeta, NavigationNode, NavigationTarget } from '~~/shared/types/page-meta.types'
 import { omit } from '@kaelyx/ts-kit/object/omit'
+
+/** Raw shape of a `navigation.entry.<name>` block from config. Every value arrives as a string. */
+interface ConfigNavigationEntry {
+    name?: string
+    path?: string
+    order?: string
+    header?: string
+    footer?: string
+    target?: string
+    external?: string
+}
+
 export const useNavigation = () => {
 
     const MAX_ORDER = Number.POSITIVE_INFINITY
 
     const routes = useRouter().getRoutes()
 
-    const getConfigNavigationEntries = () :NavigationNode[] => {
-        const entries = useKv().getFromPath('navigation.entry')
-        return Object.entries(entries ?? {}).map(([key, value]) => {
-            return {
-                name: value.name ?? key,
-                path: value.path ?? '',
-                order: value.order ?? MAX_ORDER,
-                header: value.header ?? false,
-                footer: value.footer ?? false,
-                target: value.target ?? '_self',
-                external: value.external ?? false
-            }
-        })
+    /** Config values are always strings, so booleans must be parsed explicitly. */
+    const _isTrue = (value?: string): boolean => value?.trim().toLowerCase() === 'true'
 
+    /**
+     * Returns navigation entries defined in config (`navigation.entry.*`).
+     *
+     * @param location Only return entries flagged for this location. Omit to return every entry.
+     */
+    const getConfigNavigationEntries = (location?: keyof NavigationMeta['visible']): NavigationNode[] => {
+        const entries = useKv().getFromPath<Record<string, ConfigNavigationEntry>>('navigation.entry')
+        return Object.entries(entries ?? {})
+            .filter(([, value]) => !location || _isTrue(value[location]))
+            .map(([key, value]) => {
+                const order = Number(value.order)
+                return {
+                    name: value.name ?? key,
+                    path: value.path ?? '',
+                    order: value.order && Number.isFinite(order) ? order : MAX_ORDER,
+                    target: (value.target as NavigationTarget | undefined) ?? '_self',
+                    external: _isTrue(value.external)
+                }
+            })
     }
 
     const _isVisible = (route: RouteRecordNormalized, location: keyof NavigationMeta['visible']): boolean => route.meta?.NavigationMeta?.visible[location] ?? false
@@ -34,7 +54,7 @@ export const useNavigation = () => {
     const _process = (routes: RouteRecordNormalized[], location: keyof NavigationMeta['visible']): NavigationNode[] => {
         return routes.filter(route => _isVisible(route, location))
                      .map(_mapToNavigationNode)
-                     .concat(getConfigNavigationEntries())
+                     .concat(getConfigNavigationEntries(location))
                      .sort(_sortByOrder)
     }
 

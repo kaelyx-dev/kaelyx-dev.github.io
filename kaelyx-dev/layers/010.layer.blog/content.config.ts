@@ -1,11 +1,12 @@
 import { defineContentConfig, defineCollection } from '@nuxt/content'
 import { z } from 'zod'
+import { rootSource } from '../005.layer.content/lib/source'
 
 export default defineContentConfig({
   collections: {
     blog: defineCollection({
       type: 'page',
-      source: 'blog/**/*.md',
+      source: rootSource('blog/**/*.md'),
       schema: z.object({
         date: z.date(),
         tags: z.array(z.string()).default([])
