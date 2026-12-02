@@ -1,0 +1,13 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// AppHeader: app/components/app/Header.
+@layer components {
+  .app-header {
+    @include container(wide);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: space('s');
+  }
+}

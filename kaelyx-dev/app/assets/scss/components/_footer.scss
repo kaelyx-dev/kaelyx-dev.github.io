@@ -1,0 +1,11 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// AppFooter: app/components/app/Footer.
+@layer components {
+  .app-footer {
+    @include container(wide);
+    padding-block: space('m');
+    color: theme.colour(text-muted);
+  }
+}

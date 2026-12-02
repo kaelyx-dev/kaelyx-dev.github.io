@@ -1,0 +1,15 @@
+@use '../tools' as *;
+
+@layer layout {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+  }
+
+  .layout__main {
+    flex: 1;
+    @include container(wide);
+    padding-block: space('l-2xl');
+  }
+}

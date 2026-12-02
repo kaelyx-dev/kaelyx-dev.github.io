@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from 'node:url'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/content', 
@@ -8,7 +10,11 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: 'native' }
   },
-  css: ['~/assets/scss/base.scss'],
+  css: ['~/assets/scss/main.scss'],
+  alias: {
+    // SCSS tools for any stylesheet or component: @use '@styles/tools' as *;
+    '@styles': fileURLToPath(new URL('./app/assets/scss', import.meta.url)),
+  },
   hooks: {
     // Only register components, not types or tests. Filters after scanning so it also covers
     // dirs added by modules (e.g. @nuxt/content's components/content/).

@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Every SCSS tool in one module. Nothing here emits CSS, so it is safe to use
+// from any stylesheet or component without duplicating output:
+//
+//   @use '@styles/tools' as *;
+//
+// Configure once, before anything else loads it, e.g. in global/_base.scss:
+//   @use '@styles/tools' with ($fluid-max: 1200px);
+//
+// The themes API is separate: @use '@themes/api' as theme;
+// ---------------------------------------------------------------------------
+
+@forward 'settings.defaults';
+// step-size/fluid-step are internal helpers, and both files define step-size.
+@forward 'typography' hide step-size, fluid-step;
+@forward 'spacing' hide step-size;
+@forward 'layout';
+@forward 'layers';

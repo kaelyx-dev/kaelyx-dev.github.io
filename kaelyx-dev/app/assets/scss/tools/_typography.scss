@@ -161,14 +161,3 @@ $font: (
         }
     }
 }
-
-
-// ---------------------------------------------------------------------------
-// Default Tag Styling
-// ---------------------------------------------------------------------------
-
-h1 { @include font-size('h1'); }
-h2 { @include font-size('h2'); }
-h3 { @include font-size('h3'); }
-h4 { @include font-size('h4'); }
-p,span { @include font-size('p2'); }

@@ -1,0 +1,22 @@
+@use 'sass:list';
+
+// ---------------------------------------------------------------------------
+// Cascade layer order, lowest priority first.
+//
+// `themes` is declared by modules/002.module.themes, whose stylesheet loads
+// first, so it always sits at the bottom. `components` comes after `prose`, so
+// a component placed inside Markdown keeps its own styles. A theme's `styles`
+// mixin is unlayered and overrides all of these.
+// ---------------------------------------------------------------------------
+
+$layers: (themes, reset, base, layout, prose, components) !default;
+
+/**
+ * Emits the `@layer a, b, c;` order statement.
+ * Include it at the top of every global entry stylesheet (app and layers).
+ * Whichever file loads first fixes the order, so repeating it is harmless
+ * and guards against the bundle loading the entries in a different order.
+ */
+@mixin layer-order($order: $layers) {
+  @layer #{list.join($order, (), comma)};
+}

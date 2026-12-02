@@ -1,0 +1,61 @@
+@use 'sass:map';
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+@use '@styles/global/order';
+
+@layer prose {
+  .prose {
+    @include font(body);
+
+    > :where(* + *) {
+      margin-block-start: space('m');
+    }
+
+    :where(h2, h3, h4) {
+      margin-block-start: space('xl');
+      line-height: 1.2;
+    }
+
+    :where(h2 + *, h3 + *, h4 + *) {
+      margin-block-start: space('s');
+    }
+
+    :where(p, ul, ol, blockquote) {
+      max-inline-size: map.get($container-widths, prose);
+    }
+
+    :where(ul, ol) {
+      padding-inline-start: space('l');
+    }
+
+    :where(li + li) {
+      margin-block-start: space('2xs');
+    }
+
+    :where(a) {
+      color: theme.colour(primary);
+      text-underline-offset: 0.2em;
+    }
+
+    :where(blockquote) {
+      padding-inline-start: space('m');
+      border-inline-start: 3px solid theme.colour(accent);
+      color: theme.colour(text-muted);
+    }
+
+    :where(code) {
+      font-size: 0.9em;
+    }
+
+    :where(pre) {
+      overflow-x: auto;
+      padding: space('m');
+      background: theme.colour(surface-raised);
+    }
+
+    :where(img, video) {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+  }
+}

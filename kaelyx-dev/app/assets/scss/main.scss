@@ -1,0 +1,17 @@
+// ---------------------------------------------------------------------------
+// Global stylesheet for the app, loaded once through nuxt.config `css`.
+//
+//   tools/       functions, mixins and settings only; never emits CSS
+//   global/      site-wide rules, each file wrapped in its cascade layer
+//   components/  one file per Vue component, mirroring app/components
+//
+// Styles live in .scss files, not in .vue <style> blocks. Feature styles sit
+// with their owner, e.g. prose in layers/005.layer.content.
+// ---------------------------------------------------------------------------
+
+@use 'global/order';
+@use 'global/reset';
+@use 'global/base';
+@use 'global/layout';
+@use 'global/frame';
+@use 'components';

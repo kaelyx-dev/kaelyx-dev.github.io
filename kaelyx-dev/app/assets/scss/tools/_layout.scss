@@ -1,0 +1,72 @@
+@use 'sass:map';
+@use 'spacing';
+
+// ---------------------------------------------------------------------------
+// Layout primitives. Mixins only; global/_layout.scss turns some of them into
+// classes, and components can include them directly.
+// ---------------------------------------------------------------------------
+
+$breakpoints: (
+  sm: 500px,
+  md: 768px,
+  lg: 1000px,
+  xl: 1280px,
+) !default;
+
+// Widths for container(). `prose` is a measure in characters for reading text.
+$container-widths: (
+  prose: 65ch,
+  content: 960px,
+  wide: 1280px,
+) !default;
+
+$container-gutter: 'm' !default;
+
+// Looks a token up in $map, or returns the value as-is (e.g. a raw length).
+@function -lookup($map, $key) {
+  @if map.has-key($map, $key) {
+    @return map.get($map, $key);
+  }
+  @return $key;
+}
+
+/**
+ * Min-width media query from a breakpoint token or a length.
+ * @example .nav { @include mq(md) { display: flex; } }
+ */
+@mixin mq($size) {
+  $width: -lookup($breakpoints, $size);
+
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+/**
+ * Centred, width-capped block with an inline gutter.
+ * @param $width A key of $container-widths, or a length.
+ */
+@mixin container($width: content, $gutter: $container-gutter) {
+  $max: -lookup($container-widths, $width);
+
+  inline-size: 100%;
+  max-inline-size: $max;
+  margin-inline: auto;
+  padding-inline: spacing.space($gutter);
+  box-sizing: border-box;
+}
+
+/** Vertical flow with consistent gaps between children. */
+@mixin stack($gap: 'm') {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.space($gap);
+}
+
+/** Wrapping horizontal group, e.g. tags or buttons. */
+@mixin cluster($gap: 's', $align: center) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: $align;
+  gap: spacing.space($gap);
+}

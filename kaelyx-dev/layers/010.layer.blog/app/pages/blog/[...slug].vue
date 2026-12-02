@@ -1,7 +1,7 @@
 <template>
   <article v-if="post">
     <h1>{{ post.title }}</h1>
-    <ContentRenderer :value="post" />
+    <ContentRenderer :value="post"/>
   </article>
 </template>
 

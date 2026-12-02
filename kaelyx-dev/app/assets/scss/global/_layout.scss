@@ -1,0 +1,17 @@
+@use '../tools' as *;
+
+@layer layout {
+  .container { @include container; }
+  .container--prose { @include container(prose); }
+  .container--wide { @include container(wide); }
+
+  .stack {
+    @include stack;
+    @include spaces(gap, 'gap-');
+  }
+
+  .cluster {
+    @include cluster;
+    @include spaces(gap, 'gap-');
+  }
+}

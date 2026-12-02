@@ -1,0 +1,9 @@
+@use '@styles/tools' as *;
+
+// PatternsNavList: app/components/patterns/NavList.
+@layer components {
+  .nav-list {
+    @include cluster('m');
+    list-style: none;
+  }
+}

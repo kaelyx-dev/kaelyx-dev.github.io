@@ -1,0 +1,9 @@
+@use '@styles/tools' as *;
+
+// BaseText: app/components/base/Text. Font modifiers, e.g. .base-text--font-title.
+@layer components {
+  .base-text {
+    @include fonts;
+    @include font-sizes;
+  }
+}
