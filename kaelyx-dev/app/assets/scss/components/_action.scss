@@ -1,17 +1,32 @@
+@use '@themes/api' as theme;
 @use '@styles/tools' as *;
+
+@mixin define-action-type($type, $background: null, $color: null){
+  &--#{$type} {
+    background-color: var(--action--#{$type}-background, $background);
+    color: var(--action--#{$type}-color, $color);
+
+    @content;
+  }
+}
 
 // BaseAction: app/components/base/Action. Renders a link or a button.
 @layer components {
-  .base-action {
+  .action {
+
     color: inherit;
     text-decoration: none;
-  }
-
-  // Reset native button chrome so both variants start the same.
-  button.base-action {
     font: inherit;
     background: none;
     border: 0;
     cursor: pointer;
+
+    @include define-action-type('text', transparent, theme.role(text));
+    @include define-action-type('link', theme.role(link,contrast), theme.role(link));
+    
+    @include define-action-type('primary', theme.role(primary), theme.role(primary, contrast));
+    @include define-action-type('secondary', theme.role(secondary), theme.role(secondary, contrast));
+    @include define-action-type('tertiary', theme.role(tertiary), theme.role(tertiary, contrast));
+    @include define-action-type('accent', theme.role(accent), theme.role(accent, contrast));
   }
 }

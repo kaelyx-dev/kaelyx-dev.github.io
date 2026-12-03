@@ -25,6 +25,9 @@ $-default-colours: null;
 
     @if meta.type-of($value) == 'map' {
       @include -emit($category, $value, $name);
+    } @else if $category == tokens.$custom-category {
+      // Pass-through: the name is used as given, with no category or prefix.
+      --#{$name}: #{$value};
     } @else {
       #{functions.prop($category, $name)}: #{$value};
     }
@@ -253,7 +256,15 @@ $-default-colours: null;
 //       primary: #7b9cff,                                 // shorthand
 //       accent: (base: #fbbf24, contrast: #000),          // explicit parts
 //     ),
+//     custom: (
+//       action--primary-background: theme.role(accent),  // -> --action--primary-background
+//       card: (radius: 4px),                              // -> --card-radius
+//     ),
 //   ), $scheme: dark);
+//
+// `custom` is a pass-through for any other custom property, such as a component
+// variable. Names are emitted as given, without the category or $prefix, and
+// values are evaluated as Sass, so API calls need no #{} interpolation.
 //
 // $default: true  -> also applies to plain :root (exactly one theme should do this).
 // $scheme         -> sets `color-scheme` so native controls/scrollbars match.

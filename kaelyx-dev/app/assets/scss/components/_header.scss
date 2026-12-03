@@ -3,11 +3,11 @@
 
 // AppHeader: app/components/app/Header.
 @layer components {
-  .app-header {
+
+  header {
+    color: theme.colour(text-muted);
     @include container(wide);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: space('s');
+    padding-block: space('m');
   }
+
 }

@@ -1,6 +1,5 @@
+import type { ActionType } from '~~/shared/types/global.types'
 import type { NavigationTarget } from '~~/shared/types/page-meta.types'
-
-export type ActionType = 'text' | 'link' | 'primary' | 'secondary' | 'tertiary'
 
 interface BaseActionProps {
     type?: ActionType

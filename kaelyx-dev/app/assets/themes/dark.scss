@@ -1,3 +1,5 @@
+@use '@themes/api' as theme;
+
 $tokens: (
   colour: (
     background: #121216,
@@ -15,5 +17,8 @@ $tokens: (
     success: #4ade80,
     warning: #fb923c,
     danger: #f87171,
+  ),
+  custom: (
+    action--primary-background: theme.role(primary),
   ),
 );

@@ -1,5 +1,9 @@
 $categories: (colour,) !default;
 
+// Pass-through category in a theme's $tokens: names are emitted as plain custom
+// properties (e.g. `action--background` -> `--action--background`).
+$custom-category: custom !default;
+
 $separator: '-' !default;
 
 $prefix: null !default;
