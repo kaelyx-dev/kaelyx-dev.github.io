@@ -7,6 +7,10 @@
         {
             "name": "Content",
             "path": "./kaelyx-dev/content"
+        },
+        {
+            "name": "Docs",
+            "path": "./docs"
         }
     ],
     "settings": {}
