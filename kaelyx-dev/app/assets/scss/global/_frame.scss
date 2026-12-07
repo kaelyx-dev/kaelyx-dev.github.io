@@ -10,6 +10,7 @@
   .layout__main {
     flex: 1;
     @include container(wide);
+    @include stack('l');
     padding-block: space('xs-s');
   }
 }

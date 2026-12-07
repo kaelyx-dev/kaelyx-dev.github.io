@@ -1,0 +1,27 @@
+@use '@styles/tools' as *;
+
+// BaseRow: layers/000.layer.base/app/components/base/Row. Lays its children out in a row that wraps.
+// Each child starts at the width of its content, wraps to a new line when there is not enough
+// space, and grows to share any space left on its line. Pairs with a fluid BaseSection.
+@layer components {
+  .base-row {
+    @include cluster('m', stretch);
+    @include spaces(gap, 'gap-');
+
+    > * {
+      flex: 1 1 auto;
+    }
+
+    &--start {
+      align-items: flex-start;
+    }
+
+    &--center {
+      align-items: center;
+    }
+
+    &--end {
+      align-items: flex-end;
+    }
+  }
+}

@@ -1,6 +1,28 @@
 import { defineNuxtConfig } from 'nuxt/config'
 import path from 'node:path'
-import type { DevBuildInfo } from './shared/types/dev-info.types'
+import { execFileSync } from 'node:child_process'
+import type { DevBuildInfo, DevGitInfo } from './shared/types/dev-info.types'
+
+const readGitInfo = (cwd: string): DevGitInfo => {
+  const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  try {
+    return {
+      branch: git('branch', '--show-current') || '(detached)',
+      commit: git('rev-parse', '--short', 'HEAD'),
+      dirty: git('status', '--porcelain') !== '',
+    }
+  } catch {
+    return { branch: '', commit: '', dirty: false }
+  }
+}
+
+const formatCompatibilityDate = (value: unknown): string => {
+  if (!value) return ''
+  if (typeof value === 'string') return value
+  const entries = value as Record<string, string>
+  if (Object.keys(entries).length === 1 && entries.default) return entries.default
+  return Object.entries(entries).map(([key, date]) => `${key}: ${date}`).join(', ')
+}
 
 export default defineNuxtConfig({
   runtimeConfig: {
@@ -10,6 +32,9 @@ export default defineNuxtConfig({
         localModules: [],
         layers: [],
         devLayers: [],
+        versions: { nuxt: '', node: '' },
+        compatibilityDate: '',
+        git: { branch: '', commit: '', dirty: false },
       } as DevBuildInfo,
     },
   },
@@ -33,12 +58,19 @@ export default defineNuxtConfig({
         const info: DevBuildInfo = {
           modules: named
             .filter(m => !isLocal(m.entryPath))
-            .map(m => m.meta.name!),
+            .map(m => {
+              const name = m.meta.name!
+              const version = m.meta.version ?? (name.startsWith('nuxt:') ? nuxt._version : '')
+              return { name, version }
+            }),
           localModules: named
             .filter(m => isLocal(m.entryPath))
             .map(m => ({ name: m.meta.name!, path: toRelative(m.entryPath!) })),
           layers: layerDirs.filter(dir => !dir.startsWith('layers_dev/')),
           devLayers: layerDirs.filter(dir => dir.startsWith('layers_dev/')),
+          versions: { nuxt: nuxt._version, node: process.version },
+          compatibilityDate: formatCompatibilityDate(nuxt.options.compatibilityDate),
+          git: readGitInfo(rootDir),
         }
 
         nuxt.options.runtimeConfig.public.devInfo = info

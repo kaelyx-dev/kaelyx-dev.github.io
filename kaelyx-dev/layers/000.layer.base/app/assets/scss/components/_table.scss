@@ -1,0 +1,37 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+@layer components {
+    table {
+        // Collapse removes the default border-spacing gaps between cells, so row backgrounds are unbroken.
+        border-collapse: collapse;
+
+        th,
+        td {
+            vertical-align: middle;
+        }
+
+        th {
+            --table-header-text-align: left;
+            text-align: var(--table-header-text-align);
+        }
+        thead {
+            --table-header-bottom-padding: #{space('2xs-xs')};
+            th {
+                padding-block-end: var(--table-header-bottom-padding);
+            }
+        }
+        tbody {
+            --table-row-vertical-space: #{space('2xs-xs')};
+
+            > tr > th,
+            > tr > td {
+                padding-block: calc(var(--table-row-vertical-space) / 2);
+            }
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--table-row-stripe-background, #{theme.colour(surface-sunken)});
+        }
+    }
+}

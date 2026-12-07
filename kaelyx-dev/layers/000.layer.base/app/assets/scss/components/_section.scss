@@ -1,0 +1,28 @@
+@use '@styles/tools' as *;
+
+// BaseSection: layers/000.layer.base/app/components/base/Section. Padded section with a slot.
+// Fluid by default: sized by its content, so several can share a wrapping row. The width modifiers
+// turn it into a full-width container with its content centred and capped.
+@layer components {
+  .base-section {
+    @include stack('m');
+    @include spaces(gap, 'gap-');
+
+    padding: space('3xs-xs');
+
+    border: 1px solid black;
+    border-radius: space('2xs-xs');
+
+    &--prose {
+      @include container(prose);
+    }
+
+    &--content {
+      @include container(content);
+    }
+
+    &--wide {
+      @include container(wide);
+    }
+  }
+}

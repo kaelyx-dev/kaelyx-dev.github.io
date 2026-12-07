@@ -1,80 +1,95 @@
 <template>
-  <div>
-    <div>
-      Current Theme: {{ labelOf(theme) }} ({{ theme }})
-    </div>
-    <div>
-      Preference: {{ preference === 'system' ? 'System' : labelOf(preference) }}
-    </div>
+  <!-- Single root, so the page keeps its own vertical rhythm; main's stack gap does not reach inside it -->
+  <div class="stack stack--gap-l">
+    <BaseRow>
+      <BaseSection>
+        Current
+        <div>
+          Current Theme: {{ labelOf(theme) }} ({{ theme }})
+        </div>
+        <div>
+          Preference: {{ preference === 'system' ? 'System' : labelOf(preference) }}
+        </div>
+      </BaseSection>
 
-    <table>
-      <thead>
-        <tr>
-          <th>System</th>
-          <th>Theme</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Light</td>
-          <td>{{ labelOf(system.light) }} ({{ system.light }})</td>
-        </tr>
-        <tr>
-          <td>Dark</td>
-          <td>{{ labelOf(system.dark) }} ({{ system.dark }})</td>
-        </tr>
-      </tbody>
-    </table>
-    <div v-if="!system.follow">
-      Following the OS colour scheme is disabled in the themes config.
-    </div>
+      <BaseSection>
+        System Themes
+        <table>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Theme</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Light</td>
+              <td>{{ labelOf(system.light) }} ({{ system.light }})</td>
+            </tr>
+            <tr>
+              <td>Dark</td>
+              <td>{{ labelOf(system.dark) }} ({{ system.dark }})</td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-if="!system.follow">
+          Following the OS colour scheme is disabled in the themes config.
+        </div>
+      </BaseSection>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Theme</th>
-          <th>Name</th>
-          <th>Scheme</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in themes" :key="item.name">
-          <td>{{ item.label }}</td>
-          <td>{{ item.name }}</td>
-          <td>{{ item.scheme }}</td>
-        </tr>
-      </tbody>
-    </table>
+      <BaseSection>
+        Available Themes
+        <table>
+          <thead>
+            <tr>
+              <th>Theme</th>
+              <th>Name</th>
+              <th>Scheme</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in themes" :key="item.name">
+              <td>{{ item.label }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.scheme }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </BaseSection>
 
-    <div>
-      <label for="theme-switcher">Theme Switcher</label>
-      <select id="theme-switcher" :value="preference" @change="onChange">
-        <option value="system">
-          System ({{ labelOf(system.light) }} / {{ labelOf(system.dark) }})
-        </option>
-        <option v-for="item in themes" :key="item.name" :value="item.name">
-          {{ item.label }}
-        </option>
-      </select>
-    </div>
-
-    <!-- The same switcher as a BaseDropdown, to try it outside the navbar -->
-    <BaseDropdown :label="`Theme: ${preference === 'system' ? 'System' : labelOf(preference)}`" inline>
-      <template #default="{ close }">
-        <ul>
-          <li>
-            <BaseAction :action="() => { setTheme('system'); close() }">
+      <BaseSection>
+        Switchers
+        <div>
+          <label for="theme-switcher">Theme Switcher</label>
+          <select id="theme-switcher" :value="preference" @change="onChange">
+            <option value="system">
               System ({{ labelOf(system.light) }} / {{ labelOf(system.dark) }})
-            </BaseAction>
-          </li>
-          <li v-for="item in themes" :key="item.name">
-            <BaseAction :action="() => { setTheme(item.name); close() }">
+            </option>
+            <option v-for="item in themes" :key="item.name" :value="item.name">
               {{ item.label }}
-            </BaseAction>
-          </li>
-        </ul>
-      </template>
-    </BaseDropdown>
+            </option>
+          </select>
+        </div>
+
+        <!-- The same switcher as a BaseDropdown, to try it outside the navbar -->
+        <BaseDropdown :label="`Theme: ${preference === 'system' ? 'System' : labelOf(preference)}`" inline>
+          <template #default="{ close }">
+            <ul>
+              <li>
+                <BaseAction :action="() => { setTheme('system'); close() }">
+                  System ({{ labelOf(system.light) }} / {{ labelOf(system.dark) }})
+                </BaseAction>
+              </li>
+              <li v-for="item in themes" :key="item.name">
+                <BaseAction :action="() => { setTheme(item.name); close() }">
+                  {{ item.label }}
+                </BaseAction>
+              </li>
+            </ul>
+          </template>
+        </BaseDropdown>
+      </BaseSection>
+    </BaseRow>
   </div>
 </template>
 
