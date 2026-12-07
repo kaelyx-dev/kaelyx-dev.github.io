@@ -11,7 +11,6 @@
 // ---------------------------------------------------------------------------
 
 @forward 'settings.defaults';
-// step-size/fluid-step are internal helpers, and both files define step-size.
 @forward 'typography' hide step-size, fluid-step;
 @forward 'spacing' hide step-size;
 @forward 'layout';

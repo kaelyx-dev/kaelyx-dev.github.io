@@ -3,7 +3,7 @@
 
 // AppFooter: app/components/app/Footer.
 @layer components {
-  footer {
+  .app-footer {
     @include container(wide);
     padding-block: space('m');
     color: theme.colour(text-muted);

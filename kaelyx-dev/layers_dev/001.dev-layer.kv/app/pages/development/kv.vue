@@ -20,7 +20,7 @@
 <script lang="ts" setup>
 
 definePageMeta({
-  name: 'KV Tools',
+  name: 'KeyValue Module',
   NavigationMeta: {
     order: 0,
     parent: 'Dev'

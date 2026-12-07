@@ -1,0 +1,84 @@
+<template>
+  <div>
+    <div>
+      Current Theme: {{ labelOf(theme) }} ({{ theme }})
+    </div>
+    <div>
+      Preference: {{ preference === 'system' ? 'System' : labelOf(preference) }}
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>Theme</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Light</td>
+          <td>{{ labelOf(system.light) }} ({{ system.light }})</td>
+        </tr>
+        <tr>
+          <td>Dark</td>
+          <td>{{ labelOf(system.dark) }} ({{ system.dark }})</td>
+        </tr>
+      </tbody>
+    </table>
+    <div v-if="!system.follow">
+      Following the OS colour scheme is disabled in the themes config.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Theme</th>
+          <th>Name</th>
+          <th>Scheme</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="item in themes" :key="item.name">
+          <td>{{ item.label }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.scheme }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div>
+      <label for="theme-switcher">Theme Switcher</label>
+      <select id="theme-switcher" :value="preference" @change="onChange">
+        <option value="system">
+          System ({{ labelOf(system.light) }} / {{ labelOf(system.dark) }})
+        </option>
+        <option v-for="item in themes" :key="item.name" :value="item.name">
+          {{ item.label }}
+        </option>
+      </select>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+
+definePageMeta({
+  name: 'Themes Module',
+  NavigationMeta: {
+    order: 0,
+    parent: 'Dev'
+  }
+})
+
+const { theme, preference, system, setTheme, listThemes, getTheme } = useTheme()
+const themes = listThemes()
+
+/** Display label for a theme name, falling back to the raw name. */
+const labelOf = (name: ThemeName) => getTheme(name)?.label ?? name
+
+/** Applies the selected preference; `theme` is read-only, so it must go through setTheme. */
+const onChange = (event: Event) => {
+  setTheme((event.target as HTMLSelectElement).value as ThemePreference)
+}
+
+</script>

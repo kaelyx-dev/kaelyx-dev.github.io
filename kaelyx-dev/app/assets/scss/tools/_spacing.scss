@@ -12,7 +12,7 @@
 // Base spacing unit at each end of the range. Every token is a multiple of it.
 $space-base: (
     min: 16px,
-    max: 20px,
+    max: 24px,
 ) !default;
 
 @function step-size($multiplier, $end) {

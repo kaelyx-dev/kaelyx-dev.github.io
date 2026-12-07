@@ -1,5 +1,5 @@
 <template>
-  <footer>
+  <footer class="app-footer">
     Footer
   </footer>
 </template>

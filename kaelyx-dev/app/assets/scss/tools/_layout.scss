@@ -1,17 +1,11 @@
 @use 'sass:map';
+@use 'sass:string';
 @use 'spacing';
 
 // ---------------------------------------------------------------------------
 // Layout primitives. Mixins only; global/_layout.scss turns some of them into
 // classes, and components can include them directly.
 // ---------------------------------------------------------------------------
-
-$breakpoints: (
-  sm: 500px,
-  md: 768px,
-  lg: 1000px,
-  xl: 1280px,
-) !default;
 
 // Widths for container(). `prose` is a measure in characters for reading text.
 $container-widths: (
@@ -31,29 +25,20 @@ $container-gutter: 'm' !default;
 }
 
 /**
- * Min-width media query from a breakpoint token or a length.
- * @example .nav { @include mq(md) { display: flex; } }
- */
-@mixin mq($size) {
-  $width: -lookup($breakpoints, $size);
-
-  @media (min-width: $width) {
-    @content;
-  }
-}
-
-/**
- * Centred, width-capped block with an inline gutter.
- * @param $width A key of $container-widths, or a length.
+ * Full-width block whose content is centred and capped at $width.
+ * The inline padding is the larger of the gutter and half the spare space, so
+ * backgrounds and borders reach the viewport edges while content lines up
+ * across every element that uses the same $width. No inner wrapper is needed.
+ * @param $width A key of $container-widths, or a length. Caps the content box.
+ * @param $gutter A space token; the minimum inline padding on narrow screens.
  */
 @mixin container($width: content, $gutter: $container-gutter) {
   $max: -lookup($container-widths, $width);
+  $min-gutter: spacing.space($gutter);
 
-  inline-size: 100%;
-  max-inline-size: $max;
-  margin-inline: auto;
-  padding-inline: spacing.space($gutter);
   box-sizing: border-box;
+  inline-size: 100%;
+  padding-inline: string.unquote('max(#{$min-gutter}, (100% - #{$max}) / 2)');
 }
 
 /** Vertical flow with consistent gaps between children. */
@@ -69,4 +54,132 @@ $container-gutter: 'm' !default;
   flex-wrap: wrap;
   align-items: $align;
   gap: spacing.space($gap);
+}
+
+/**
+ * Equal-width columns: as many as fit, each at least $min wide.
+ * Drops to a single column when the container is narrower than $min.
+ * @param $min Smallest column width. Override with --grid-min.
+ * @param $gap A space token.
+ * @example .cards { @include grid(18rem); }
+ */
+@mixin grid($min: 16rem, $gap: 'm') {
+  --grid-min: #{$min};
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min), 100%), 1fr));
+  gap: spacing.space($gap);
+}
+
+/**
+ * All children in one row, or all stacked, with no partial wrap in between.
+ * Switches when the container is narrower than $threshold.
+ * @param $threshold Container width at which the row stacks. Override with
+ *   --switcher-threshold.
+ * @param $gap A space token.
+ * @param $limit Optional. With more than this many children, always stack.
+ * @example .stats { @include switcher(40rem, 'l', 4); }
+ */
+@mixin switcher($threshold: 30rem, $gap: 'm', $limit: null) {
+  --switcher-threshold: #{$threshold};
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.space($gap);
+
+  > * {
+    flex-grow: 1;
+    // Large positive basis (one per row) when narrow; negative, so ignored,
+    // when wide.
+    flex-basis: calc((var(--switcher-threshold) - 100%) * 999);
+  }
+
+  @if $limit {
+    > :nth-last-child(n + #{$limit + 1}),
+    > :nth-last-child(n + #{$limit + 1}) ~ * {
+      flex-basis: 100%;
+    }
+  }
+}
+
+/**
+ * Two children: a sidebar at a set width and content that fills the rest.
+ * They stack when the content would be narrower than $content-min.
+ * @param $side-width Preferred sidebar width. Override with --sidebar-width.
+ * @param $content-min Narrowest the content may get, as a share of the
+ *   container. Override with --sidebar-content-min.
+ * @param $gap A space token.
+ * @param $side start = first child is the sidebar; end = last child is.
+ * @example .article { @include with-sidebar(18rem, 60%, 'l', end); }
+ */
+@mixin with-sidebar($side-width: 20rem, $content-min: 50%, $gap: 'm', $side: start) {
+  --sidebar-width: #{$side-width};
+  --sidebar-content-min: #{$content-min};
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.space($gap);
+
+  @include with-sidebar-side($side);
+}
+
+/**
+ * Child rules for with-sidebar(). Sets every property on both children, so it
+ * can be included again to swap sides, e.g. in a modifier class.
+ * @param $side start or end; which child is the sidebar.
+ */
+@mixin with-sidebar-side($side: start) {
+  $sidebar: ':first-child';
+  $content: ':last-child';
+
+  @if $side == end {
+    $sidebar: ':last-child';
+    $content: ':first-child';
+  }
+
+  > #{$sidebar} {
+    flex-grow: 1;
+    flex-basis: var(--sidebar-width);
+    min-inline-size: auto;
+  }
+
+  > #{$content} {
+    flex-grow: 999;
+    flex-basis: 0;
+    min-inline-size: var(--sidebar-content-min);
+  }
+}
+
+/**
+ * Makes an element a size container, so cq() inside it can respond to its
+ * width.
+ * @param $name Optional container name, to target from deeper descendants.
+ */
+@mixin cq-container($name: null) {
+  container-type: inline-size;
+
+  @if $name {
+    container-name: $name;
+  }
+}
+
+/**
+ * Container query: applies @content when the nearest (or named) container is
+ * at least $min-width wide. Use it only where intrinsic layout is not enough,
+ * e.g. swapping a nav for a menu button.
+ * @param $min-width A length, ideally rem or ch.
+ * @param $name Optional container name from cq-container().
+ * @example .app-header { @include cq-container(header); }
+ *   .nav-list { @include cq(40rem, header) { display: flex; } }
+ */
+@mixin cq($min-width, $name: null) {
+  @if $name {
+    @container #{$name} (min-width: #{$min-width}) {
+      @content;
+    }
+  } @else {
+    @container (min-width: #{$min-width}) {
+      @content;
+    }
+  }
 }
