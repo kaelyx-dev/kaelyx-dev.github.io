@@ -1,7 +1,12 @@
 <template>
     <header class="app-header">
-        {{ useKv().get('site.name') }}
-        <PatternsNavList :items="navigation.getHeaderRoutes()" :opens-on="navigation.getOpensOn()" />
+        <BaseRow justify="between">
+            <BaseColumn justify="start" gap="xs">
+                <BaseText component="h2" :text="useKv().get('site.name')" />
+                <PatternsNavList :items="navigation.getHeaderRoutes()" :opens-on="navigation.getOpensOn()" />
+            </BaseColumn>
+            Placeholder Theme Control
+        </BaseRow>
     </header>
 </template>
 

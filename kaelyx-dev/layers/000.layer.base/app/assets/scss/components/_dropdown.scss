@@ -1,4 +1,5 @@
 @use '@styles/tools' as *;
+@use '@themes/api' as theme;
 
 @layer components {
   .dropdown {
@@ -13,18 +14,43 @@
     border: 0;
     cursor: pointer;
   }
+
   .dropdown__panel {
+    --dropdown-pad: #{space('s')};
+    --dropdown-panel-offset: #{space('s')};
+
     position: absolute;
-    inset-block-start: 100%;
-    inset-inline-start: 0;
+    // Opens below the trigger, leaving a gap the size of the offset
+    inset-block-start: calc(100% + var(--dropdown-panel-offset));
+    // Shifts the panel back by its own padding, so its text lines up with the trigger text
+    inset-inline-start: calc(-1 * var(--dropdown-pad));
     z-index: 10;
+
     min-inline-size: max-content;
-    padding-block-start: space('s');
+    padding: var(--dropdown-pad);
+    background-color: theme.colour(surface-sunken);
+  }
+
+  // Fills the gap above the panel, so hover mode stays open while the mouse moves from the trigger
+  .dropdown__panel::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: var(--dropdown-panel-offset);
   }
 
   .dropdown--inline > .dropdown__panel {
     position: static;
     min-inline-size: 0;
+    // Static panels cannot use inset, so negative and positive margins do the same jobs
+    margin-inline: calc(-1 * var(--dropdown-pad));
+    margin-block-start: var(--dropdown-panel-offset);
+  }
+
+  // Inline panels sit inside the root's box, so they need no bridge
+  .dropdown--inline > .dropdown__panel::before {
+    content: none;
   }
 
   .dropdown--collapsible:not(.dropdown--open) > .dropdown__panel {

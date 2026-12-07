@@ -7,4 +7,17 @@ export interface RowProps {
     align?: 'stretch' | 'start' | 'center' | 'end'
     /** Space token for the gap between items, in both directions. Defaults to `m`. */
     gap?: SpaceToken
+    /**
+     * How items share the space left on each line. Defaults to `stretch`, where items grow to fill it.
+     * Any other value stops items growing and distributes the space instead. The gap still applies as
+     * the minimum space between items.
+     * - `start`, `center`, `end`: pack items at that point on the line.
+     * - `between`: first and last items touch the edges, equal space between the rest.
+     * - `around`: equal space on each side of every item (half-size space at the edges).
+     * - `evenly`: equal space between items and at the edges.
+     */
+    justify?: RowJustify
 }
+
+/** Values for the `justify` prop of BaseRow. */
+export type RowJustify = 'stretch' | 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'

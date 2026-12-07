@@ -23,5 +23,26 @@
     &--end {
       align-items: flex-end;
     }
+
+    // Justify modifiers: children keep their content width so the spare space on each line can be
+    // distributed. The default (no modifier) lets children grow to fill the line instead.
+    $justify: (
+      'start': flex-start,
+      'center': center,
+      'end': flex-end,
+      'between': space-between,
+      'around': space-around,
+      'evenly': space-evenly,
+    );
+
+    @each $name, $value in $justify {
+      &--justify-#{$name} {
+        justify-content: $value;
+
+        > * {
+          flex-grow: 0;
+        }
+      }
+    }
   }
 }

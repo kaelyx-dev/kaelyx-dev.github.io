@@ -1,0 +1,42 @@
+@use '@styles/tools' as *;
+
+// BaseColumn: layers/000.layer.base/app/components/base/Column. Stacks its children vertically with a
+// gap between them. Children are full width by default. Pairs with BaseRow for nested layouts.
+@layer components {
+  .base-column {
+    @include stack('m');
+    @include spaces(gap, 'gap-');
+
+    &--start {
+      align-items: flex-start;
+    }
+
+    &--center {
+      align-items: center;
+    }
+
+    &--end {
+      align-items: flex-end;
+    }
+
+    // Justify modifiers: distribute spare height in the column. `stretch` makes children grow to
+    // fill it; the default (no modifier) packs children at the top.
+    &--justify-stretch > * {
+      flex-grow: 1;
+    }
+
+    $justify: (
+      'center': center,
+      'end': flex-end,
+      'between': space-between,
+      'around': space-around,
+      'evenly': space-evenly,
+    );
+
+    @each $name, $value in $justify {
+      &--justify-#{$name} {
+        justify-content: $value;
+      }
+    }
+  }
+}

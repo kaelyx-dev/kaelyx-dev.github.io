@@ -1,4 +1,4 @@
 export interface TextProps {
-    component: HTMLTextTags
-    text: string
+    component?: HTMLTextTags
+    text?: string
 }
