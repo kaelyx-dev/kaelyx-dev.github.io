@@ -57,6 +57,24 @@
         </option>
       </select>
     </div>
+
+    <!-- The same switcher as a BaseDropdown, to try it outside the navbar -->
+    <BaseDropdown :label="`Theme: ${preference === 'system' ? 'System' : labelOf(preference)}`" inline>
+      <template #default="{ close }">
+        <ul>
+          <li>
+            <BaseAction :action="() => { setTheme('system'); close() }">
+              System ({{ labelOf(system.light) }} / {{ labelOf(system.dark) }})
+            </BaseAction>
+          </li>
+          <li v-for="item in themes" :key="item.name">
+            <BaseAction :action="() => { setTheme(item.name); close() }">
+              {{ item.label }}
+            </BaseAction>
+          </li>
+        </ul>
+      </template>
+    </BaseDropdown>
   </div>
 </template>
 

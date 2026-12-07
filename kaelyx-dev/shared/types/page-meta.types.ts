@@ -1,6 +1,6 @@
 import 'nuxt/app'
 import 'vue-router'
-import type { ActionType, NavigationTarget } from '../../layers/000.layer.base/shared/types/global.types'
+import type { ActionType, NavigationTarget, OpensOn } from '../../layers/000.layer.base/shared/types/global.types'
 import type { IconName } from '#icons'
 
 export interface NavigationMeta {
@@ -17,7 +17,7 @@ export interface NavigationMeta {
 }
 
 export type NavigationLocation = keyof NonNullable<NavigationMeta['visible']>
-export type NavigationOpensOn = 'hover' | 'click' | 'both'
+export type NavigationOpensOn = OpensOn
 
 export interface NavigationSource extends Omit<NavigationMeta, 'visible'> {
     id: string

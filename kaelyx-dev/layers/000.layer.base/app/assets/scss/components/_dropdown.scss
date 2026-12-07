@@ -1,0 +1,33 @@
+@use '@styles/tools' as *;
+
+@layer components {
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown__trigger {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .dropdown__panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    z-index: 10;
+    min-inline-size: max-content;
+    padding-block-start: space('s');
+  }
+
+  .dropdown--inline > .dropdown__panel {
+    position: static;
+    min-inline-size: 0;
+  }
+
+  .dropdown--collapsible:not(.dropdown--open) > .dropdown__panel {
+    display: none;
+  }
+}
