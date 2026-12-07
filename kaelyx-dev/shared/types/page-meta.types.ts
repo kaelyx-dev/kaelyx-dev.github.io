@@ -13,6 +13,7 @@ export interface NavigationMeta {
     visible: {
         header?: boolean
         footer?: boolean
+        dev?: boolean
     }    
 }
 
@@ -25,13 +26,13 @@ export interface NavigationNode extends Omit<NavigationMeta, 'visible'> {
 
 declare module 'nuxt/app' {
     interface PageMeta {
-        NavigationMeta: NavigationMeta
+        NavigationMeta?: NavigationMeta
     }
 }
 
 declare module 'vue-router' {
     interface RouteMeta {
-        NavigationMeta: NavigationMeta
+        NavigationMeta?: NavigationMeta
     }
 }
 

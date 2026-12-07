@@ -3,12 +3,10 @@ import type { NavigationMeta, NavigationNode, NavigationTarget } from '~~/shared
 import { omit } from '@kaelyx/ts-kit/object/omit'
 
 /** Raw shape of a `navigation.entry.<name>` block from config. Every value arrives as a string. */
-interface ConfigNavigationEntry {
+interface ConfigNavigationEntry extends Partial<Record<keyof NavigationMeta['visible'], string>> {
     name?: string
     path?: string
     order?: string
-    header?: string
-    footer?: string
     target?: string
     external?: string
 }
@@ -61,6 +59,8 @@ export const useNavigation = () => {
     return {
         getHeaderRoutes: (): NavigationNode[] => _process(routes, 'header'),
         getFooterRoutes: (): NavigationNode[] => _process(routes, 'footer'),
+        getDevRoutes: (): NavigationNode[] => _process(routes, 'dev'),
+        getRoutes: (name: keyof NavigationMeta['visible']): NavigationNode[] => _process(routes, name),
         getConfigNavigationEntries
     }
 }

@@ -20,4 +20,5 @@ const props = withDefaults(defineProps<NavListProps>(), {
 const handleActiveNavItemClick = (item: any) => {
     
 };
+
 </script>

@@ -1,6 +1,6 @@
 <template>
     <header>
-        Header
+        {{ useKv().get('site.name') }}
         <PatternsNavList :items="useNavigation().getHeaderRoutes()" />
     </header>
 </template>

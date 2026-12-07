@@ -5,7 +5,6 @@
 </template>
 
 <script lang="ts" setup>
-import { definePage } from 'vue-router/experimental';
 
 definePageMeta({
   name: 'About',
