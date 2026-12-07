@@ -24,10 +24,8 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: 'native' }
   },
+  // The @styles alias comes from layers/000.layer.base
   css: ['~/assets/scss/main.scss'],
-  alias: {
-    '@styles': fileURLToPath(new URL('./app/assets/scss', import.meta.url)),
-  },
   hooks: {
     'components:extend'(components) {
       const nonComponent = /\.(type|test|spec)\.ts$/

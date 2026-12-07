@@ -1,5 +1,5 @@
 @use '@themes/api' as theme;
-@use '../tools' as *;
+@use '@styles/tools' as *;
 
 // Element defaults and the root custom properties the tools read from.
 @layer base {

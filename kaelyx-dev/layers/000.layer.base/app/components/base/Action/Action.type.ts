@@ -1,5 +1,4 @@
-import type { ActionType } from '~~/shared/types/global.types'
-import type { NavigationTarget } from '~~/shared/types/page-meta.types'
+import type { ActionType, NavigationTarget } from '../../../../shared/types/global.types'
 
 interface BaseActionProps {
     type?: ActionType

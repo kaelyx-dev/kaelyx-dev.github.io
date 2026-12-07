@@ -1,5 +1,6 @@
 import type { RouteRecordNormalized } from 'vue-router'
-import type { NavigationLocation, NavigationNode, NavigationOpensOn, NavigationSource, NavigationTarget } from '~~/shared/types/page-meta.types'
+import type { NavigationTarget } from '~~/layers/000.layer.base/shared/types/global.types'
+import type { NavigationLocation, NavigationNode, NavigationOpensOn, NavigationSource } from '~~/shared/types/page-meta.types'
 import { buildNavigationTree, NAVIGATION_LOCATIONS, NAVIGATION_OPENS_ON } from '~~/shared/utils/navigation'
 
 /** Raw shape of a `navigation.entry.<name>` block from config. Every value arrives as a string. */

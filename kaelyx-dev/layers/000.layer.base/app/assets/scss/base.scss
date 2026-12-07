@@ -1,0 +1,15 @@
+// ---------------------------------------------------------------------------
+// Base layer stylesheet, loaded once through the layer's nuxt.config `css`.
+//
+//   tools/       functions, mixins and settings only; never emits CSS
+//   global/      cascade order, reset and element defaults
+//   components/  one file per base component, mirroring app/components/base
+//
+// Other layers and the root app reach the tools through the @styles alias.
+// ---------------------------------------------------------------------------
+
+@use 'global/order';
+@use 'global/reset';
+@use 'global/base';
+@use 'components/action';
+@use 'components/text';

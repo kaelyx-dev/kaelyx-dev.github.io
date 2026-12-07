@@ -1,9 +1,7 @@
 import 'nuxt/app'
 import 'vue-router'
-import type { ActionType } from './global.types'
+import type { ActionType, NavigationTarget } from '../../layers/000.layer.base/shared/types/global.types'
 import type { IconName } from '#icons'
-
-export type NavigationTarget = '_blank' | '_self' | '_parent' | '_top'
 
 export interface NavigationMeta {
     order?: number

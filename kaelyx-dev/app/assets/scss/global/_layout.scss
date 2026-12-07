@@ -1,4 +1,4 @@
-@use '../tools' as *;
+@use '@styles/tools' as *;
 
 @layer layout {
   .container { @include container; }

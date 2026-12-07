@@ -2,10 +2,9 @@
 // Component styles, one file per Vue component, named after it (NavList -> _nav-list.scss).
 // Each file wraps its rules in `@layer components` and styles one BEM block
 // named after the component's Nuxt name, e.g. AppHeader -> .app-header.
+// Base component styles (action, text) live in layers/000.layer.base.
 // ---------------------------------------------------------------------------
 
-@use 'action';
-@use 'text';
 @use 'nav-list';
 @use 'header';
 @use 'footer';
