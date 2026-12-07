@@ -7,7 +7,7 @@
             <BaseDropdown
                 v-if="hasChildren(item)"
                 as="li"
-                class="nav-list__item nav-list__item--has-children"
+                :class="['nav-list__item', 'nav-list__item--has-children', { 'nav-list__item--active': isActive(item) }]"
                 :open="isOpen(item)"
                 :opens-on="mode"
                 :inline="props.level > 0"
@@ -23,10 +23,15 @@
                     <BaseText component="span" :text="item.name" />
                 </template>
 
-                <PatternsNavList :items="childItems(item)" :level="props.level + 1" :opens-on="props.opensOn" />
+                <PatternsNavList
+                    :items="childItems(item)"
+                    :level="props.level + 1"
+                    :opens-on="props.opensOn"
+                    :active-exclude="props.activeExclude"
+                />
             </BaseDropdown>
 
-            <li v-else class="nav-list__item">
+            <li v-else :class="['nav-list__item', { 'nav-list__item--active': isActive(item) }]">
                 <BaseAction v-if="item.path" :type="item.type" :href="item.path" :target="item.target" :external="item.external">
                     <BaseText component="span" :text="item.name" />
                 </BaseAction>
@@ -37,6 +42,7 @@
 
 <script lang="ts" setup>
 import type { NavListProps } from './NavList.type'
+import { isNavigationNodeActive } from '~~/shared/utils/navigation'
 
 /**
  * Renders navigation nodes as a list. Items with children become a BaseDropdown, which handles opening,
@@ -46,10 +52,20 @@ import type { NavListProps } from './NavList.type'
 const props = withDefaults(defineProps<NavListProps>(), {
     items: () => [],
     level: 0,
-    opensOn: 'click'
+    opensOn: 'click',
+    activeExclude: () => []
 })
 
 const mode = useOpensOn(() => props.opensOn)
+
+const route = useRoute()
+
+/**
+ * True when the item, or anything in its sub-menu, is the current page. Follows the route rather than
+ * clicks, so it also works on first load, with back and forward, and is left alone by external links.
+ */
+const isActive = (item: NavigationNode) =>
+    !props.activeExclude.includes(item.id) && isNavigationNodeActive(item, route.path)
 
 const hasChildren = (item: NavigationNode) => item.children.length > 0
 

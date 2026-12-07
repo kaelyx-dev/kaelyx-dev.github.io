@@ -9,4 +9,9 @@ export interface NavListProps {
      * Defaults to 'click'.
      */
     opensOn?: NavigationOpensOn
+    /**
+     * IDs of items that never get the `nav-list__item--active` modifier. Only the listed item is affected:
+     * its parent is still marked active when the current page is inside it. Passed down to child lists.
+     */
+    activeExclude?: string[]
 }
