@@ -11,7 +11,7 @@
 
   // The current page, or a parent of it. Only the item's own link or toggle is styled, not its sub-menu.
   .nav-list__item--active > :is(.action, .dropdown__trigger) {
-    color: theme.colour(text);
+    color: theme.colour(text-sunken);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;

@@ -6,6 +6,5 @@ export default defineNuxtConfig({
         prerender: {
             routes: ['/feed.xml', '/feed']
         }
-    },
-    extends: ['~~/layers/005.layer.content']
+    }
 })

@@ -43,7 +43,7 @@ export default defineNuxtConfig({
     (_options, nuxt) => {
       nuxt.hook('modules:done', () => {
         const rootDir = nuxt.options.rootDir
-        const toRelative = (dir: string) => path.relative(rootDir, dir).replace(/\\/g, '/') || '.'
+        const toRelative = (dir: string) => path.relative(rootDir, dir).replace(/\\/g, '/') || '(root)'
 
         const layerDirs = nuxt.options._layers.map(layer => toRelative(layer.config.rootDir ?? layer.cwd))
 
