@@ -1,5 +1,6 @@
 <template>
-  <NavList :items="devRoutes" />
+  Dev Homepage
+  <NavList :items="useNavigation().getChildren()" />
 </template>
 
 <script lang="ts" setup>
@@ -15,7 +16,5 @@ definePageMeta({
     }
   }
 })
-
-const devRoutes = useNavigation().getDevRoutes()
 
 </script>

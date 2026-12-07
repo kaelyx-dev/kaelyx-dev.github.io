@@ -1,9 +1,51 @@
+@use '@themes/api' as theme;
 @use '@styles/tools' as *;
 
-// PatternsNavList: app/components/patterns/NavList.
 @layer components {
   .nav-list {
     @include cluster('m');
     list-style: none;
+  }
+  .nav-list--level-1,
+  .nav-list--level-1 .nav-list {
+    @include stack('s');
+    align-items: flex-start;
+  }
+
+  .nav-list--level-1 .nav-list {
+
+  }
+
+  .nav-list__item--has-children {
+    position: relative;
+  }
+
+  .nav-list--enhanced > .nav-list__item--has-children {
+    > .nav-list {
+      display: none;
+    }
+
+    &.nav-list__item--open > .nav-list {
+      display: flex;
+    }
+
+    > .nav-list--level-1 {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-start: 0;
+      z-index: 10;
+      min-inline-size: max-content;
+      padding-top: space('s');
+    }
+  }
+
+  // Looks like the links beside it
+  .nav-list__toggle {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
   }
 }

@@ -1,6 +1,19 @@
 <template>
   <div>
-    Hello I am the kv page
+    <table>
+      <thead>
+        <tr>
+          <th>Key</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(value, key) in useKv().kv.value" :key="key">
+          <td>{{ key }}</td>
+          <td>{{ value }}</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
@@ -10,11 +23,8 @@ definePageMeta({
   name: 'KV Tools',
   NavigationMeta: {
     order: 0,
-    visible: {
-      dev: true
-    }
+    parent: 'Dev'
   }
 })
-
 
 </script>

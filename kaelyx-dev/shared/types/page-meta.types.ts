@@ -10,18 +10,29 @@ export interface NavigationMeta {
     label?: string
     type?: ActionType
     icon?: IconName
-    visible: {
+
+    parent?: string
+    visible?: {
         header?: boolean
         footer?: boolean
-        dev?: boolean
-    }    
+    }
 }
 
-export interface NavigationNode extends Omit<NavigationMeta, 'visible'> {
+export type NavigationLocation = keyof NonNullable<NavigationMeta['visible']>
+export type NavigationOpensOn = 'hover' | 'click' | 'both'
+
+export interface NavigationSource extends Omit<NavigationMeta, 'visible'> {
+    id: string
     name: string
-    path: string
+    path?: string
     target?: NavigationTarget
     external?: boolean
+    visible: Partial<Record<NavigationLocation, boolean>>
+}
+
+/** A navigation node as rendered for one location, with its children. */
+export interface NavigationNode extends Omit<NavigationSource, 'visible'> {
+    children: NavigationNode[]
 }
 
 declare module 'nuxt/app' {
