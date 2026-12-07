@@ -1,8 +1,6 @@
 @use '@styles/tools' as *;
-
+@use '@themes/api' as theme;
 // BaseSection: layers/000.layer.base/app/components/base/Section. Padded section with a slot.
-// Fluid by default: sized by its content, so several can share a wrapping row. The width modifiers
-// turn it into a full-width container with its content centred and capped.
 @layer components {
   .base-section {
     @include stack('m');
@@ -10,7 +8,7 @@
 
     padding: space('3xs-xs');
 
-    border: 1px solid black;
+    border: 1px solid theme.colour(text);
     border-radius: space('2xs-xs');
 
     &--prose {

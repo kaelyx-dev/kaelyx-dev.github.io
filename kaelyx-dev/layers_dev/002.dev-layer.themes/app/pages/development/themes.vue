@@ -90,6 +90,31 @@
         </BaseDropdown>
       </BaseSection>
     </BaseRow>
+
+    <BaseRow>
+      <BaseSection>
+        Colour Tokens
+        <div>
+          {{ colourTokenCount }} tokens available through
+          <code>theme.colour(name)</code>, shown for {{ labelOf(theme) }}.
+        </div>
+        <table class="dev-themes__tokens">
+          <tbody v-for="group in colourTokenGroups" :key="group.name">
+            <tr>
+              <th colspan="2">
+                {{ group.name }}{{ group.role ? ' (role)' : '' }}
+              </th>
+            </tr>
+            <tr v-for="token in group.tokens" :key="token.property">
+              <td class="dev-themes__swatch-cell">
+                <span class="dev-themes__swatch" :style="{ backgroundColor: `var(${token.property})` }" />
+              </td>
+              <td><code>theme.colour({{ token.name }})</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </BaseSection>
+    </BaseRow>
   </div>
 </template>
 
@@ -105,6 +130,7 @@ definePageMeta({
 
 const { theme, preference, system, setTheme, listThemes, getTheme } = useTheme()
 const themes = listThemes()
+const { groups: colourTokenGroups, count: colourTokenCount } = useColourTokens()
 
 /** Display label for a theme name, falling back to the raw name. */
 const labelOf = (name: ThemeName) => getTheme(name)?.label ?? name

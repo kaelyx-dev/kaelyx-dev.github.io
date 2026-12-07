@@ -9,8 +9,18 @@ import { fileURLToPath } from 'node:url'
  *
  * Layers that use it should say so with `extends: ['~~/layers/000.layer.base']`.
  */
+const BASE_CSS = fileURLToPath(new URL('./app/assets/scss/base.scss', import.meta.url))
+
 export default defineNuxtConfig({
-    css: [fileURLToPath(new URL('./app/assets/scss/base.scss', import.meta.url))],
+    css: [BASE_CSS],
+    modules: [
+        (_options, nuxt) => { // Ensure base.scss is first in the CSS array
+            nuxt.hook('modules:done', () => {
+                const index = nuxt.options.css.indexOf(BASE_CSS)
+                if (index > 0) nuxt.options.css.unshift(...nuxt.options.css.splice(index, 1))
+            })
+        },
+    ],
     alias: {
         // SCSS tools and globals, e.g. @use '@styles/tools' as *;
         '@styles': fileURLToPath(new URL('./app/assets/scss', import.meta.url)),
