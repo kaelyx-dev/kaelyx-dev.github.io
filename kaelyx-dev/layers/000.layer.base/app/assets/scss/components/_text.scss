@@ -5,5 +5,10 @@
   .base-text {
     @include fonts;
     @include font-sizes;
+
+    // Set by the colour prop; --base-text-colour holds a theme var() or a hex value.
+    &--coloured {
+      color: var(--base-text-colour);
+    }
   }
 }

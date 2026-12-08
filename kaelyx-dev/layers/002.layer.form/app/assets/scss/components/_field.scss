@@ -1,0 +1,88 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// FormField: layers/002.layer.form/app/components/form/Field. Label, hint and error around a control.
+// .field__control is the shared look for text-like controls (FormInput, FormSelect).
+@layer components {
+  .field {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    > :where(* + *) {
+      margin-block-start: space('3xs');
+    }
+
+    &__label {
+      display: block;
+      padding: 0;
+    }
+
+    // Visually hidden, but still read by screen readers
+    &__label--hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    // The hidden label must not push the control down
+    &__label--hidden + * {
+      margin-block-start: 0;
+    }
+
+    &__required {
+      color: theme.role(danger, text);
+    }
+
+    &__hint,
+    &__error {
+      margin-block-end: 0;
+      @include font-size('p3');
+    }
+
+    &__hint {
+      color: theme.colour(text-muted);
+    }
+
+    &__error {
+      color: theme.role(danger, text);
+    }
+
+    &__control {
+      box-sizing: border-box;
+      inline-size: 100%;
+      padding: space('3xs') space('2xs');
+      color: inherit;
+      font: inherit;
+      background-color: theme.colour(surface-sunken);
+      border: 1px solid theme.colour(border);
+      border-radius: 0;
+      // The reset trims text to cap height and baseline. Controls clip their content, so that cuts off
+      // descenders and accents; use the full line box instead.
+      text-box-trim: none;
+
+      &::placeholder {
+        color: theme.colour(text-subtle);
+        opacity: 1;
+      }
+
+      &:focus-visible {
+        outline: 2px solid theme.role(primary);
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    }
+
+    &--invalid &__control {
+      border-color: theme.role(danger);
+    }
+  }
+}

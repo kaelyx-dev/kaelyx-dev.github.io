@@ -1,0 +1,56 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// FormChipGroup: layers/002.layer.form/app/components/form/ChipGroup. Checkboxes shown as toggle chips.
+@layer components {
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space('3xs');
+
+    &__chip {
+      // Keeps the hidden checkbox inside the chip, so focusing it does not scroll the page
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: space('3xs') space('2xs');
+      background-color: theme.colour(surface-sunken);
+      border: 1px solid theme.colour(border);
+      border-radius: 999px;
+      cursor: pointer;
+
+      &:hover {
+        border-color: theme.colour(border-strong);
+      }
+
+      &:has(:checked) {
+        color: theme.role(primary, contrast);
+        background-color: theme.role(primary);
+        border-color: theme.role(primary);
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid theme.role(primary);
+        outline-offset: 2px;
+      }
+    }
+
+    // Visually hidden, but still focusable and read by screen readers
+    &__input {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    // A disabled fieldset turns off every chip, so both cases look the same
+    &__chip--disabled,
+    .field--disabled & .chip-group__chip {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}

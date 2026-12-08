@@ -1,0 +1,19 @@
+@use '@themes/api' as theme;
+
+// FormSelect: layers/002.layer.form/app/components/form/Select. A native select, using .field__control.
+@layer components {
+  .select {
+    cursor: pointer;
+
+    // Placeholder option still showing, so match the input placeholder colour
+    &--empty {
+      color: theme.colour(text-subtle);
+    }
+
+    // Options use the normal text colour, even while the placeholder shows
+    option {
+      color: theme.colour(text);
+      text-box-trim: none;
+    }
+  }
+}

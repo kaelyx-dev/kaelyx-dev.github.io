@@ -1,0 +1,42 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// FormCheckboxGroup: layers/002.layer.form/app/components/form/CheckboxGroup. Checkboxes in a fieldset.
+@layer components {
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: space('3xs');
+
+    &--inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: space('s');
+    }
+
+    &__option {
+      display: inline-flex;
+      align-items: center;
+      gap: space('2xs');
+      cursor: pointer;
+    }
+
+    &__input {
+      margin: 0;
+      accent-color: theme.role(primary);
+      cursor: inherit;
+
+      &:focus-visible {
+        outline: 2px solid theme.role(primary);
+        outline-offset: 2px;
+      }
+    }
+
+    // A disabled fieldset turns off every option, so both cases look the same
+    &__option--disabled,
+    .field--disabled & .checkbox-group__option {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}

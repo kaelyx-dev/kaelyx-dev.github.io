@@ -1,4 +1,5 @@
 import type { ThemeRole } from '#themes'
+import type { Prettify } from '@kaelyx/ts-kit'
 
 export type FontStyle = 'title' | 'body'
 export type HeaderFontSize = 'h1' | 'h2' | 'h3'
@@ -14,6 +15,10 @@ export type ThemeTextColour = 'text' | 'text-muted' | 'text-subtle'
 export type ThemeBorderColour = 'border' | 'border-subtle' | 'border-strong'
 export type ThemeNeutralColour = ThemeSurfaceColour | ThemeTextColour | ThemeBorderColour
 export type ThemeColour = ThemeBaseColour | ThemeNeutralColour | ThemeRoleColour
+
+export type HexColour = `#${string}`
+
+export type Colour = Prettify<ThemeColour | HexColour>
 
 export type SpaceScale = ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl']
 export type SpaceToken = SpaceScale[number]
