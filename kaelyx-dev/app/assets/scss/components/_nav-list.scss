@@ -5,13 +5,13 @@
 // hides and places the sub-menu; see layers/000.layer.base/app/assets/scss/components/_dropdown.scss.
 @layer components {
   .nav-list {
-    @include cluster('m');
+    @include cluster('s-l');
     list-style: none;
   }
 
   // The current page, or a parent of it. Only the item's own link or toggle is styled, not its sub-menu.
   .nav-list__item--active > :is(.action, .dropdown__trigger) {
-    color: theme.colour(text-sunken);
+    color: theme.colour(primary);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
