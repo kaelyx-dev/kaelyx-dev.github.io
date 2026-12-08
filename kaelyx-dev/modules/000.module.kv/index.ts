@@ -1,5 +1,6 @@
-import { defineNuxtModule, addTemplate, addTypeTemplate, addImports, createResolver } from '@nuxt/kit'
+import { defineNuxtModule, addTemplate, addTypeTemplate, addImports, createResolver, updateTemplates, useLogger } from '@nuxt/kit'
 import { readFile, readdir } from 'node:fs/promises'
+import { watch, type FSWatcher } from 'node:fs'
 import { resolve } from 'pathe'
 import { parseConf } from './runtime/parse'
 
@@ -15,47 +16,63 @@ declare module '@nuxt/schema' {
   }
 }
 
+const TEMPLATE_FILENAME = 'kv-defaults.mjs'
+
 export default defineNuxtModule<KvOptions>({
   meta: { name: 'kv', configKey: 'kv' },
   async setup(_merged, nuxt) {
     const { resolve: r } = createResolver(import.meta.url)
-    const kv: Record<string, unknown> = {}
+    const logger = useLogger('kv')
 
-    const load = async (path: string) => {
-      Object.assign(kv, parseConf(await readFile(path, 'utf8')))
-      nuxt.options.watch.push(path) // restart dev server when a .conf changes
+    // Directories and extra files that feed the store, collected on each load so the dev watcher knows what to watch
+    const watchedDirs = new Set<string>()
+    const watchedFiles = new Set<string>()
+
+    /**
+     * Builds the full key/value store from every source, lowest priority first.
+     * Called once at setup and again in dev whenever a .conf file changes.
+     */
+    const loadKv = async () => {
+      const kv: Record<string, unknown> = {}
+
+      const load = async (path: string) => {
+        watchedFiles.add(path)
+        const contents = await readFile(path, 'utf8').catch(() => null)
+        if (contents !== null) Object.assign(kv, parseConf(contents))
+      }
+
+      // Every config/*.conf in a directory, alphabetically so later files win predictably
+      const loadConfigDir = async (dir: string) => {
+        const configDir = resolve(dir, 'config')
+        watchedDirs.add(configDir)
+        const entries = await readdir(configDir, { withFileTypes: true }).catch(() => [])
+        const files = entries.filter(e => e.isFile() && e.name.endsWith('.conf')).map(e => e.name).sort()
+        for (const file of files) Object.assign(kv, parseConf(await readFile(resolve(configDir, file), 'utf8')))
+      }
+
+      // Module's own config/ provides the lowest-priority defaults
+      await loadConfigDir(r('.'))
+
+      // _layers[0] is the root project, so walk from the deepest layer up and let the root win
+      for (const layer of [...nuxt.options._layers].reverse()) {
+        const root = layer.config.rootDir ?? layer.cwd
+        if (root) await loadConfigDir(root)
+        const opts = layer.config.kv as KvOptions | undefined
+        if (!opts) continue
+        if (root) for (const file of opts.files ?? []) await load(resolve(root, file))
+        Object.assign(kv, opts.values)
+      }
+
+      return kv
     }
 
-    // Every config/*.conf in a directory, alphabetically so later files win predictably
-    const loadConfigDir = async (dir: string) => {
-      const configDir = resolve(dir, 'config')
-      const entries = await readdir(configDir, { withFileTypes: true }).catch(() => [])
-      const files = entries.filter(e => e.isFile() && e.name.endsWith('.conf')).map(e => e.name).sort()
-      for (const file of files) await load(resolve(configDir, file))
-      nuxt.options.watch.push(configDir) // so chokidar picks up .conf files added later
-    }
-
-    // Module's own config/ provides the lowest-priority defaults
-    await loadConfigDir(r('.'))
-
-    // _layers[0] is the root project, so walk from the deepest layer up and let the root win
-    for (const layer of [...nuxt.options._layers].reverse()) {
-      const root = layer.config.rootDir ?? layer.cwd
-      if (root) await loadConfigDir(root)
-      const opts = layer.config.kv as KvOptions | undefined
-      if (!opts) continue
-      for (const file of opts.files ?? []) await load(resolve(root, file))
-      Object.assign(kv, opts.values)
-    }
-
-    // String watch entries only match exact paths, so catch new/removed .conf files by pattern
-    nuxt.options.watch.push(/(^|\/)config\/[^/]+\.conf$/)
+    let kv = await loadKv()
 
     // Give other modules a chance to contribute once they've all been set up
     nuxt.hook('modules:done', () => nuxt.callHook('kv:extend', kv))
 
     addTemplate({
-      filename: 'kv-defaults.mjs',
+      filename: TEMPLATE_FILENAME,
       getContents: () => `export default ${JSON.stringify(kv, null, 2)}`,
     })
     addTypeTemplate({
@@ -69,5 +86,52 @@ export default defineNuxtModule<KvOptions>({
       { name: 'LIST_DELIMITER', from: r('./runtime/useKv') },
       { name: 'parseConf', from: r('./runtime/parse') },
     ])
+
+    if (nuxt.options.dev && !nuxt.options._prepare) watchConfig()
+
+    /**
+     * Watches every config directory and extra .conf file. On a change the store is rebuilt and only the
+     * kv-defaults template is regenerated, which Vite pushes to the client as an HMR update (handled in
+     * runtime/useKv.ts) rather than restarting the dev server.
+     */
+    function watchConfig() {
+      const watchers: FSWatcher[] = []
+      let timer: ReturnType<typeof setTimeout> | undefined
+
+      const reload = () => {
+        // fs.watch often fires several events for one save, wait for them to settle
+        clearTimeout(timer)
+        timer = setTimeout(async () => {
+          try {
+            kv = await loadKv()
+            await nuxt.callHook('kv:extend', kv)
+            await updateTemplates({ filter: t => t.filename === TEMPLATE_FILENAME })
+            logger.info('Config reloaded')
+          }
+          catch (error) {
+            logger.error('Could not reload config', error)
+          }
+        }, 100)
+      }
+
+      const add = (path: string, isDir: boolean) => {
+        try {
+          watchers.push(watch(path, (_event, file) => {
+            if (!isDir || file?.toString().endsWith('.conf')) reload()
+          }))
+        }
+        catch {
+          // the path does not exist (for example a layer with no config/ directory), so there is nothing to watch
+        }
+      }
+
+      for (const dir of watchedDirs) add(dir, true)
+      for (const file of watchedFiles) add(file, false)
+
+      nuxt.hook('close', () => {
+        clearTimeout(timer)
+        for (const watcher of watchers) watcher.close()
+      })
+    }
   },
 })

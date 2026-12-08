@@ -1,5 +1,4 @@
 <template>
-  home page
   <ContentBlock slug="welcome" tag="section" />
 </template>
 
