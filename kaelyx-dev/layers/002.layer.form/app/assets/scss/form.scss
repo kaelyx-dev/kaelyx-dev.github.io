@@ -1,0 +1,9 @@
+// ---------------------------------------------------------------------------
+// Form layer stylesheet, loaded once through the layer's nuxt.config `css`.
+//
+//   components/  one file per form component, mirroring app/components/form
+//
+// Form styles go in the `components` cascade layer.
+// ---------------------------------------------------------------------------
+
+@use '@styles/global/order';
