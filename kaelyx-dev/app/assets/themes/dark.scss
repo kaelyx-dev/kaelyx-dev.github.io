@@ -17,8 +17,11 @@ $tokens: (
     success: #4ade80,
     warning: #fb923c,
     danger: #f87171,
-  ),
-  custom: (
-    action--primary-background: theme.role(primary),
-  ),
+  )
 );
+
+@mixin styles {
+  .action {
+    background-color: theme.colour(background);
+  }
+}
