@@ -9,6 +9,7 @@ export default defineContentConfig({
       source: rootSource('blog/**/*.md'),
       schema: z.object({
         date: z.date(),
+        category: z.string().optional(),
         tags: z.array(z.string()).default([])
       })
     })

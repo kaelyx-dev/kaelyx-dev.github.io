@@ -6,6 +6,8 @@
   :root {
     @include font-size-properties;
     @include space-properties;
+    
+    scrollbar-gutter: stable;
   }
 
   body {

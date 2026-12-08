@@ -35,12 +35,14 @@ export interface NavigationNode extends Omit<NavigationSource, 'visible'> {
 
 declare module 'nuxt/app' {
     interface PageMeta {
+        title?: string
         NavigationMeta?: NavigationMeta
     }
 }
 
 declare module 'vue-router' {
     interface RouteMeta {
+        title?: string
         NavigationMeta?: NavigationMeta
     }
 }
