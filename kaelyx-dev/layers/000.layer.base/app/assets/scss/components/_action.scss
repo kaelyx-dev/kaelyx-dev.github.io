@@ -21,6 +21,16 @@
     border: 0;
     cursor: pointer;
 
+    &--has-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--action-icon-gap, space('3xs'));
+    }
+
+    &__icon {
+      flex-shrink: 0;
+    }
+
     @include define-action-type('text', transparent, theme.role(text));
     @include define-action-type('link', theme.role(link,contrast), theme.role(link));
     

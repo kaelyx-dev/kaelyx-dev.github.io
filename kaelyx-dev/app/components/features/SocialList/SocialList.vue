@@ -1,14 +1,11 @@
 <template>
-  <section>
-    <ul>
+    <ul class="social-list">
         <li v-for="item in getItems" :key="item.label">
-            <BaseAction type="link" :href="item.href" :target="props.target">
-                <Icon v-if="props.display.showIcons" :name="item.icon as IconName" />
+            <BaseAction type="link" :icon="item.icon as IconName" :href="item.href" :target="props.target">
                 <span v-if="props.display.showLabels">{{ item.label }}</span>
             </BaseAction>
         </li>
     </ul>
-  </section>
 </template>
 
 <script lang="ts" setup>

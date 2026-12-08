@@ -1,7 +1,9 @@
 <template>
   <footer class="app-footer">
-    <p v-if="useKv().getBool('site.copyright.visible')">{{ copyrightText }}</p>
-    <SocialList />
+    <BaseRow justify="between">
+      <p v-if="useKv().getBool('site.copyright.visible')">{{ copyrightText }}</p>
+      <SocialList />
+    </BaseRow>
   </footer>
 </template>
 
