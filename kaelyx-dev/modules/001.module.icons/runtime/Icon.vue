@@ -18,11 +18,6 @@ import type { PropType } from 'vue'
 import type { IconName } from '#icons'
 import { useIcon } from './useIcon'
 
-// SSR renders viewBox as "viewbox": Vue lowercases a component root's attributes when merging fallthrough
-// attrs. Harmless, as the HTML parser restores the casing on <svg> elements before Vue hydrates.
-
-// runtime props with a PropType cast: the SFC compiler can't follow a type-only
-// defineProps<{ name: IconName }>() into the generated #icons module
 const props = defineProps({
   name: { type: String as PropType<IconName>, required: true },
   size: { type: [String, Number], default: '1em' },

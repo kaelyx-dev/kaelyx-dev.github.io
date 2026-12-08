@@ -24,6 +24,8 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: 'native' }
   },
+  // Keep icon names as written (GitHub.svg -> github, not git-hub) so they match the names used in config
+  icons: { splitCamelCase: false },
   // The @styles alias comes from layers/000.layer.base
   css: ['~/assets/scss/main.scss'],
   hooks: {
