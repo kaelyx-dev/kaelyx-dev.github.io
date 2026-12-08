@@ -1,5 +1,6 @@
 <template>
   <ContentBlock slug="welcome" tag="section" />
+  <FeaturesSocialList />
 </template>
 
 <script lang="ts" setup>
