@@ -55,14 +55,12 @@
     &__control {
       box-sizing: border-box;
       inline-size: 100%;
-      padding: space('3xs') space('2xs');
+      padding: space('4xs') space('4xs');
       color: inherit;
       font: inherit;
       background-color: theme.colour(surface-sunken);
       border: 1px solid theme.colour(border);
       border-radius: 0;
-      // The reset trims text to cap height and baseline. Controls clip their content, so that cuts off
-      // descenders and accents; use the full line box instead.
       text-box-trim: none;
 
       &::placeholder {

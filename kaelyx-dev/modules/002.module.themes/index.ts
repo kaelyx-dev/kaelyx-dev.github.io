@@ -1,6 +1,6 @@
 import {
   defineNuxtModule, addTemplate, addTypeTemplate, addServerTemplate, addNitroPlugin, addPlugin,
-  addImports, createResolver, getLayerDirectories, useLogger,
+  addImports, addComponent, createResolver, getLayerDirectories, useLogger,
 } from '@nuxt/kit'
 import { readFile, readdir } from 'node:fs/promises'
 import { basename, dirname, relative, resolve } from 'pathe'
@@ -206,5 +206,7 @@ export default defineNuxtModule({
       { name: 'themeRoles', from: '#themes' },
       ...['ThemeName', 'ThemeMeta', 'ThemeRole', 'ThemeScheme'].map(name => ({ name, from: '#themes', type: true })),
     ])
+
+    addComponent({ name: 'ThemeSwitcher', filePath: r('./runtime/ThemeSwitcher.vue') })
   },
 })
