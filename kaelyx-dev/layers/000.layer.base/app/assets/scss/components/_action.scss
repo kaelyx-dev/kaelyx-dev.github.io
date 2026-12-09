@@ -1,10 +1,14 @@
 @use '@themes/api' as theme;
 @use '@styles/tools' as *;
 
-@mixin define-action-type($type, $background: null, $color: null){
+@mixin define-action-type($type, $background: null, $colour: null, $hover-colour: null){
   &--#{$type} {
     background-color: var(--action--#{$type}-background, $background);
-    color: var(--action--#{$type}-color, $color);
+    color: var(--action--#{$type}-color, $colour);
+
+    &:hover {
+      color: var(--action--#{$type}-hover-color, $hover-colour);
+    }
 
     @content;
   }
@@ -33,7 +37,6 @@
 
     @include define-action-type('text', transparent, theme.role(text));
     @include define-action-type('link', theme.role(link,contrast), theme.role(link));
-    
     @include define-action-type('primary', theme.role(primary), theme.role(primary, contrast));
     @include define-action-type('secondary', theme.role(secondary), theme.role(secondary, contrast));
     @include define-action-type('tertiary', theme.role(tertiary), theme.role(tertiary, contrast));
