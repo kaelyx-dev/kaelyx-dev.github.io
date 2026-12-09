@@ -1,8 +1,8 @@
 @use '@themes/api' as theme;
+@use '@styles/tools' as *;
 
 $tokens: (
-  colour: (
-    background: #121216,
+  colour: (background: #121216,
     foreground: #ececf1,
 
     surface: (raised: #23232b),
@@ -21,7 +21,112 @@ $tokens: (
 );
 
 @mixin styles {
-  .action {
-    background-color: theme.colour(background);
+  // Pressable nav buttons and a bordered sub-menu panel, dark theme only. The rules below set the look;
+  // the values come from these --nav-list-* properties, so tweak them here.
+  .nav-list {
+    // Top-level buttons
+    --nav-list-button-padding: 1em;
+    --nav-list-button-border-width: 2px;
+    --nav-list-button-border-colour: #{theme.colour(foreground)};
+    --nav-list-button-radius: .5em;
+    --nav-list-button-background: #{theme.colour(primary-subtle)};
+    --nav-list-button-hover-background: var(--nav-list-button-background);
+    --nav-list-button-pressed-background: #{theme.colour(surface-raised)};
+    --nav-list-button-colour: #{theme.colour(primary-contrast)};
+    --nav-list-button-shadow-colour: var(--nav-list-button-border-colour);
+    // How far a button sits above the page. Fully pressed, it moves this far and its shadow is gone.
+    --nav-list-button-depth: 4px;
+    --nav-list-button-hover-press: calc(var(--nav-list-button-depth) / 2);
+
+    // Sub-menu panel and rows
+    --nav-list-panel-padding: 0px;
+    --nav-list-panel-offset: #{space('2xs')};
+    --nav-list-panel-border-width: 2px;
+    --nav-list-panel-border-colour: var(--nav-list-button-border-colour);
+    --nav-list-panel-radius: .5em;
+    --nav-list-panel-background: #{theme.colour(surface-raised)};
+    --nav-list-row-padding: #{space('2xs') space('xs')};
+    --nav-list-row-colour: inherit;
+    --nav-list-row-hover-background: #{theme.colour(surface)};
+  }
+
+  .nav-list--level-0 > .nav-list__item > :is(.action, .dropdown__trigger) {
+    --nav-list-press: 0px;
+    --_lift: calc(var(--nav-list-button-depth) - var(--nav-list-press));
+
+    position: relative;
+    padding: var(--nav-list-button-padding);
+    border: var(--nav-list-button-border-width) solid var(--nav-list-button-border-colour);
+    border-radius: var(--nav-list-button-radius);
+    background-color: var(--nav-list-button-background);
+    color: var(--nav-list-button-colour);
+    text-decoration: none;
+    box-shadow: var(--_lift) var(--_lift) 0 var(--nav-list-button-shadow-colour);
+    transform: translate(var(--nav-list-press), var(--nav-list-press));
+
+    &::after {
+      --_reach: calc(-1 * var(--nav-list-button-border-width));
+      content: '';
+      position: absolute;
+      inset: calc(var(--_reach) - var(--nav-list-press)) var(--_reach) var(--_reach)
+        calc(var(--_reach) - var(--nav-list-press));
+    }
+  }
+
+  .nav-list--level-0 > .nav-list__item:hover > :is(.action, .dropdown__trigger) {
+    --nav-list-press: var(--nav-list-button-hover-press);
+    background-color: var(--nav-list-button-hover-background);
+  }
+
+  .nav-list--level-0 > .nav-list__item:active > :is(.action, .dropdown__trigger),
+  .nav-list--level-0 > .nav-list__item > .action:focus:not(:focus-visible, [target='_blank']),
+  .nav-list--level-0 > .nav-list__item--active > :is(.action, .dropdown__trigger),
+  .nav-list--level-0 > .nav-list__item--active:hover > :is(.action, .dropdown__trigger) {
+    --nav-list-press: var(--nav-list-button-depth);
+    background-color: var(--nav-list-button-pressed-background);
+  }
+
+  .nav-list--level-0 > .nav-list__item > .dropdown__panel {
+    --dropdown-pad: var(--nav-list-panel-padding);
+    --dropdown-panel-offset: var(--nav-list-panel-offset);
+    --_inner-radius: calc(var(--nav-list-panel-radius) - var(--nav-list-panel-border-width));
+
+    border: var(--nav-list-panel-border-width) solid var(--nav-list-panel-border-colour);
+    border-radius: var(--nav-list-panel-radius);
+    background-color: var(--nav-list-panel-background);
+
+    > .nav-list > .nav-list__item:first-child > :is(.action, .dropdown__trigger) {
+      border-start-start-radius: var(--_inner-radius);
+      border-start-end-radius: var(--_inner-radius);
+    }
+
+    > .nav-list > .nav-list__item:last-child > :is(.action, .dropdown__trigger) {
+      border-end-start-radius: var(--_inner-radius);
+      border-end-end-radius: var(--_inner-radius);
+    }
+  }
+
+  // Rows fill the panel width, so the hover colour covers the whole row. The gap between items moves into
+  // the rows' padding, so there are no dead strips between them.
+  .nav-list--level-1,
+  .nav-list--level-1 .nav-list {
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .nav-list--level-1 .nav-list__item {
+    align-items: stretch;
+  }
+
+  .nav-list--level-1 .nav-list__item > :is(.action, .dropdown__trigger) {
+    display: block;
+    padding: var(--nav-list-row-padding);
+    color: var(--nav-list-row-colour);
+    text-align: start;
+    text-decoration: none;
+
+    &:hover {
+      background-color: var(--nav-list-row-hover-background);
+    }
   }
 }

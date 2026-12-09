@@ -5,8 +5,14 @@
 // hides and places the sub-menu; see layers/000.layer.base/app/assets/scss/components/_dropdown.scss.
 @layer components {
   .nav-list {
-    @include cluster('s-l');
+    @include cluster('xs-s');
     list-style: none;
+  }
+
+  .nav-list__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   // The current page, or a parent of it. Only the item's own link or toggle is styled, not its sub-menu.

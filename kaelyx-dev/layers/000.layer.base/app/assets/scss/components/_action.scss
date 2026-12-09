@@ -13,6 +13,8 @@
 // BaseAction: layers/000.layer.base/app/components/base/Action. Renders a link or a button.
 @layer components {
   .action {
+    display: inline-flex;
+    align-items: center;
 
     color: inherit;
     text-decoration: none;
@@ -22,8 +24,6 @@
     cursor: pointer;
 
     &--has-icon {
-      display: inline-flex;
-      align-items: center;
       gap: var(--action-icon-gap, space('3xs'));
     }
 
