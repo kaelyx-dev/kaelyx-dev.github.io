@@ -1,4 +1,4 @@
-import type { FormFieldProps } from '../../../../shared/types/form.types'
+import type { FormFieldProps } from '#layers/form/shared/types/form.types'
 
 export interface FieldProps extends Omit<FormFieldProps, 'name'> {
     /**

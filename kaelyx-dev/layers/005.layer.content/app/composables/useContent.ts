@@ -1,5 +1,5 @@
 import type { Collections } from '@nuxt/content'
-import type { ContentCollection, ContentPageCollection } from '../../shared/types/content'
+import type { ContentCollection, ContentPageCollection } from '#layers/content/shared/types/content.types'
 
 // Collection registered by this layer's content.config.ts for general site content
 const SITE_COLLECTION = 'site' satisfies ContentCollection

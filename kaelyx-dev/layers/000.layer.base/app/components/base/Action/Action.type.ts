@@ -1,5 +1,5 @@
 import type { IconName } from '#icons'
-import type { ActionType, NavigationTarget } from '../../../../shared/types/global.types'
+import type { ActionType, NavigationTarget } from '#layers/base/shared/types/global.types'
 
 /** Which side of the label an action's icon sits on. */
 export type ActionIconPosition = 'left' | 'right'

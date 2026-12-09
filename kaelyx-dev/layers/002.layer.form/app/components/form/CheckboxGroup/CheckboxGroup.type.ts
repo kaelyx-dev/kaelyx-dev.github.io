@@ -1,4 +1,4 @@
-import type { FormFieldProps, FormOption } from '../../../../shared/types/form.types'
+import type { FormFieldProps, FormOption } from '#layers/form/shared/types/form.types'
 
 export interface CheckboxGroupProps extends FormFieldProps {
     options: FormOption[]

@@ -1,4 +1,4 @@
-import type { FormFieldProps } from '../../../../shared/types/form.types'
+import type { FormFieldProps } from '#layers/form/shared/types/form.types'
 
 /** Text-like input types. Checkboxes and radios have their own components. */
 export type InputType = 'text' | 'search' | 'email' | 'url' | 'tel' | 'password' | 'number'

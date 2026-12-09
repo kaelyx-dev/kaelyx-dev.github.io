@@ -24,7 +24,15 @@ const formatCompatibilityDate = (value: unknown): string => {
   return Object.entries(entries).map(([key, date]) => `${key}: ${date}`).join(', ')
 }
 
+/**
+ * Dev root layer: the /development page and the build info it reports on.
+ *
+ * Named `dev-root`, so its shared types import as `#layers/dev-root/shared/types/*`. The
+ * `dev-` prefix keeps dev layer names clear of the site layers they shadow.
+ */
 export default defineNuxtConfig({
+  $meta: { name: 'dev-root' },
+
   runtimeConfig: {
     public: {
       devInfo: {

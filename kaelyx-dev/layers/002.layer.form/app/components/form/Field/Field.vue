@@ -21,7 +21,7 @@
 <script lang="ts" setup>
 import { computed, useId } from 'vue'
 import type { FieldProps } from './Field.type'
-import type { FormFieldSlotProps } from '../../../../shared/types/form.types'
+import type { FormFieldSlotProps } from '#layers/form/shared/types/form.types'
 
 const props = defineProps<FieldProps>()
 

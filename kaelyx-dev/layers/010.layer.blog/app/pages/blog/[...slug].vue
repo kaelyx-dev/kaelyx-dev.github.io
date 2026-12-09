@@ -1,7 +1,15 @@
 <template>
   <article v-if="post">
-    <h1>{{ post.title }}</h1>
-    <ContentRenderer :value="post"/>
+    <BaseColumn>
+      <BaseText component="h1" :text="post.title"/>
+      <BaseRow justify="between">
+        <p>Category: {{ post.category }}</p>
+        <ul>
+          <li v-for="tag in post.tags" :key="tag">{{ tag }}</li>
+        </ul>
+      </BaseRow>
+      <ContentRenderer :value="post"/>
+    </BaseColumn>
   </article>
 </template>
 
@@ -15,7 +23,6 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 }
 
-// Overrides the default route-based title from the base layer
 useSeoMeta({
   title: () => post.value?.title,
   description: () => post.value?.description

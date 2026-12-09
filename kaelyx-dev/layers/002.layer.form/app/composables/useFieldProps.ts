@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import type { FormFieldProps } from '../../shared/types/form.types'
+import type { FormFieldProps } from '#layers/form/shared/types/form.types'
 
 /**
  * Picks the FormField props out of a control's props, so the control can pass them on with v-bind.

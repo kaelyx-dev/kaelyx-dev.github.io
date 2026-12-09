@@ -1,7 +1,7 @@
 ---
 title: "My First Post"
 description: "Babies first blog post"
-date: 2024-06-15
+date: 2026-12-08
 category: "Tech"
 tags: [introduction, personal, blog]
 ---

@@ -1,4 +1,4 @@
-import type { OpensOn } from '../../shared/types/global.types'
+import type { OpensOn } from '#layers/base/shared/types/global.types'
 
 /** True where the main pointer can hover, i.e. a mouse rather than a touch screen. */
 const HOVER_QUERY = '(hover: hover) and (pointer: fine)'

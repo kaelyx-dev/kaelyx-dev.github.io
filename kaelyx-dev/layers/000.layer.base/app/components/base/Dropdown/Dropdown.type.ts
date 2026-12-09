@@ -1,4 +1,4 @@
-import type { OpensOn } from '../../../../shared/types/global.types'
+import type { OpensOn } from '#layers/base/shared/types/global.types'
 
 export interface DropdownProps {
     /** Element for the root, e.g. 'li' when the dropdown is an item in a list. Defaults to 'div'. */

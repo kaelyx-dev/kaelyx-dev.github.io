@@ -161,7 +161,7 @@
 
 <script lang="ts" setup>
 import NavList from '~/components/patterns/NavList/NavList.vue';
-import type { DevBuildInfo } from '../../../shared/types/dev-info.types';
+import type { DevBuildInfo } from '#layers/dev-root/shared/types/dev-info.types';
 import { version as vueVersion } from 'vue';
 import { themes, themeConfig } from '#themes';
 import contentManifest from '#content/manifest';

@@ -8,10 +8,13 @@ import { fileURLToPath } from 'node:url'
  * priority, so any other layer or the root app can override a file here by adding one with the same name.
  *
  * Layers that use it should say so with `extends: ['~~/layers/000.layer.base']`.
+ *
+ * Named `base`, so its shared types import as `#layers/base/shared/types/*`.
  */
 const BASE_CSS = fileURLToPath(new URL('./app/assets/scss/base.scss', import.meta.url))
 
 export default defineNuxtConfig({
+    $meta: { name: 'base' },
     css: [BASE_CSS],
     modules: [
         (_options, nuxt) => { // Ensure base.scss is first in the CSS array

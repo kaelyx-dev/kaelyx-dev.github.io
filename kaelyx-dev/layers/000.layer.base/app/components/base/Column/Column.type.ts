@@ -1,4 +1,4 @@
-import type { SpaceToken } from '../../../../shared/types/style.types'
+import type { SpaceToken } from '#layers/base/shared/types/style.types'
 
 export interface ColumnProps {
     /** Element to render as. Defaults to `div`. */
