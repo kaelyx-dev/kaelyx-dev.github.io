@@ -1,12 +1,24 @@
 @use '@themes/api' as theme;
 @use '@styles/tools' as *;
 
-@mixin define-action-type($type, $background: null, $colour: null, $hover-colour: null){
+/// Emits the modifier class for one action type. Each value can be overridden at runtime through
+/// --action--<type>-<property> custom properties.
+/// @param $type Modifier name, e.g. text -> .action--text.
+/// @param $background Background colour.
+/// @param $colour Text colour.
+/// @param $hover-colour Text colour on hover. Defaults to the normal text colour.
+/// @param $hover-background Background colour on hover. Defaults to the normal background.
+@mixin define-action-type($type, $background: null, $colour: null, $hover-colour: null, $hover-background: null){
+  // Without a hover value, var() would get an empty fallback and the hover state would lose its colours.
+  $hover-colour: $hover-colour or var(--action--#{$type}-color, $colour);
+  $hover-background: $hover-background or var(--action--#{$type}-background, $background);
+
   &--#{$type} {
     background-color: var(--action--#{$type}-background, $background);
     color: var(--action--#{$type}-color, $colour);
 
     &:hover {
+      background-color: var(--action--#{$type}-hover-background, $hover-background);
       color: var(--action--#{$type}-hover-color, $hover-colour);
     }
 
@@ -35,8 +47,8 @@
       flex-shrink: 0;
     }
 
-    @include define-action-type('text', transparent, theme.role(text));
-    @include define-action-type('link', theme.role(link,contrast), theme.role(link));
+    @include define-action-type('text', transparent, theme.colour(text), theme.colour(text-subtle), transparent);
+    @include define-action-type('link', transparent, theme.colour(text), theme.colour(text-muted), transparent);
     @include define-action-type('primary', theme.role(primary), theme.role(primary, contrast));
     @include define-action-type('secondary', theme.role(secondary), theme.role(secondary, contrast));
     @include define-action-type('tertiary', theme.role(tertiary), theme.role(tertiary, contrast));

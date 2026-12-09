@@ -11,7 +11,7 @@
     border: 0;
 
     > :where(* + *) {
-      margin-block-start: space('3xs');
+      margin-block-start: space('4xs');
     }
 
     &__label {
@@ -55,7 +55,7 @@
     &__control {
       box-sizing: border-box;
       inline-size: 100%;
-      padding: space('4xs') space('4xs');
+      padding: space('4xs');
       color: inherit;
       font: inherit;
       background-color: theme.colour(surface-sunken);
