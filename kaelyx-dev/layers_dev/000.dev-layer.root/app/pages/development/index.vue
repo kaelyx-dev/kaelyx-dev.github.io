@@ -1,12 +1,10 @@
 <template>
-  <BaseSection>
-    Development Modules
+  <BaseSection title="development modules">
     <NavList :items="useNavigation().getChildren()" />
   </BaseSection>
 
   <BaseRow>
-    <BaseSection>
-      Site
+    <BaseSection title="site">
       <table>
         <tbody>
           <tr>
@@ -48,8 +46,7 @@
       </table>
     </BaseSection>
 
-    <BaseSection>
-      Themes
+    <BaseSection title="themes">
       <table>
         <thead>
           <tr>
@@ -71,8 +68,7 @@
       </table>
     </BaseSection>
 
-    <BaseSection>
-      Content Collections
+    <BaseSection title="content collections">
       <table>
         <thead>
           <tr>
@@ -89,8 +85,7 @@
       </table>
     </BaseSection>
 
-    <BaseSection>
-      Nuxt Modules Loaded
+    <BaseSection title="nuxt modules loaded">
       <table>
         <thead>
           <tr>
@@ -107,8 +102,7 @@
       </table>
     </BaseSection>
 
-    <BaseSection>
-      Local Modules Loaded
+    <BaseSection title="local modules loaded">
       <table>
         <thead>
           <tr>
@@ -125,8 +119,7 @@
       </table>
     </BaseSection>
 
-    <BaseSection>
-      Layers Loaded
+    <BaseSection title="layers loaded">
       <table>
         <thead>
           <tr>
@@ -141,8 +134,7 @@
       </table>
     </BaseSection>
 
-    <BaseSection>
-      Dev Layers Loaded
+    <BaseSection title="dev layers loaded">
       <table>
         <thead>
           <tr>

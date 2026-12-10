@@ -19,7 +19,7 @@
       </button>
     </slot>
 
-    <div :id="panelId" class="dropdown__panel">
+    <div :id="panelId" :class="['dropdown__panel', backgroundClass]" :style="backgroundStyle">
       <slot v-bind="slotProps" />
     </div>
   </component>
@@ -52,6 +52,8 @@ defineSlots<{
 const root = ref<HTMLElement>()
 const panelId = useId()
 const mode = useOpensOn(() => props.opensOn)
+// Applies to the panel, the visible box, rather than the root wrapper
+const { backgroundClass, backgroundStyle } = useBackground(() => props.background)
 
 // The panel is only hidden once hydrated when openWithoutJs is set, so it stays usable without JavaScript
 const enhanced = ref(false)

@@ -14,6 +14,11 @@ export interface DropdownProps {
      * navigation links. Leave it off where the content needs JavaScript anyway, e.g. a theme picker.
      */
     openWithoutJs?: boolean
+    /**
+     * Background colour of the panel: a theme colour (e.g. 'surface-raised', 'primary-subtle') or a hex
+     * string. Defaults to 'surface-sunken', set in _dropdown.scss.
+     */
+    background?: Colour
 }
 
 /** Bound by the slots, so a custom trigger can control the dropdown. */

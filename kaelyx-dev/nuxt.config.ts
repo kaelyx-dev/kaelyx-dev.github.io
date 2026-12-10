@@ -2,6 +2,7 @@
 import { fileURLToPath } from 'node:url'
 import  fs  from 'node:fs'
 import path from 'node:path'
+import type { Nuxt } from 'nuxt/schema'
 
 const isDev = process.env.NODE_ENV === 'development'
 const DEVELOPMENT_LAYERS_DIR = fileURLToPath(new URL('./layers_dev', import.meta.url))
@@ -15,9 +16,21 @@ const loadDevelopmentLayers = () => {
     .reverse()
 }
 
+const watchLocalLayers = (_options: unknown, nuxt: Nuxt) => {
+  if (!nuxt.options.dev) return
+  const layerDirs = nuxt.options._layers
+    .map(layer => layer.cwd)
+    .filter(dir => dir !== nuxt.options.rootDir && !/[\\/]node_modules[\\/]/.test(dir))
+  // The SSR server picks up client watcher changes, so only the client watcher needs the folders
+  nuxt.hook('vite:serverCreated', (server, { isClient }) => {
+    if (isClient) server.watcher.add(layerDirs)
+  })
+}
+
 export default defineNuxtConfig({
   modules: [
-    '@nuxt/content', 
+    watchLocalLayers,
+    '@nuxt/content',
     '@nuxt/image', 
     '@nuxt/scripts'
   ],

@@ -11,6 +11,17 @@
     ]"
     :style="backgroundStyle"
   >
+    <slot name="title">
+      <BaseText
+        v-if="props.title"
+        class="base-section__title"
+        :component="props.titleComponent"
+        :text="props.title"
+        :font-size="props.titleSize"
+        :colour="props.titleColour"
+        :background="props.titleBackground"
+      />
+    </slot>
     <slot />
   </component>
 </template>
@@ -22,6 +33,7 @@ const props = withDefaults(defineProps<SectionProps>(), {
   component: 'section',
   width: 'fluid',
   gap: 'm',
+  titleComponent: 'h6',
 })
 
 const { backgroundClass, backgroundStyle } = useBackground(() => props.background)

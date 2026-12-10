@@ -7,10 +7,7 @@
     @include spaces(gap, 'gap-');
 
     padding: space('3xs-xs');
-
-    border: 1px solid theme.colour(text);
-    border-radius: space('2xs-xs');
-
+    
     &--prose {
       @include container(prose);
     }

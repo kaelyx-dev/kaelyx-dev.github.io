@@ -1,4 +1,5 @@
-import type { SpaceToken } from '#layers/base/shared/types/style.types'
+import type { HTMLTextTags } from '#layers/base/shared/types/global.types'
+import type { FontSize, SpaceToken } from '#layers/base/shared/types/style.types'
 
 export interface SectionProps {
     /** Element to render as. Defaults to `section`. */
@@ -13,4 +14,14 @@ export interface SectionProps {
     gap?: SpaceToken
     /** Background colour: a theme colour (e.g. 'surface-sunken', 'primary-subtle') or a hex string. Without it, no background is set. */
     background?: Colour
+    /** Title shown above the content, rendered with BaseText. Use the `title` slot for markup. */
+    title?: string
+    /** Element for the title. Defaults to `h2`. */
+    titleComponent?: HTMLTextTags
+    /** Font size token for the title, e.g. 'h3' or 'p1'. Without it, the size of the title element is used. */
+    titleSize?: FontSize
+    /** Title colour: a theme colour (e.g. 'primary', 'text-muted') or a hex string. */
+    titleColour?: Colour
+    /** Background colour of the title: a theme colour or a hex string. */
+    titleBackground?: Colour
 }
