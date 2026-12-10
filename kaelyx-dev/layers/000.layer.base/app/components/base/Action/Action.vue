@@ -7,12 +7,13 @@
     :target="props.target"
     :external="props.external"
     :title="props.tooltip"
+    :style="styles"
   >
     <Icon v-if="props.icon && props.iconPosition === 'left'" class="action__icon" :name="props.icon" />
     <slot />
     <Icon v-if="props.icon && props.iconPosition === 'right'" class="action__icon" :name="props.icon" />
   </NuxtLink>
-  <button :class="classes" v-else @click="() => emits('click')" :title="props.tooltip">
+  <button :class="classes" v-else @click="() => emits('click')" :title="props.tooltip" :style="styles">
     <Icon v-if="props.icon && props.iconPosition === 'left'" class="action__icon" :name="props.icon" />
     <slot />
     <Icon v-if="props.icon && props.iconPosition === 'right'" class="action__icon" :name="props.icon" />
@@ -31,6 +32,15 @@ const props = withDefaults(defineProps<ActionProps>(), {
 const emits = defineEmits<{
   (e: 'click'): void;
 }>();
+
+/**
+ * Sets the background prop through the action type's own --action--<type>-background property, so
+ * the type's hover rules in _action.scss still apply.
+ */
+const styles = computed(() => {
+  const background = resolveColour(props.background)
+  return background ? { [`--action--${props.type}-background`]: background } : undefined
+})
 
 /** BEM classes shared by the link and button variants. */
 const classes = computed(() => [

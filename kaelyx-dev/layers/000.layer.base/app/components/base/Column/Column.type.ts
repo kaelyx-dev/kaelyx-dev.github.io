@@ -19,6 +19,8 @@ export interface ColumnProps {
      * - `evenly`: equal space between items and at the edges.
      */
     justify?: ColumnJustify
+    /** Background colour: a theme colour (e.g. 'surface-sunken', 'primary-subtle') or a hex string. Without it, no background is set. */
+    background?: Colour
 }
 
 /** Values for the `justify` prop of BaseColumn. */

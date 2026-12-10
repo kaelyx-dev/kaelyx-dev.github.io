@@ -11,4 +11,6 @@ export interface SectionProps {
     width?: 'fluid' | 'prose' | 'content' | 'wide'
     /** Space token for the gap between children. Defaults to `m`. */
     gap?: SpaceToken
+    /** Background colour: a theme colour (e.g. 'surface-sunken', 'primary-subtle') or a hex string. Without it, no background is set. */
+    background?: Colour
 }

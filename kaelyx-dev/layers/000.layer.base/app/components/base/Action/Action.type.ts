@@ -15,6 +15,11 @@ interface BaseActionProps {
     fontSize?: FontSize
     /** Font size token for the icon, e.g. 'h3' or 'p1'. Without it, the icon matches the text size. */
     iconSize?: IconSize
+    /**
+     * Background colour: a theme colour (e.g. 'surface-sunken', 'primary-subtle') or a hex string.
+     * Sets the action type's --action--<type>-background property, so the type's hover styles still apply.
+     */
+    background?: Colour
     /** Text for the native title attribute */
     tooltip?: string
 }

@@ -7,7 +7,9 @@
         [`base-section--${props.width}`]: props.width !== 'fluid',
         [`base-section--gap-${props.gap}`]: props.gap !== 'm',
       },
+      backgroundClass,
     ]"
+    :style="backgroundStyle"
   >
     <slot />
   </component>
@@ -21,4 +23,6 @@ const props = withDefaults(defineProps<SectionProps>(), {
   width: 'fluid',
   gap: 'm',
 })
+
+const { backgroundClass, backgroundStyle } = useBackground(() => props.background)
 </script>

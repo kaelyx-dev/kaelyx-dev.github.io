@@ -8,7 +8,9 @@
         [`base-column--gap-${props.gap}`]: props.gap !== 'm',
         [`base-column--justify-${props.justify}`]: props.justify !== 'start',
       },
+      backgroundClass,
     ]"
+    :style="backgroundStyle"
   >
     <slot />
   </component>
@@ -23,4 +25,6 @@ const props = withDefaults(defineProps<ColumnProps>(), {
   gap: 'm',
   justify: 'start',
 })
+
+const { backgroundClass, backgroundStyle } = useBackground(() => props.background)
 </script>

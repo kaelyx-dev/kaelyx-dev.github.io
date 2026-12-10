@@ -1,0 +1,7 @@
+// Generic background colour, shared by any component that uses the useBackground composable
+// (app/composables/useBackground.ts). --background-colour holds a theme var() or a hex value.
+@layer utilities {
+  .has-background {
+    background-color: var(--background-colour);
+  }
+}

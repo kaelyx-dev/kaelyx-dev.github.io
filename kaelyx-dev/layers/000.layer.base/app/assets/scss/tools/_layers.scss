@@ -5,11 +5,12 @@
 //
 // `themes` is declared by modules/002.module.themes, whose stylesheet loads
 // first, so it always sits at the bottom. `components` comes after `prose`, so
-// a component placed inside Markdown keeps its own styles. A theme's `styles`
+// a component placed inside Markdown keeps its own styles. `utilities` is last,
+// so generic classes such as .has-background win over component styles. A theme's `styles`
 // mixin is unlayered and overrides all of these.
 // ---------------------------------------------------------------------------
 
-$layers: (themes, reset, base, layout, prose, components) !default;
+$layers: (themes, reset, base, layout, prose, components, utilities) !default;
 
 /**
  * Emits the `@layer a, b, c;` order statement.

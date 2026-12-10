@@ -8,7 +8,9 @@
         [`base-row--gap-${props.gap}`]: props.gap !== 'm',
         [`base-row--justify-${props.justify}`]: props.justify !== 'stretch',
       },
+      backgroundClass,
     ]"
+    :style="backgroundStyle"
   >
     <slot />
   </component>
@@ -23,4 +25,6 @@ const props = withDefaults(defineProps<RowProps>(), {
   gap: 'm',
   justify: 'stretch',
 })
+
+const { backgroundClass, backgroundStyle } = useBackground(() => props.background)
 </script>

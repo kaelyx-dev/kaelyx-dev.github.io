@@ -4,6 +4,7 @@
 //   tools/       functions, mixins and settings only; never emits CSS
 //   global/      cascade order, reset and element defaults
 //   components/  one file per base component, mirroring app/components/base
+//   utilities/   generic classes shared by many components
 //
 // Other layers and the root app reach the tools through the @styles alias.
 // ---------------------------------------------------------------------------
@@ -18,4 +19,5 @@
 @use 'components/row';
 @use 'components/column';
 @use 'components/table';
+@use 'utilities/background';
 
