@@ -1,4 +1,12 @@
 <template>
+  <section>
+    <BaseRow justify="between">
+      <BaseText component="p" text="Back to blog list button"/>
+      <BaseText component="p" text="Time to read widget"/>
+      <BaseText component="p" text="Enable/Disable Reader Layout toggle widget"/>
+      <BaseText component="p" text="Share Button"/>
+    </BaseRow>
+  </section>
   <article v-if="post">
     <BaseColumn>
       <BaseText component="h1" :text="post.title"/>
