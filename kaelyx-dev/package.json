@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@kaelyx/ts-kit": "^0.10.0",
+    "@kaelyx/ts-kit": "^0.10.1",
     "@nuxt/content": "3.16.2",
     "@nuxt/image": "2.2.0",
     "@nuxt/scripts": "1.3.12",

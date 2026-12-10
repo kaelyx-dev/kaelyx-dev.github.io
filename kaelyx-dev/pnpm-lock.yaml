@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@kaelyx/ts-kit':
-        specifier: ^0.10.0
-        version: 0.10.0
+        specifier: ^0.10.1
+        version: 0.10.1
       '@nuxt/content':
         specifier: 3.16.2
         version: 3.16.2(@nuxt/schema@4.6.3)(@oxc-project/types@0.155.0)(confbox@0.3.1)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.140.0)(rolldown@1.2.15)(rollup@4.65.1)(valibot@1.5.0(typescript@5.9.3))(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.107.0)(sass@1.107.0)(terser@5.51.2)(yaml@2.9.1))
@@ -588,8 +588,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kaelyx/ts-kit@0.10.0':
-    resolution: {integrity: sha512-OMeoNTd+FTTjwwFoTMSyIAMxb2iG2mWErl/9+HTfHJFF/SGd/qINlaEIDyP7G7CuzyiNFkYBujK59Ykv2ao1eg==}
+  '@kaelyx/ts-kit@0.10.1':
+    resolution: {integrity: sha512-MREC9sCVds5Fj2CrR7Az/vi1adHNYOyKsMiT8WhECpV6LOEfK/MZQwFe2vTcO6OzoQhoP0Pa6oSA80ApU9nWhA==}
     engines: {node: '>=22'}
 
   '@mapbox/node-pre-gyp@2.0.3':
@@ -5186,7 +5186,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kaelyx/ts-kit@0.10.0': {}
+  '@kaelyx/ts-kit@0.10.1': {}
 
   '@mapbox/node-pre-gyp@2.0.3':
     dependencies:

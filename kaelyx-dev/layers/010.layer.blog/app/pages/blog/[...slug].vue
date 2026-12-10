@@ -2,7 +2,7 @@
   <section>
     <BaseRow justify="between">
       <BaseText component="p" text="Back to blog list button"/>
-      <BaseText component="p" text="Time to read widget"/>
+      <FeaturesReadTime v-if="contentElement" :el="contentElement" />
       <BaseText component="p" text="Enable/Disable Reader Layout toggle widget"/>
       <BaseText component="p" text="Share Button"/>
     </BaseRow>
@@ -16,7 +16,7 @@
           <li v-for="tag in post.tags" :key="tag">{{ tag }}</li>
         </ul>
       </BaseRow>
-      <ContentRenderer :value="post"/>
+      <ContentRenderer ref="contentElement" :value="post"/>
     </BaseColumn>
   </article>
 </template>
@@ -24,6 +24,8 @@
 <script lang="ts" setup>
 const route = useRoute()
 const { getPage } = useContent()
+
+const contentElement = ref<HTMLElement | undefined>()
 
 const { data: post } = await getPage('blog', { path: route.path })
 
