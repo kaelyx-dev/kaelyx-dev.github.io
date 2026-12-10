@@ -17,7 +17,10 @@ const colourValue = computed(() => resolveColour(props.colour))
 
 const classes = computed(() => [
   'base-text',
-  { 'base-text--coloured': colourValue.value },
+  {
+    'base-text--coloured': colourValue.value,
+    [`base-text--fontsize-${props.fontSize}`]: props.fontSize,
+  },
 ])
 
 /** Passes the colour to the stylesheet through a custom property, so the rule stays in _text.scss. */

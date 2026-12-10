@@ -38,6 +38,7 @@ const classes = computed(() => [
   {
     [`action--${props.type}`]: props.type,
     'action--has-icon': props.icon,
+    [`action--fontsize-${props.fontSize}`]: props.fontSize,
     [`action--icon-size-${props.iconSize}`]: props.icon && props.iconSize,
   }
 ])

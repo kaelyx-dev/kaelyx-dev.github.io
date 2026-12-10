@@ -2,11 +2,15 @@ import type { ThemeRole } from '#themes'
 import type { Prettify } from '@kaelyx/ts-kit'
 
 export type FontStyle = 'title' | 'body'
-export type HeaderFontSize = 'h1' | 'h2' | 'h3'
+export type HeaderFontSize = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 export type ParagraphFontSize = 'p1' | 'p2' | 'p3'
 export type BoldParagraphFontSize = 'p1-bold' | 'p2-bold' | 'p3-bold'
+/**
+ * Font size tokens. Keep in step with $font-size and $font-size-style in
+ * app/assets/scss/tools/_typography.scss.
+ */
 export type FontSize = HeaderFontSize | ParagraphFontSize | BoldParagraphFontSize
-/** Font size tokens that set a size only. The bold variants change weight, so they do not apply to icons. */
+/** Font size tokens for icons. Icons take the size only, so the bold variants are left out. */
 export type IconSize = HeaderFontSize | ParagraphFontSize
 
 export type ThemeRolePart = 'contrast' | 'text' | 'hover' | 'subtle' | 'border'

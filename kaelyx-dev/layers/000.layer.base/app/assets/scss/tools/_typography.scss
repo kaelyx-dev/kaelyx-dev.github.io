@@ -42,6 +42,20 @@ $font-size: (
     'p3': -1,
 ) !default;
 
+// Extra declarations per font size token, applied with the size by text-size() and the
+// font-sizes() modifiers. A token that is not in $font-size must set font-size to a base
+// token; it then shares that size (e.g. p1-bold uses the p1 size).
+// h4 to h6 sit close in size to h3 and p1, so weight, italics and case tell them apart.
+// Keep the token lists in step with FontSize in shared/types/style.types.ts.
+$font-size-style: (
+    'h4': (font-weight: 600),
+    'h5': (font-weight: 600, font-style: italic),
+    'h6': (font-weight: 600, text-transform: uppercase, letter-spacing: 0.08em),
+    'p1-bold': (font-size: 'p1', font-weight: 700),
+    'p2-bold': (font-size: 'p2', font-weight: 700),
+    'p3-bold': (font-size: 'p3', font-weight: 700),
+) !default;
+
 @function resolve-font-size($value) {
     @if math.is-unitless($value) {
         @return fluid-step($value);
@@ -57,10 +71,13 @@ $font-size: (
     @if map.has-key($font-size, $size) {
         @return var(font-size-prop($size));
     }
+    @if map.has-key($font-size-style, $size, font-size) {
+        @return font-size(map.get($font-size-style, $size, font-size));
+    }
     @if meta.type-of($size) == 'number' and not math.is-unitless($size) {
         @return $size;
     }
-    @error "Unknown font-size token: '#{$size}'. Valid tokens: #{map.keys($font-size)}, or pass a length (e.g. 18px).";
+    @error "Unknown font-size token: '#{$size}'. Valid tokens: #{font-size-tokens()}, or pass a length (e.g. 18px).";
 }
 
 @mixin font-size($size) {
@@ -73,10 +90,28 @@ $font-size: (
     }
 }
 
-@mixin font-sizes($prefix: 'fontsize-', $sizes: $font-size) {
-    @each $name, $value in $sizes {
+/// Every font size token: the base sizes followed by the styled-only tokens, e.g. p1-bold.
+@function font-size-tokens() {
+    @return map.keys(map.merge($font-size, $font-size-style));
+}
+
+/// Font size plus the token's extra declarations from $font-size-style.
+/// Use font-size() instead where only the size is wanted, e.g. for icons.
+/// @param $token Font size token, e.g. h5 or p2-bold.
+@mixin text-size($token) {
+    @include font-size($token);
+    @each $property, $value in map.get($font-size-style, $token) or () {
+        @if $property != font-size {
+            #{$property}: $value;
+        }
+    }
+}
+
+/// Emits one modifier per font size token, e.g. &--fontsize-h5.
+@mixin font-sizes($prefix: 'fontsize-') {
+    @each $name in font-size-tokens() {
         &--#{$prefix}#{$name} {
-            @include font-size($name);
+            @include text-size($name);
         }
     }
 }

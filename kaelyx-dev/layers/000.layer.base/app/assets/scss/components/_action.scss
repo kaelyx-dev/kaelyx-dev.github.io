@@ -47,6 +47,9 @@
       flex-shrink: 0;
     }
 
+    // Set by the fontSize prop, e.g. .action--fontsize-h3. Comes after font: inherit so it wins.
+    @include font-sizes;
+
     // Set by the iconSize prop. Icon is sized at 1em, so its font-size sets its size.
     // One modifier per configured font size token, e.g. .action--icon-size-h3.
     @each $name, $value in $font-size {

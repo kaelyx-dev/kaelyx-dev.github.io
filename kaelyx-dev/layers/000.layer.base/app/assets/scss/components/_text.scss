@@ -4,6 +4,7 @@
 @layer components {
   .base-text {
     @include fonts;
+    // Set by the fontSize prop, e.g. .base-text--fontsize-h3.
     @include font-sizes;
 
     // Set by the colour prop; --base-text-colour holds a theme var() or a hex value.
