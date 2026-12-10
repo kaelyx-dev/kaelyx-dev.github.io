@@ -1,7 +1,7 @@
 <template>
   <section>
     <BaseRow justify="between">
-      <BaseText component="p" text="Back to blog list button"/>
+      <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
       <FeaturesReadTime v-if="contentElement" :el="contentElement" />
       <BaseText component="p" text="Enable/Disable Reader Layout toggle widget"/>
       <BaseText component="p" text="Share Button"/>
@@ -24,6 +24,7 @@
 <script lang="ts" setup>
 const route = useRoute()
 const { getPage } = useContent()
+const parent = useNavigation().getParent()
 
 const contentElement = ref<HTMLElement | undefined>()
 
@@ -36,5 +37,12 @@ if (!post.value) {
 useSeoMeta({
   title: () => post.value?.title,
   description: () => post.value?.description
+})
+
+definePageMeta({
+  NavigationMeta: {
+    parent: 'Blog',
+    visible: { header: false, footer: false },
+  }
 })
 </script>

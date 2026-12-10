@@ -6,6 +6,8 @@ export type HeaderFontSize = 'h1' | 'h2' | 'h3'
 export type ParagraphFontSize = 'p1' | 'p2' | 'p3'
 export type BoldParagraphFontSize = 'p1-bold' | 'p2-bold' | 'p3-bold'
 export type FontSize = HeaderFontSize | ParagraphFontSize | BoldParagraphFontSize
+/** Font size tokens that set a size only. The bold variants change weight, so they do not apply to icons. */
+export type IconSize = HeaderFontSize | ParagraphFontSize
 
 export type ThemeRolePart = 'contrast' | 'text' | 'hover' | 'subtle' | 'border'
 export type ThemeRoleColour = ThemeRole | `${ThemeRole}-${ThemeRolePart}`

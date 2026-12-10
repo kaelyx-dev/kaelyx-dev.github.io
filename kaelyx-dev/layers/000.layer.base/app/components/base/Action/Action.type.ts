@@ -1,5 +1,6 @@
 import type { IconName } from '#icons'
 import type { ActionType, NavigationTarget } from '#layers/base/shared/types/global.types'
+import type { IconSize } from '#layers/base/shared/types/style.types'
 
 /** Which side of the label an action's icon sits on. */
 export type ActionIconPosition = 'left' | 'right'
@@ -10,6 +11,10 @@ interface BaseActionProps {
     icon?: IconName
     /** Side of the slot content the icon is placed on. Defaults to 'left'. */
     iconPosition?: ActionIconPosition
+    /** Font size token for the icon, e.g. 'h3' or 'p1'. Without it, the icon matches the text size. */
+    iconSize?: IconSize
+    /** Text for the native title attribute */
+    tooltip?: string
 }
 
 interface HrefActionProps extends BaseActionProps {

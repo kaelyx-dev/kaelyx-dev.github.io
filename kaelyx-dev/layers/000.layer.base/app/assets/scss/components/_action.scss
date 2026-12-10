@@ -47,6 +47,14 @@
       flex-shrink: 0;
     }
 
+    // Set by the iconSize prop. Icon is sized at 1em, so its font-size sets its size.
+    // One modifier per configured font size token, e.g. .action--icon-size-h3.
+    @each $name, $value in $font-size {
+      &--icon-size-#{$name} &__icon {
+        @include font-size($name);
+      }
+    }
+
     @include define-action-type('text', transparent, theme.colour(text), theme.colour(text-subtle), transparent);
     @include define-action-type('link', transparent, theme.colour(text), theme.colour(text-muted), transparent);
     @include define-action-type('primary', theme.role(primary), theme.role(primary, contrast));

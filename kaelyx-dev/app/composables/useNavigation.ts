@@ -90,6 +90,17 @@ export const useNavigation = () => {
         return sources.find(source => source.id === id)
     }
 
+    const getParent = (currentPage?: NavigationSource) => {
+        if (!currentPage) currentPage = getCurrentPage()
+        if (!currentPage) return undefined
+        return sources.find(source => source.id === currentPage.parent)
+    }
+
+    const getParentPath = (currentPage?: NavigationSource) => {
+        const parent = getParent(currentPage)
+        return parent?.path ?? ''
+    }
+
     return {
         getOpensOn,
         getHeaderRoutes: (): NavigationNode[] => getRoutes('header'),
@@ -97,7 +108,9 @@ export const useNavigation = () => {
         getRoutes,
         getConfigNavigationEntries,
         getChildren,
-        getCurrentPage
+        getCurrentPage,
+        getParentPath,
+        getParent
     }
 }
 
