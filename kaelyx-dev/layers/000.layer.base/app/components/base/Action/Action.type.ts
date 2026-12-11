@@ -24,17 +24,47 @@ interface BaseActionProps {
     tooltip?: string
 }
 
+/**
+ * A link. Navigation is the whole behaviour, so click handlers (`action` or `@click`) are not
+ * allowed.
+ */
 interface HrefActionProps extends BaseActionProps {
-    action?: never
     href: string
     target?: NavigationTarget
-    component?: never
     external?: boolean
+    action?: never
+    onClick?: never
 }
 
-interface ButtonActionProps extends BaseActionProps {
+/** Click handler for a button action, passed as `:action` or `@click`. */
+export type ActionHandler = (event: MouseEvent) => void
+
+/** Props a button never takes, as they only apply to links. */
+interface NoHrefProps {
     href?: never
-    action: () => void
+    target?: never
+    external?: never
 }
 
-export type ActionProps = HrefActionProps | ButtonActionProps
+/** A button with its handler passed as a prop, e.g. `:action="save"`. */
+interface ActionButtonProps extends BaseActionProps, NoHrefProps {
+    /** Called when the button is clicked. */
+    action: ActionHandler
+    onClick?: never
+}
+
+/**
+ * A button with its handler passed as a listener, e.g. `@click="save"`. Vue maps `@click` to the
+ * `onClick` prop, which is what lets the types tell it apart from `action` and `href`.
+ */
+interface ClickButtonProps extends BaseActionProps, NoHrefProps {
+    action?: never
+    /** Called when the button is clicked. Set with `@click`. */
+    onClick: ActionHandler
+}
+
+/**
+ * BaseAction props: either `href` (renders a link), or exactly one of `action` / `@click`
+ * (renders a button). Mixing them is a type error.
+ */
+export type ActionProps = HrefActionProps | ActionButtonProps | ClickButtonProps

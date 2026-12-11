@@ -1,6 +1,5 @@
 <template>
   <NuxtLink
-    @click="() => emits('click')"
     :class="classes"
     v-if="props.href"
     :to="props.href"
@@ -13,7 +12,7 @@
     <slot />
     <Icon v-if="props.icon && props.iconPosition === 'right'" class="action__icon" :name="props.icon" />
   </NuxtLink>
-  <button :class="classes" v-else @click="() => emits('click')" :title="props.tooltip" :style="styles">
+  <button :class="classes" v-else type="button" @click="handleClick" :title="props.tooltip" :style="styles">
     <Icon v-if="props.icon && props.iconPosition === 'left'" class="action__icon" :name="props.icon" />
     <slot />
     <Icon v-if="props.icon && props.iconPosition === 'right'" class="action__icon" :name="props.icon" />
@@ -22,16 +21,22 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { type ActionProps } from './Action.type';
+import { type ActionHandler, type ActionProps } from './Action.type';
 
 const props = withDefaults(defineProps<ActionProps>(), {
   type: 'text',
   iconPosition: 'left'
 })
 
-const emits = defineEmits<{
-  (e: 'click'): void;
-}>();
+/**
+ * Runs the button's handler. `onClick` is declared as a prop rather than an emit (see Action.type.ts),
+ * so it is called directly here instead of being emitted. Vue flattens the props union, which types
+ * both handlers as `never` here, hence the cast.
+ */
+function handleClick(event: MouseEvent) {
+  const handler = (props.action ?? props.onClick) as ActionHandler | undefined
+  handler?.(event)
+}
 
 /**
  * Sets the background prop through the action type's own --action--<type>-background property, so

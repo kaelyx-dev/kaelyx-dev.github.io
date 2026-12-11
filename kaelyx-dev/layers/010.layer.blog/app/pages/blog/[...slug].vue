@@ -4,7 +4,7 @@
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
       <FeaturesReadTime v-if="contentElement" :el="contentElement" />
       <BaseText component="p" text="Enable/Disable Reader Layout toggle widget"/>
-      <BaseText component="p" text="Share Button"/>
+      <FeaturesShare />
     </BaseRow>
   </section>
   <article v-if="post">
