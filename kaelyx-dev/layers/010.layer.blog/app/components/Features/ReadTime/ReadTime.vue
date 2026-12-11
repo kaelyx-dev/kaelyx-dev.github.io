@@ -1,7 +1,7 @@
 <template>
-  <div>
-      <BaseText component="p" :text="`Read Time: ${getReadTime} ${plural}`" />
-  </div>
+    <BaseText component="p" text="Read Time: ">
+        <BaseText component="span" :text="`${getReadTime} ${plural}`" colour="primary" />
+    </BaseText>
 </template>
 
 <script lang="ts" setup>

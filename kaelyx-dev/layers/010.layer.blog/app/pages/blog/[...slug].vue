@@ -12,10 +12,15 @@
     <BaseColumn>
       <BaseText component="h1" :text="post.title"/>
       <BaseRow justify="between">
-        <p>Category: {{ post.category }}</p>
-        <ul>
-          <li v-for="tag in post.tags" :key="tag">{{ tag }}</li>
-        </ul>
+        <BaseRow>
+          <BaseText component="p" text="Published: ">
+            <BaseText component="span" :text="post.date" colour="primary" />
+          </BaseText>
+          <BaseText component="p" text="Category: ">
+            <BaseText component="span" :text="post.category" colour="primary" />
+          </BaseText>
+        </BaseRow>
+        <FeaturesBlogTagList :tags="post.tags" />
       </BaseRow>
       <ContentRenderer ref="contentElement" :value="post"/>
     </BaseColumn>
