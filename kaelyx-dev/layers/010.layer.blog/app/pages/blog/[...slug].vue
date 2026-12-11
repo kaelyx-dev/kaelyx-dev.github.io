@@ -1,10 +1,11 @@
 <template>
   <section>
-    <BaseRow justify="between">
+    <BaseRow justify="between" align="center">
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
-      <FeaturesReadTime v-if="contentElement" :el="contentElement" />
-      <BaseText component="p" text="Enable/Disable Reader Layout toggle widget"/>
-      <FeaturesShare />
+      <BaseRow align="center">
+        <FeaturesReadTime v-if="contentElement" :el="contentElement" />
+        <FeaturesShare />
+      </BaseRow>
     </BaseRow>
   </section>
   <article v-if="post">

@@ -1,6 +1,6 @@
 <template>
   <div>
-      <p>{{ getReadTime }} min read</p>
+      <BaseText component="p" :text="`Read Time: ${getReadTime} ${plural}`" />
   </div>
 </template>
 
@@ -26,4 +26,6 @@ const getReadTime = computed(() => {
     const wordCount = getContentCount.value
     return Math.max(MINIMUM_READ_TIME, Math.ceil(wordCount / getCalculatedWordsPerMinute.value))
 })
+
+const plural = computed(() => getReadTime.value > 1 ? 'minutes' : 'minute')
 </script>
