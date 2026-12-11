@@ -1,13 +1,19 @@
 <template>
-  <ul>
-    <li v-for="entry in posts" :key="entry.path">
-      <NuxtLink :to="entry.path">{{ entry.title }}</NuxtLink>
-      <p v-if="entry.description">{{ entry.description }}</p>
-      <p v-if="entry.date">{{ entry.date }}</p>
-      <p v-if="entry.tags">{{ entry.tags.join(', ') }}</p>
-      <p v-if="entry.category">{{ entry.category }}</p>
-    </li>
-  </ul>
+  <BaseColumn gap="s">
+    <BaseText component="h1" text="Blog" />
+    <BaseText component="p" text="Blog Search and Filter here" />
+  </BaseColumn>
+  <BaseColumn>
+    <ul>
+      <li v-for="entry in posts" :key="entry.path">
+        <NuxtLink :to="entry.path">{{ entry.title }}</NuxtLink>
+        <p v-if="entry.description">{{ entry.description }}</p>
+        <p v-if="entry.date">{{ entry.date }}</p>
+        <p v-if="entry.tags">{{ entry.tags.join(', ') }}</p>
+        <p v-if="entry.category">{{ entry.category }}</p>
+      </li>
+    </ul>
+  </BaseColumn>
 </template>
 
 <script lang="ts" setup>
