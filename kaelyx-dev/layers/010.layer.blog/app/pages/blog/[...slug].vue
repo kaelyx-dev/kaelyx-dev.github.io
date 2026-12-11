@@ -4,7 +4,10 @@
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
       <BaseRow align="center">
         <FeaturesReadTime v-if="contentElement" :el="contentElement" />
-        <FeaturesShare />
+        <BaseRow gap="2xs">
+          <FeaturesShare />
+          <FeaturesCopy />
+        </BaseRow>
       </BaseRow>
     </BaseRow>
   </section>

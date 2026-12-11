@@ -4,7 +4,8 @@
 <script lang="ts" setup>
 
 const handleShareClick = async () => {
-    if(!navigator.share) {
+    if(!navigator.share || !navigator.canShare()) {
+        alert('Sharing is not supported on this browser. Please copy the link manually. Apologies.')
         return
     }
     
