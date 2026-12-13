@@ -1,4 +1,15 @@
-export type ActionType = 'text' | 'link' | 'primary' | 'secondary' | 'tertiary' | 'accent'
+/** Visual style of an action. Each role value maps to the theme's role colour token of the same name. */
+export type ActionType =
+    | 'text'
+    | 'link'
+    | 'primary'
+    | 'secondary'
+    | 'tertiary'
+    | 'accent'
+    | 'info'
+    | 'success'
+    | 'warning'
+    | 'danger'
 
 /** Browsing context for a link, as in the HTML `target` attribute. */
 export type NavigationTarget = '_blank' | '_self' | '_parent' | '_top'

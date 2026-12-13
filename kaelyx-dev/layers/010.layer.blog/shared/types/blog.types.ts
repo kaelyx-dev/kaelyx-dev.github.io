@@ -6,3 +6,9 @@ export type BlogPost = {
     category: string,
     tags: string[]
 }
+
+export type NativeShareObject = {
+    title: string,
+    text: string,
+    url: string
+}

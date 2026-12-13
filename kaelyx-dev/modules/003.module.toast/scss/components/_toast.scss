@@ -1,0 +1,37 @@
+@use '@styles/tools' as *;
+@use '@themes/api' as theme;
+
+// Toast: modules/003.module.toast/runtime/Toast.vue. Its data-tone sets the --tone-* colours.
+@layer components {
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: space('xs');
+    padding: space('2xs' 'xs');
+    color: theme.colour(text);
+    background-color: theme.colour(surface-raised);
+    border: 1px solid var(--tone-border);
+    box-shadow: var(--toast-shadow, 0 4px 12px rgb(0 0 0 / 15%));
+  }
+
+  .toast__message {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toast__dismiss {
+    padding: 0 space('3xs');
+    font-size: 1.25rem;
+    line-height: 1;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--tone);
+      outline-offset: 2px;
+    }
+  }
+}

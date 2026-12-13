@@ -2,5 +2,6 @@
   <NuxtLayout>
     <NuxtRouteAnnouncer />
     <NuxtPage />
-  </NuxtLayout>  
+  </NuxtLayout>
+  <ToastHost />
 </template>

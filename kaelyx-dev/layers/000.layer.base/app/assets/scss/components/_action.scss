@@ -8,10 +8,14 @@
 /// @param $colour Text colour.
 /// @param $hover-colour Text colour on hover. Defaults to the normal text colour.
 /// @param $hover-background Background colour on hover. Defaults to the normal background.
-@mixin define-action-type($type, $background: null, $colour: null, $hover-colour: null, $hover-background: null){
+/// @param $active-colour Text colour when active. Defaults to the normal text colour.
+/// @param $active-background Background colour when active. Defaults to the normal background.
+@mixin define-action-type($type, $background: null, $colour: null, $hover-colour: null, $hover-background: null, $active-colour: null, $active-background: null) {
   // Without a hover value, var() would get an empty fallback and the hover state would lose its colours.
   $hover-colour: $hover-colour or var(--action--#{$type}-color, $colour);
   $hover-background: $hover-background or var(--action--#{$type}-background, $background);
+  $active-colour: $active-colour or var(--action--#{$type}-color, $colour);
+  $active-background: $active-background or var(--action--#{$type}-background, $background);
 
   &--#{$type} {
     background-color: var(--action--#{$type}-background, $background);
@@ -20,6 +24,11 @@
     &:hover {
       background-color: var(--action--#{$type}-hover-background, $hover-background);
       color: var(--action--#{$type}-hover-color, $hover-colour);
+    }
+    
+    &:active {
+      background-color: var(--action--#{$type}-active-background, $active-background);
+      color: var(--action--#{$type}-active-color, $active-colour);
     }
 
     @content;
@@ -57,13 +66,101 @@
         @include font-size($name);
       }
     }
+    
+    @mixin define-action-button-style() {
+      padding: var(--action-padding, space('4xs') space('2xs'));
+    }
 
     // No hover background, so it follows --action--<type>-background (set by the background prop).
     @include define-action-type('text', transparent, theme.colour(text), theme.colour(text-subtle));
     @include define-action-type('link', transparent, theme.colour(text), theme.colour(text-muted));
-    @include define-action-type('primary', theme.role(primary), theme.role(primary, contrast));
-    @include define-action-type('secondary', theme.role(secondary), theme.role(secondary, contrast));
-    @include define-action-type('tertiary', theme.role(tertiary), theme.role(tertiary, contrast));
-    @include define-action-type('accent', theme.role(accent), theme.role(accent, contrast));
+        
+    @include define-action-type('primary', 
+    theme.role(primary), // background
+    theme.role(primary, contrast), // text
+    theme.role(primary-hover, contrast), // hover text
+    theme.role(primary-border), // hover background
+    theme.role(primary-subtle, contrast), // active text
+    theme.role(primary-subtle) // active background
+    ){ 
+      @include define-action-button-style();
+    };
+    
+    @include define-action-type('secondary', 
+    theme.role(secondary), // background
+    theme.role(secondary, contrast), // text
+    theme.role(secondary-hover, contrast), // hover text
+    theme.role(secondary-border), // hover background
+    theme.role(secondary-subtle, contrast), // active text
+    theme.role(secondary-subtle) // active background
+    ){
+      @include define-action-button-style();
+    };
+    
+    @include define-action-type('tertiary', 
+    theme.role(tertiary), // background
+    theme.role(tertiary, contrast), // text
+    theme.role(tertiary-hover, contrast), // hover text
+    theme.role(tertiary-border), // hover background
+    theme.role(tertiary-subtle, contrast), // active text
+    theme.role(tertiary-subtle) // active background
+    ){ 
+      @include define-action-button-style(); 
+    };
+    
+    @include define-action-type('accent', 
+    theme.role(accent), // background
+    theme.role(accent, contrast), // text
+    theme.role(accent-hover, contrast), // hover text
+    theme.role(accent-border), // hover background
+    theme.role(accent-subtle, contrast), // active text
+    theme.role(accent-subtle) // active background
+    ){ 
+      @include define-action-button-style(); 
+    };
+    
+    @include define-action-type('info', 
+    theme.role(info), // background
+    theme.role(info, contrast), // text
+    theme.role(info-hover, contrast), // hover text
+    theme.role(info-border), // hover background
+    theme.role(info-subtle, contrast), // active text
+    theme.role(info-subtle) // active background
+    ){ 
+      @include define-action-button-style(); 
+    };
+    
+    @include define-action-type('success', 
+    theme.role(success), // background
+    theme.role(success, contrast), // text
+    theme.role(success-hover, contrast), // hover text
+    theme.role(success-border), // hover background
+    theme.role(success-subtle, contrast), // active text
+    theme.role(success-subtle) // active background
+    ){ 
+      @include define-action-button-style(); 
+    };
+    
+    @include define-action-type('warning', 
+    theme.role(warning), // background
+    theme.role(warning, contrast), // text
+    theme.role(warning-hover, contrast), // hover text
+    theme.role(warning-border), // hover background
+    theme.role(warning-subtle, contrast), // active text
+    theme.role(warning-subtle) // active background
+    ){
+       @include define-action-button-style(); 
+    };
+    
+    @include define-action-type('danger', 
+    theme.role(danger), // background
+    theme.role(danger, contrast), // text
+    theme.role(danger-hover, contrast), // hover text
+    theme.role(danger-border), // hover background
+    theme.role(danger-subtle, contrast), // active text
+    theme.role(danger-subtle) // active background
+    ){ 
+      @include define-action-button-style();
+    };
   }
 }

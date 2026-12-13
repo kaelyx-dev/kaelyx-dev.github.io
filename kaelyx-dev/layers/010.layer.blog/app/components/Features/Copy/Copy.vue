@@ -9,14 +9,8 @@ const props = withDefaults(defineProps<CopyProps>(), {
     href: ''
 })
 
-const getHref = computed(() => props.href || window.location.href)
-
 const handleCopyClick = async () => {
-    try {
-        await navigator.clipboard.writeText(getHref.value)
-    } catch (err) {
-        console.error('Failed to copy: ', err)
-    }
+    useInteractive().copyUrlToClipboard(props.href)
 }
 
 </script>
