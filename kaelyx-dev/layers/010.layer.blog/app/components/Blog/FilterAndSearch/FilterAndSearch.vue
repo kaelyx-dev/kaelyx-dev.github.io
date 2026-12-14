@@ -1,6 +1,6 @@
 <template>
-  <BaseColumn gap="3xs">
-    <BaseRow gap="xs">
+  <BaseColumn gap="2xs">
+    <BaseRow gap="2xs">
       <FormInput
         :model-value="filters.title"
         type="search"
@@ -9,7 +9,7 @@
         autocomplete="off"
         @update:model-value="filters.title = String($event)"
       />
-      <BaseRow>
+      <BaseRow gap="2xs" align="center">
         <FormSelect
           v-if="categoryOptions.length"
           v-model="filters.category"
@@ -30,7 +30,6 @@
       label="Tags"
       hide-label
       />
-      <!-- <BaseAction type="text" tooltip="Clear the search, filters and sort order" :action="clearFilters">Clear</BaseAction> -->
     </BaseRow>
   </BaseColumn>
 </template>
