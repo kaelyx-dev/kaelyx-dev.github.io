@@ -171,16 +171,18 @@ export const useBlog = () => {
         const nuxtApp = useNuxtApp()
         const queryKeys: string[] = Object.values(SEARCH_QUERY_KEY)
 
-        useHead({
-            script: [{
-                key: 'blog-filter-pending',
-                tagPosition: 'head',
-                innerHTML: `(function(){var p=new URLSearchParams(location.search);`
-                    + `if(${JSON.stringify(queryKeys)}.some(function(k){return p.has(k)})){`
-                    + `var d=document.documentElement;d.setAttribute('${PENDING_ATTRIBUTE}','');`
-                    + `setTimeout(function(){d.removeAttribute('${PENDING_ATTRIBUTE}')},${PENDING_FALLBACK_MS})}})()`,
-            }],
-        })
+        if (import.meta.server) {
+            useHead({
+                script: [{
+                    key: 'blog-filter-pending',
+                    tagPosition: 'head',
+                    innerHTML: `(function(){var p=new URLSearchParams(location.search);`
+                        + `if(${JSON.stringify(queryKeys)}.some(function(k){return p.has(k)})){`
+                        + `var d=document.documentElement;d.setAttribute('${PENDING_ATTRIBUTE}','');`
+                        + `setTimeout(function(){d.removeAttribute('${PENDING_ATTRIBUTE}')},${PENDING_FALLBACK_MS})}})()`,
+                }],
+            })
+        }
 
         const applyQuery = (): void => {
             const parsed = parseSearchAndFilterQuery(route.query)
