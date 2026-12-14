@@ -11,6 +11,6 @@
     flex: 1;
     @include container(wide);
     @include stack('l');
-    padding-block: space('xs-s');
+    padding-block: space('4xs');
   }
 }

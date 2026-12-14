@@ -1,5 +1,6 @@
 <template>
   <footer class="app-footer">
+    <BaseSeparator orientation="horizontal" colour="border" padding="xs"/>
     <BaseRow justify="between">
       <p v-if="useKv().getBool('site.copyright.visible')">{{ copyrightText }}</p>
       <SocialList />

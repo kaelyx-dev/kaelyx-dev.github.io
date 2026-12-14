@@ -1,8 +1,7 @@
 <template>
   <!-- Single root, so the page keeps its own vertical rhythm; main's stack gap does not reach inside it -->
   <div class="stack stack--gap-l">
-    <BaseSection>
-      Settings
+    <BaseSection title="Settings">
       <BaseRow align="start">
         <FormInput v-model="label" label="Label text" />
         <FormInput v-model="placeholder" label="Placeholder text" hint="Input and select only" />
@@ -13,27 +12,23 @@
     </BaseSection>
 
     <BaseRow align="start">
-      <BaseSection>
-        FormInput
+      <BaseSection title="Form Input">
         <FormInput v-model="inputValue" v-bind="shared" :type="inputType" :placeholder="placeholder" />
         <FormSelect v-model="inputType" label="Type" :options="inputTypeOptions" />
         <p>Value: {{ inputValue }} ({{ typeof inputValue }})</p>
       </BaseSection>
 
-      <BaseSection>
-        FormSelect
+      <BaseSection title="Form Select">
         <FormSelect v-model="selectValue" v-bind="shared" :placeholder="placeholder" :options="fruitOptions" />
         <p>Value: {{ selectValue || '(empty)' }}</p>
       </BaseSection>
 
-      <BaseSection>
-        FormCheckboxGroup
+      <BaseSection title="Form Checkbox Group">
         <FormCheckboxGroup v-model="checkboxValue" v-bind="shared" :options="fruitOptions" :inline="flags.includes('inline')" />
         <p>Value: {{ checkboxValue.length ? checkboxValue.join(', ') : '(none)' }}</p>
       </BaseSection>
 
-      <BaseSection>
-        FormChipGroup
+      <BaseSection title="Form Chip Group">
         <FormChipGroup v-model="chipValue" v-bind="shared" :options="fruitOptions" />
         <p>Value: {{ chipValue.length ? chipValue.join(', ') : '(none)' }}</p>
       </BaseSection>

@@ -7,6 +7,7 @@
             </BaseColumn>
             <ThemeSwitcher />
         </BaseRow>
+        <BaseSeparator orientation="horizontal" colour="border" padding="xs"/>
     </header>
 </template>
 

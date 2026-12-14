@@ -7,7 +7,7 @@
   .app-header {
     color: theme.colour(text-muted);
     @include container(wide);
-    padding-block: space('2xs-m');
+    padding-block: space('2xs-s');
   }
 
 }

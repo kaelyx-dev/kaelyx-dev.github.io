@@ -1,0 +1,54 @@
+@use '@styles/tools' as *;
+
+// BaseSeparator: layers/000.layer.base/app/components/base/Separator. A horizontal or vertical line.
+// --base-separator-width and --base-separator-colour are set by the width and colour props.
+//
+// Padding comes from modifiers set by the padding props, e.g. .base-separator--padding-m and
+// .base-separator--padding-top-s. The padding prop applies to both sides of the line (top and bottom
+// of a horizontal line, left and right of a vertical one). A side prop overrides it for that side.
+// The background is clipped to the content box, so only the line is coloured and the padding stays
+// clear. The size along the thickness adds the padding to the width, so the line keeps its width.
+@layer components {
+  .base-separator {
+    // Resolved padding for each side, set per orientation below.
+    --_pt: 0px;
+    --_pr: 0px;
+    --_pb: 0px;
+    --_pl: 0px;
+
+    flex: none;
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+    padding: var(--_pt) var(--_pr) var(--_pb) var(--_pl);
+    background-color: var(--base-separator-colour, var(--colour-border));
+    background-clip: content-box;
+
+    @include spaces(--base-separator-padding, 'padding-');
+    @include spaces(--base-separator-padding-top, 'padding-top-');
+    @include spaces(--base-separator-padding-right, 'padding-right-');
+    @include spaces(--base-separator-padding-bottom, 'padding-bottom-');
+    @include spaces(--base-separator-padding-left, 'padding-left-');
+
+    &--horizontal {
+      --_pt: var(--base-separator-padding-top, var(--base-separator-padding, 0px));
+      --_pr: var(--base-separator-padding-right, 0px);
+      --_pb: var(--base-separator-padding-bottom, var(--base-separator-padding, 0px));
+      --_pl: var(--base-separator-padding-left, 0px);
+
+      inline-size: 100%;
+      block-size: calc(var(--base-separator-width, 1px) + var(--_pt) + var(--_pb));
+    }
+
+    &--vertical {
+      --_pt: var(--base-separator-padding-top, 0px);
+      --_pr: var(--base-separator-padding-right, var(--base-separator-padding, 0px));
+      --_pb: var(--base-separator-padding-bottom, 0px);
+      --_pl: var(--base-separator-padding-left, var(--base-separator-padding, 0px));
+
+      align-self: stretch;
+      inline-size: calc(var(--base-separator-width, 1px) + var(--_pl) + var(--_pr));
+      min-block-size: calc(1em + var(--_pt) + var(--_pb));
+    }
+  }
+}

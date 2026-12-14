@@ -26,8 +26,10 @@ export type HexColour = `#${string}`
 
 export type Colour = Prettify<ThemeColour | HexColour>
 
-export type SpaceScale = ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl']
-export type SpaceToken = SpaceScale[number]
+
+export type SpaceScale = ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl', '4xl']
+export type FixedSpaceToken = '4xs'
+export type SpaceToken = FixedSpaceToken | SpaceScale[number]
 type SpacePairsOf<T extends readonly string[]> = T extends readonly [infer Head extends string, ...infer Rest extends string[]]
     ? `${Head}-${Rest[number]}` | SpacePairsOf<Rest>
     : never
