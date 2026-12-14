@@ -73,6 +73,22 @@
           1fr
         )
       );
+
+      &.base-row--fill {
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(
+            min(
+              100%,
+              max(
+                var(--base-row-min-item),
+                (100% - (var(--base-row-columns) - 1) * var(--base-row-gap)) / var(--base-row-columns)
+              )
+            ),
+            1fr
+          )
+        );
+      }
     }
   }
 }

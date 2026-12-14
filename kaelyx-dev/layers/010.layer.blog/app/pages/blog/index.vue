@@ -12,7 +12,7 @@
     />
   </BaseColumn>
   <BaseColumn>
-    <BaseRow component="ul" class="blog-filter-results" :columns="3">
+    <BaseRow component="ul" class="blog-filter-results" :columns="2" fill>
       <li v-for="entry in filteredPosts" :key="entry.path">
         <BlogEntry
           :title="entry.title"

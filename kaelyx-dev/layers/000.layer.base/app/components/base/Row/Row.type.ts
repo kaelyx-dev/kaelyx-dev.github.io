@@ -29,6 +29,11 @@ export interface RowProps {
      * Only used with `columns`. Defaults to `16rem`.
      */
     minItemWidth?: string
+    /**
+     * Only used with `columns`. When there are fewer items than columns, stretch the items to fill the
+     * line instead of leaving empty columns. Defaults to false.
+     */
+    fill?: boolean
     /** Background colour: a theme colour (e.g. 'surface-sunken', 'primary-subtle') or a hex string. Without it, no background is set. */
     background?: Colour
 }

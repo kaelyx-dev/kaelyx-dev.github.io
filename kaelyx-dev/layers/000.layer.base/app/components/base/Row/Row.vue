@@ -8,6 +8,7 @@
         [`base-row--gap-${props.gap}`]: props.gap !== 'm',
         [`base-row--justify-${props.justify}`]: props.justify !== 'stretch' && !props.columns,
         'base-row--columns': !!props.columns,
+        'base-row--fill': !!props.columns && props.fill,
       },
       backgroundClass,
     ]"
