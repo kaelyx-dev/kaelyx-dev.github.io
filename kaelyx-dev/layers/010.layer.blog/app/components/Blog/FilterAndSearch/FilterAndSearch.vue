@@ -29,6 +29,9 @@
       label="Tags"
       hide-label
     />
+    <BaseRow justify="end">
+      <BaseAction type="text" tooltip="Clear the search, filters and sort order" :action="clearFilters">Clear</BaseAction>
+    </BaseRow>
   </BaseColumn>
 </template>
 
@@ -53,6 +56,10 @@ const canSort = computed(() => Boolean(props.getTitle && props.getDate))
 const categoryOptions = computed(() => getCategoryOptions(props.items, props.getCategory))
 const tagOptions = computed(() => getTagOptions(props.items, props.getTags))
 const result = computed(() => filterAndSortPosts(props.items, filters.value, props))
+
+const clearFilters = (): void => {
+  filters.value = createSearchAndFilterState()
+}
 
 
 watch(result, (next) => {

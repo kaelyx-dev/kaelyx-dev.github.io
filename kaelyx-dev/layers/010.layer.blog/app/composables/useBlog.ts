@@ -195,10 +195,18 @@ export const useBlog = () => {
             }
         }
 
+        const queryKeyOf = (query: LocationQuery): string => {
+            return JSON.stringify(queryKeys.map(key => queryValueToString(query[key])))
+        }
+
+        let syncedQueryKey: string | undefined
+
         const writeQuery = (): void => {
             const others = Object.fromEntries(Object.entries(route.query).filter(([key]) => !queryKeys.includes(key)))
             const current = state.value
-            router.replace({ query: { ...others, ...toSearchAndFilterQuery({ ...current, title: current.title.trim() }) } })
+            const query = toSearchAndFilterQuery({ ...current, title: current.title.trim() })
+            syncedQueryKey = queryKeyOf(query as LocationQuery)
+            router.replace({ query: { ...others, ...query } })
         }
 
         let syncEnabled = false
@@ -211,11 +219,15 @@ export const useBlog = () => {
             }
         }
 
-        watch(() => state.value.title, () => {
+        watch(() => state.value.title, (title) => {
             if (!syncEnabled) {
                 return
             }
             clearSearchTimer()
+            if (!title.trim()) {
+                writeQuery()
+                return
+            }
             searchTimer = setTimeout(writeQuery, SEARCH_DEBOUNCE_MS)
         })
 
@@ -227,9 +239,19 @@ export const useBlog = () => {
             writeQuery()
         }, { deep: true })
 
+        watch(() => queryKeyOf(route.query), (key) => {
+            if (!syncEnabled || key === syncedQueryKey || route.name !== BLOG_ROUTE_NAME) {
+                return
+            }
+            clearSearchTimer()
+            syncedQueryKey = key
+            applyQuery()
+        })
+
         onBeforeUnmount(clearSearchTimer)
 
         const init = (): void => {
+            syncedQueryKey = queryKeyOf(route.query)
             applyQuery()
             nextTick(() => {
                 syncEnabled = true
