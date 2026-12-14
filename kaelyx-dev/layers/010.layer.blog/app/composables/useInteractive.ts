@@ -17,10 +17,11 @@ export const useInteractive = () => {
         copyToClipboard(window.location.href)
     }
 
-    const nativeShare = (shareObject: NativeShareObject, failoverToClipboard?: boolean) => {
+    const nativeShare = (shareObject: NativeShareObject, failoverToClipboard: boolean = true) => {
         if (canNativeShare(shareObject)) {
             try {
-                navigator.share!(shareObject)
+                navigator.share(shareObject)
+                return
             } catch (error) {
                 console.error('Error occurred while sharing:', error)
             }
