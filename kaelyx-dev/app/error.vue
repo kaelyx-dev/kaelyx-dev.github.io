@@ -14,10 +14,6 @@ import type { NuxtError } from '#app'
 /** The error Nuxt passes to the error page. */
 const props = defineProps<{ error: NuxtError }>()
 
-/**
- * Clears the error and goes to the home page. A plain link would change the route but leave the
- * error page showing, so clearError does the redirect instead.
- */
 function goHome() {
   clearError({ redirect: '/' })
 }

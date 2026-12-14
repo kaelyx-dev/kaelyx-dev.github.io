@@ -22,15 +22,15 @@
         />
       </BaseRow>
     </BaseRow>
-    <FormChipGroup
+    <BaseRow justify="between" align="center">
+      <FormChipGroup
       v-if="tagOptions.length"
       v-model="filters.tags"
       :options="tagOptions"
       label="Tags"
       hide-label
-    />
-    <BaseRow justify="end">
-      <BaseAction type="text" tooltip="Clear the search, filters and sort order" :action="clearFilters">Clear</BaseAction>
+      />
+      <!-- <BaseAction type="text" tooltip="Clear the search, filters and sort order" :action="clearFilters">Clear</BaseAction> -->
     </BaseRow>
   </BaseColumn>
 </template>

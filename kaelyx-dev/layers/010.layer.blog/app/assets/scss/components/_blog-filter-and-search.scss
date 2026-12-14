@@ -1,5 +1,12 @@
 // BlogFilterAndSearch: layers/010.layer.blog/app/components/Blog/FilterAndSearch.
 @layer components {
+  // The results are a BaseRow grid of cards, so the list markers and indent are not wanted.
+  .blog-filter-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
   // The list the filters apply to. While the page is opened with filters in the URL and they have not
   // been applied yet, it is hidden, so the unfiltered list does not flash. The attribute is set by an
   // inline head script and removed by the component (or by a timeout, as a fallback).

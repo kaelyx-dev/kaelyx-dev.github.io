@@ -3,10 +3,15 @@
 // BaseRow: layers/000.layer.base/app/components/base/Row. Lays its children out in a row that wraps.
 // Each child starts at the width of its content, wraps to a new line when there is not enough
 // space, and grows to share any space left on its line. Pairs with a fluid BaseSection.
+// With the `columns` prop it is a grid of equal-width items instead (see &--columns).
 @layer components {
   .base-row {
+    // The gap is held in a custom property so the columns grid can use it in its track sizes.
+    --base-row-gap: #{space('m')};
+
     @include cluster('m', stretch);
-    @include spaces(gap, 'gap-');
+    gap: var(--base-row-gap);
+    @include spaces(--base-row-gap, 'gap-');
 
     > * {
       flex: 1 1 auto;
@@ -44,6 +49,30 @@
           flex-grow: 0;
         }
       }
+    }
+
+    // Equal-width grid, at most --base-row-columns items per line. Each track is the larger of the
+    // minimum item width and an even share of the line, so lines drop one item at a time as the row
+    // narrows. auto-fill keeps empty tracks, so a short last line does not stretch its items. min()
+    // with 100% gives a single full-width column when the row is narrower than the minimum.
+    &--columns {
+      --base-row-columns: 4;
+      --base-row-min-item: 16rem;
+
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          min(
+            100%,
+            max(
+              var(--base-row-min-item),
+              (100% - (var(--base-row-columns) - 1) * var(--base-row-gap)) / var(--base-row-columns)
+            )
+          ),
+          1fr
+        )
+      );
     }
   }
 }

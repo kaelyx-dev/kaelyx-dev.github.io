@@ -12,15 +12,18 @@
     />
   </BaseColumn>
   <BaseColumn>
-    <ul class="blog-filter-results">
+    <BaseRow component="ul" class="blog-filter-results" :columns="3">
       <li v-for="entry in filteredPosts" :key="entry.path">
-        <NuxtLink :to="entry.path">{{ entry.title }}</NuxtLink>
-        <p v-if="entry.description">{{ entry.description }}</p>
-        <p v-if="entry.date">{{ entry.date }}</p>
-        <p v-if="entry.tags">{{ entry.tags.join(', ') }}</p>
-        <p v-if="entry.category">{{ entry.category }}</p>
+        <BlogEntry
+          :title="entry.title"
+          :description="entry.description"
+          :category="entry.category"
+          :path="entry.path"
+          :date="useBlog().parseBlogDateString(entry.date)"
+          :tags="entry.tags"
+        />
       </li>
-    </ul>
+    </BaseRow>
   </BaseColumn>
 </template>
 

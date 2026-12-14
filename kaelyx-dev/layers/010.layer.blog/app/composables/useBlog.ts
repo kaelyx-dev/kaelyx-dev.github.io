@@ -266,6 +266,35 @@ export const useBlog = () => {
             onMounted(init)
         }
     }
+    
+    const parseBlogDateString = (dateString: string): Date | undefined => {
+        const date = new Date(dateString)
+        return Number.isNaN(date.getTime()) ? undefined : date
+    }
+    
+    /**
+     * Formats a post date. Without options, returns an ISO 8601 date (YYYY-MM-DD) in UTC, built from
+     * Intl parts so it does not depend on the locale's separators or order. UTC matches how
+     * date-only strings such as '2026-01-05' are parsed, so the day does not shift by time zone.
+     * @param date The date to format. Returns an empty string when undefined.
+     * @param options Intl options. When given, the date is formatted for the user's locale instead.
+     */
+    const formatBlogDate = (date: Date | undefined, options?: Intl.DateTimeFormatOptions): string => {
+        if (!date) {
+            return ''
+        }
+        if (options) {
+            return new Intl.DateTimeFormat(undefined, options).format(date)
+        }
+        const parts = new Intl.DateTimeFormat('en', {
+            timeZone: 'UTC',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+        }).formatToParts(date)
+        const part = (type: Intl.DateTimeFormatPartTypes) => parts.find(p => p.type === type)?.value ?? ''
+        return `${part('year')}-${part('month')}-${part('day')}`
+    }
 
     return {
         getBlogRoot,
@@ -277,6 +306,8 @@ export const useBlog = () => {
         sortPosts,
         filterAndSortPosts,
         syncSearchAndFilterQuery,
+        parseBlogDateString,
+        formatBlogDate,
         BLOG_ROUTE_NAME,
         SEARCH_QUERY_KEY,
         DEFAULT_SORT_ORDER,
