@@ -12,3 +12,5 @@ export type NativeShareObject = {
     text: string,
     url: string
 }
+
+export type BlogSearchAndFilterQueryObject = Partial<Pick<BlogPost, 'title' | 'category' | 'tags'>>

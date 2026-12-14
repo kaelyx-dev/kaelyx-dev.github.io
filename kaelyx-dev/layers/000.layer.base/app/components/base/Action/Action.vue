@@ -39,12 +39,20 @@ function handleClick(event: MouseEvent) {
 }
 
 /**
- * Sets the background prop through the action type's own --action--<type>-background property, so
- * the type's hover rules in _action.scss still apply.
+ * Sets the background, colour and hoverColour props through the action type's own
+ * --action--<type>-* properties, so the type's state rules in _action.scss still apply.
  */
 const styles = computed(() => {
   const background = resolveColour(props.background)
-  return background ? { [`--action--${props.type}-background`]: background } : undefined
+  const colour = resolveColour(props.colour)
+  const hoverColour = resolveColour(props.hoverColour)
+  if (!background && !colour && !hoverColour) return undefined
+
+  return {
+    ...(background && { [`--action--${props.type}-background`]: background }),
+    ...(colour && { [`--action--${props.type}-color`]: colour }),
+    ...(hoverColour && { [`--action--${props.type}-hover-color`]: hoverColour }),
+  }
 })
 
 /** BEM classes shared by the link and button variants. */

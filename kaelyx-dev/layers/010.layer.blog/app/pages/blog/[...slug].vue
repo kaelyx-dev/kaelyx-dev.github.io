@@ -20,7 +20,7 @@
             <BaseText component="span" :text="post.date" colour="primary" />
           </BaseText>
           <BaseText component="p" text="Category: ">
-            <BaseText component="span" :text="post.category" colour="primary" />
+            <BaseAction type="text" colour="primary" hover-colour="primary-hover" :href="generateSearchAndFilterQuery({ category: post.category })">{{ `#${post.category}` }}</BaseAction>
           </BaseText>
         </BaseRow>
         <FeaturesBlogTagList :tags="post.tags" />
@@ -34,7 +34,7 @@
 const route = useRoute()
 const { getPage } = useContent()
 const parent = useNavigation().getParent()
-
+const { generateSearchAndFilterQuery } = useBlog()
 const contentElement = ref<HTMLElement | undefined>()
 
 const { data: post } = await getPage('blog', { path: route.path })

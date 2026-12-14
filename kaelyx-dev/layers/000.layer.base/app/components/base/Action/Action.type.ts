@@ -1,3 +1,4 @@
+import type { RouteLocationRaw } from 'vue-router'
 import type { IconName } from '#icons'
 import type { ActionType, NavigationTarget } from '#layers/base/shared/types/global.types'
 import type { IconSize, FontSize } from '#layers/base/shared/types/style.types'
@@ -20,6 +21,17 @@ interface BaseActionProps {
      * Sets the action type's --action--<type>-background property, so the type's hover styles still apply.
      */
     background?: Colour
+    /**
+     * Text colour: a theme colour (e.g. 'primary', 'text-muted') or a hex string.
+     * Sets the action type's --action--<type>-color property. Types with their own hover or
+     * active text colour still switch to it on hover or press; use hoverColour to override hover.
+     */
+    colour?: Colour
+    /**
+     * Text colour on hover: a theme colour or a hex string.
+     * Sets the action type's --action--<type>-hover-color property.
+     */
+    hoverColour?: Colour
     /** Text for the native title attribute */
     tooltip?: string
 }
@@ -29,7 +41,8 @@ interface BaseActionProps {
  * allowed.
  */
 interface HrefActionProps extends BaseActionProps {
-    href: string
+    /** Where the link goes: a path or URL string, or a route object such as `{ name: 'Blog', query }`. */
+    href: RouteLocationRaw
     target?: NavigationTarget
     external?: boolean
     action?: never

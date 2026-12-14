@@ -4,6 +4,8 @@
     <BaseText component="p" text="Blog Search and Filter here" />
   </BaseColumn>
   <BaseColumn>
+    {{ allTags }}
+    {{ allCategories }}
     <ul>
       <li v-for="entry in posts" :key="entry.path">
         <NuxtLink :to="entry.path">{{ entry.title }}</NuxtLink>
@@ -19,7 +21,7 @@
 <script lang="ts" setup>
 
 definePageMeta({
-  name: 'Blog',
+  name: useBlog().BLOG_ROUTE_NAME,
   NavigationMeta: {
     order: 3,
     visible: {
@@ -32,4 +34,9 @@ definePageMeta({
 const { getCollection } = useContent()
 
 const { data: posts } = await getCollection('blog', ['title', 'path', 'description', 'date', 'tags', 'category'])
+
+const allTags = posts.value?.flatMap(post => post.tags ?? []) ?? []
+const allCategories = posts.value?.flatMap(post => post.category ? [post.category] : []) ?? []
+
+
 </script>
