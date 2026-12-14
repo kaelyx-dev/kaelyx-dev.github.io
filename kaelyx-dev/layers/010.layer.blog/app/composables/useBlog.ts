@@ -1,21 +1,50 @@
-import type { LocationQuery, LocationQueryValue, RouteLocationRaw } from 'vue-router'
+import type { Ref } from 'vue'
+import type { LocationQuery, LocationQueryRaw, LocationQueryValue, RouteLocationRaw } from 'vue-router'
+import type { FormOption } from '#layers/form/shared/types/form.types'
+import type {
+    BlogPostAccessors,
+    BlogPostDateValue,
+    BlogSearchAndFilterQueryObject,
+    BlogSearchAndFilterState,
+    SortDirection,
+    SortField,
+    SortOrder,
+} from '#layers/blog/shared/types/blog.types'
 
 /** Name of the blog index route, as set by definePageMeta in pages/blog/index.vue. */
 const BLOG_ROUTE_NAME = 'Blog'
 
-/** Query string keys used by the blog search and filter. */
 const SEARCH_QUERY_KEY = {
     TITLE: 'q',
     CATEGORY: 'c',
-    TAGS: 't'
+    TAGS: 't',
+    SORT: 's'
 } as const
 
-/**
- * Helpers for building and reading blog search and filter routes.
- */
+/** Sort order used when none is chosen. It is left out of the URL. */
+const DEFAULT_SORT_ORDER: SortOrder = 'date-desc'
+
+/** The sort orders, in the order they are offered. */
+const SORT_OPTIONS: FormOption[] = [
+    { label: 'Newest first', value: 'date-desc' },
+    { label: 'Oldest first', value: 'date-asc' },
+    { label: 'Title A to Z', value: 'title-asc' },
+    { label: 'Title Z to A', value: 'title-desc' },
+]
+
+const SEARCH_DEBOUNCE_MS = 300
+const PENDING_ATTRIBUTE = 'data-blog-filter-pending'
+const PENDING_FALLBACK_MS = 3000
+
+interface SearchAndFilterSyncOptions {
+    categoryOptions: Ref<FormOption[]>
+    tagOptions: Ref<FormOption[]>
+}
+
+
 export const useBlog = () => {
 
-    const tagListToString = (tags: string[]) => {
+    const tagListToString = (tags: readonly string[]) => {
         return tags.join(',')
     }
 
@@ -28,29 +57,206 @@ export const useBlog = () => {
         return value ?? ''
     }
 
+    /** True when the value is one of the known sort orders. */
+    const isSortOrder = (value: string): value is SortOrder => {
+        return SORT_OPTIONS.some(option => option.value === value)
+    }
+
     const getBlogRoot = (): RouteLocationRaw => ({ name: BLOG_ROUTE_NAME })
 
-    const generateSearchAndFilterQuery = ({ title, category, tags }: BlogSearchAndFilterQueryObject): RouteLocationRaw => ({
+
+    const createSearchAndFilterState = (): BlogSearchAndFilterState => ({
+        title: '',
+        category: '',
+        tags: [],
+        sort: DEFAULT_SORT_ORDER,
+    })
+
+    const toSearchAndFilterQuery = ({ title, category, tags, sort }: BlogSearchAndFilterQueryObject): LocationQueryRaw => ({
+        ...(title && { [SEARCH_QUERY_KEY.TITLE]: title }),
+        ...(category && { [SEARCH_QUERY_KEY.CATEGORY]: category }),
+        ...(tags?.length && { [SEARCH_QUERY_KEY.TAGS]: tagListToString(tags) }),
+        ...(sort && sort !== DEFAULT_SORT_ORDER && { [SEARCH_QUERY_KEY.SORT]: sort }),
+    })
+
+    const generateSearchAndFilterQuery = (state: BlogSearchAndFilterQueryObject): RouteLocationRaw => ({
         name: BLOG_ROUTE_NAME,
-        query: {
-            ...(title && { [SEARCH_QUERY_KEY.TITLE]: title }),
-            ...(category && { [SEARCH_QUERY_KEY.CATEGORY]: category }),
-            ...(tags?.length && { [SEARCH_QUERY_KEY.TAGS]: tagListToString(tags) }),
+        query: toSearchAndFilterQuery(state),
+    })
+
+    const parseSearchAndFilterQuery = (query: LocationQuery): BlogSearchAndFilterState => {
+        const sort = queryValueToString(query[SEARCH_QUERY_KEY.SORT])
+        return {
+            title: queryValueToString(query[SEARCH_QUERY_KEY.TITLE]),
+            category: queryValueToString(query[SEARCH_QUERY_KEY.CATEGORY]),
+            tags: tagStringToList(queryValueToString(query[SEARCH_QUERY_KEY.TAGS])),
+            sort: isSortOrder(sort) ? sort : DEFAULT_SORT_ORDER,
         }
-    })
+    }
 
+    const toFilterOptions = (values: Iterable<string>): FormOption[] => {
+        return [...new Set(values)]
+            .sort((a, b) => a.localeCompare(b))
+            .map(value => ({ label: value, value }))
+    }
 
-    const parseSearchAndFilterQuery = (query: LocationQuery): Required<BlogSearchAndFilterQueryObject> => ({
-        title: queryValueToString(query[SEARCH_QUERY_KEY.TITLE]),
-        category: queryValueToString(query[SEARCH_QUERY_KEY.CATEGORY]),
-        tags: tagStringToList(queryValueToString(query[SEARCH_QUERY_KEY.TAGS])),
-    })
+    const getCategoryOptions = <T>(items: readonly T[], getCategory?: BlogPostAccessors<T>['getCategory']): FormOption[] => {
+        if (!getCategory) {
+            return []
+        }
+        const found = toFilterOptions(items.flatMap(item => getCategory(item) ?? []))
+        return found.length ? [{ label: 'All categories', value: '' }, ...found] : []
+    }
+
+    const getTagOptions = <T>(items: readonly T[], getTags?: BlogPostAccessors<T>['getTags']): FormOption[] => {
+        return getTags ? toFilterOptions(items.flatMap(item => getTags(item) ?? [])) : []
+    }
+
+    const toTime = (value: BlogPostDateValue): number | undefined => {
+        if (value === undefined) {
+            return undefined
+        }
+        const time = new Date(value).getTime()
+        return Number.isNaN(time) ? undefined : time
+    }
+
+    const sortPosts = <T>(
+        items: readonly T[],
+        order: SortOrder,
+        getTitle: NonNullable<BlogPostAccessors<T>['getTitle']>,
+        getDate: NonNullable<BlogPostAccessors<T>['getDate']>,
+    ): T[] => {
+        const [field, dir] = order.split('-') as [SortField, SortDirection]
+        const direction = dir === 'asc' ? 1 : -1
+
+        return [...items].sort((a, b) => {
+            if (field === 'title') {
+                return getTitle(a).localeCompare(getTitle(b), undefined, { sensitivity: 'base' }) * direction
+            }
+            const timeA = toTime(getDate(a))
+            const timeB = toTime(getDate(b))
+            if (timeA === undefined || timeB === undefined) {
+                return (timeA === undefined ? 1 : 0) - (timeB === undefined ? 1 : 0)
+            }
+            return (timeA - timeB) * direction
+        })
+    }
+
+    const filterAndSortPosts = <T>(items: readonly T[], state: BlogSearchAndFilterState, accessors: BlogPostAccessors<T>): T[] => {
+        const { searchText, getCategory, getTags, getTitle, getDate } = accessors
+        const term = state.title.trim().toLowerCase()
+
+        const matches = items.filter((item) => {
+            if (term && !(searchText?.(item) ?? String(item)).toLowerCase().includes(term)) {
+                return false
+            }
+            if (state.category && getCategory?.(item) !== state.category) {
+                return false
+            }
+            if (state.tags.length) {
+                const itemTags = getTags?.(item) ?? []
+                if (!state.tags.every(tag => itemTags.includes(tag))) {
+                    return false
+                }
+            }
+            return true
+        })
+
+        return getTitle && getDate ? sortPosts(matches, state.sort, getTitle, getDate) : matches
+    }
+
+    const syncSearchAndFilterQuery = (state: Ref<BlogSearchAndFilterState>, { categoryOptions, tagOptions }: SearchAndFilterSyncOptions): void => {
+        const route = useRoute()
+        const router = useRouter()
+        const nuxtApp = useNuxtApp()
+        const queryKeys: string[] = Object.values(SEARCH_QUERY_KEY)
+
+        useHead({
+            script: [{
+                key: 'blog-filter-pending',
+                tagPosition: 'head',
+                innerHTML: `(function(){var p=new URLSearchParams(location.search);`
+                    + `if(${JSON.stringify(queryKeys)}.some(function(k){return p.has(k)})){`
+                    + `var d=document.documentElement;d.setAttribute('${PENDING_ATTRIBUTE}','');`
+                    + `setTimeout(function(){d.removeAttribute('${PENDING_ATTRIBUTE}')},${PENDING_FALLBACK_MS})}})()`,
+            }],
+        })
+
+        const applyQuery = (): void => {
+            const parsed = parseSearchAndFilterQuery(route.query)
+            const knownCategories = new Set(categoryOptions.value.map(option => option.value))
+            const knownTags = new Set(tagOptions.value.map(option => option.value))
+            state.value = {
+                ...parsed,
+                category: knownCategories.has(parsed.category) ? parsed.category : '',
+                tags: parsed.tags.filter(tag => knownTags.has(tag)),
+            }
+        }
+
+        const writeQuery = (): void => {
+            const others = Object.fromEntries(Object.entries(route.query).filter(([key]) => !queryKeys.includes(key)))
+            const current = state.value
+            router.replace({ query: { ...others, ...toSearchAndFilterQuery({ ...current, title: current.title.trim() }) } })
+        }
+
+        let syncEnabled = false
+        let searchTimer: ReturnType<typeof setTimeout> | undefined
+
+        const clearSearchTimer = (): void => {
+            if (searchTimer) {
+                clearTimeout(searchTimer)
+                searchTimer = undefined
+            }
+        }
+
+        watch(() => state.value.title, () => {
+            if (!syncEnabled) {
+                return
+            }
+            clearSearchTimer()
+            searchTimer = setTimeout(writeQuery, SEARCH_DEBOUNCE_MS)
+        })
+
+        watch(() => [state.value.category, state.value.tags, state.value.sort], () => {
+            if (!syncEnabled) {
+                return
+            }
+            clearSearchTimer()
+            writeQuery()
+        }, { deep: true })
+
+        onBeforeUnmount(clearSearchTimer)
+
+        const init = (): void => {
+            applyQuery()
+            nextTick(() => {
+                syncEnabled = true
+                document.documentElement.removeAttribute(PENDING_ATTRIBUTE)
+            })
+        }
+
+        if (import.meta.client && !nuxtApp.isHydrating) {
+            init()
+        }
+        else {
+            onMounted(init)
+        }
+    }
 
     return {
         getBlogRoot,
+        createSearchAndFilterState,
         generateSearchAndFilterQuery,
         parseSearchAndFilterQuery,
+        getCategoryOptions,
+        getTagOptions,
+        sortPosts,
+        filterAndSortPosts,
+        syncSearchAndFilterQuery,
         BLOG_ROUTE_NAME,
+        SEARCH_QUERY_KEY,
+        DEFAULT_SORT_ORDER,
+        SORT_OPTIONS,
     }
 
 }
