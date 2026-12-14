@@ -13,6 +13,31 @@ export interface DevBuildInfo {
   compatibilityDate: string
   /** Git state when the dev server started. Empty values if git is not available. */
   git: DevGitInfo
+  /** Details from the project's package.json. */
+  npm: DevNpmInfo
+}
+
+export interface DevNpmInfo {
+  name: string
+  version: string
+  type: string
+  private: boolean
+  packageManager: string
+  engines: Record<string, string>
+  scripts: Record<string, string>
+  dependencyGroups: DevNpmDependencyGroup[]
+}
+
+export interface DevNpmDependencyGroup {
+  key: string
+  label: string
+  dependencies: DevNpmDependency[]
+}
+
+export interface DevNpmDependency {
+  name: string
+  declared: string
+  installed: string
 }
 
 /** A module from a package or from Nuxt itself. */

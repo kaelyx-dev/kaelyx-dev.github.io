@@ -118,7 +118,9 @@
         </tbody>
       </table>
     </BaseSection>
+  </BaseRow>
 
+  <BaseRow>
     <BaseSection title="layers loaded">
       <table>
         <thead>
@@ -149,6 +151,83 @@
       </table>
     </BaseSection>
   </BaseRow>
+
+  <BaseSection title="npm package">
+    <BaseRow>
+      <BaseSection title="package">
+        <table>
+          <tbody>
+            <tr>
+              <th>Name</th>
+              <td>{{ npm.name || '-' }}</td>
+            </tr>
+            <tr>
+              <th>Version</th>
+              <td>{{ npm.version || '-' }}</td>
+            </tr>
+            <tr>
+              <th>Module type</th>
+              <td>{{ npm.type }}</td>
+            </tr>
+            <tr>
+              <th>Private</th>
+              <td>{{ npm.private ? 'yes' : 'no' }}</td>
+            </tr>
+            <tr>
+              <th>Package manager</th>
+              <td>{{ npm.packageManager || '-' }}</td>
+            </tr>
+            <tr v-for="(range, engine) in npm.engines" :key="engine">
+              <th>Engine: {{ engine }}</th>
+              <td>{{ range }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </BaseSection>
+
+      <BaseSection title="scripts">
+        <table>
+          <thead>
+            <tr>
+              <th>Script</th>
+              <th>Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(command, script) in npm.scripts" :key="script">
+              <td>{{ script }}</td>
+              <td><code>{{ command }}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </BaseSection>
+    </BaseRow>
+
+    <BaseRow>
+      <BaseSection
+        v-for="group in npm.dependencyGroups"
+        :key="group.key"
+        :title="`${group.label} (${group.dependencies.length})`"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Declared</th>
+              <th>Installed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="dependency in group.dependencies" :key="dependency.name">
+              <td>{{ dependency.name }}</td>
+              <td>{{ dependency.declared }}</td>
+              <td>{{ dependency.installed || 'not installed' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </BaseSection>
+    </BaseRow>
+  </BaseSection>
 </template>
 
 <script lang="ts" setup>
@@ -162,8 +241,9 @@ import type { Collections } from '@nuxt/content';
 const environment = import.meta.env.MODE;
 
 const config = useRuntimeConfig();
-const devInfo = config.public.devInfo as DevBuildInfo;
+const devInfo = config.public.devInfo as unknown as DevBuildInfo;
 const baseURL = config.app.baseURL;
+const npm = devInfo.npm;
 
 const themeList = Object.values(themes);
 
