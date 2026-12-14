@@ -1,6 +1,6 @@
 <template>
-  <BaseColumn gap="s">
-    <BaseRow gap="s">
+  <BaseColumn gap="3xs">
+    <BaseRow gap="xs">
       <FormInput
         :model-value="filters.title"
         type="search"

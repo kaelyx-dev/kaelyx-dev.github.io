@@ -9,14 +9,12 @@
     gap: space('3xs');
 
     &__chip {
-      // Keeps the hidden checkbox inside the chip, so focusing it does not scroll the page
       position: relative;
       display: inline-flex;
       align-items: center;
-      padding: space('3xs') space('2xs');
+      padding: space('4xs') space('3xs');
       background-color: theme.colour(surface-sunken);
       border: 1px solid theme.colour(border);
-      border-radius: 999px;
       cursor: pointer;
 
       &:hover {
