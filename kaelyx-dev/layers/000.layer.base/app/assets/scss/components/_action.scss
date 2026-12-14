@@ -72,8 +72,17 @@
     }
 
     // No hover background, so it follows --action--<type>-background (set by the background prop).
-    @include define-action-type('text', transparent, theme.colour(text), theme.colour(text-subtle));
-    @include define-action-type('link', transparent, theme.colour(text), theme.colour(text-muted));
+    @include define-action-type('text', 
+    transparent, theme.colour(text), 
+    theme.colour(text-muted),
+    transparent,
+    theme.colour(text-subtle)
+    );
+
+    @include define-action-type('link',
+    transparent, 
+    theme.colour(text)
+    );
         
     @include define-action-type('primary', 
     theme.role(primary), // background
