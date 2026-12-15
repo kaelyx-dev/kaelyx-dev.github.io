@@ -1,0 +1,29 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// Case converter tool: layers/015.layer.tools/app/tools/CaseConverter.vue.
+@layer components {
+  .case-converter {
+    &__results {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: space('3xs') space('s');
+      margin: 0;
+    }
+
+    // Each label and value pair sits on one row of the parent grid
+    &__result {
+      display: contents;
+    }
+
+    &__label {
+      color: theme.colour(text-muted);
+      @include font-size('p3');
+    }
+
+    &__value {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}

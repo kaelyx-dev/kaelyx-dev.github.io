@@ -1,0 +1,17 @@
+// Tools list on pages/tools/index.vue: a grid of ToolEntry cards.
+@layer components {
+  .tool-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    > li > * {
+      inline-size: 100%;
+
+      > * {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+    }
+  }
+}
