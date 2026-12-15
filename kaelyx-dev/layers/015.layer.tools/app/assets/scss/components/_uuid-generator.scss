@@ -1,0 +1,13 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// UUID generator tool: layers/015.layer.tools/app/tools/UuidGenerator.vue.
+@layer components {
+  .uuid-generator {
+    &__output {
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+  }
+}
