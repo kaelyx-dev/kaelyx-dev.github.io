@@ -1,9 +1,9 @@
 @use '@themes/api' as theme;
 @use '@styles/tools' as *;
 
+// Element defaults for every table, plus BaseTable: layers/000.layer.base/app/components/base/Table.
 @layer components {
     table {
-        
         border-collapse: collapse;
 
         th,
@@ -32,6 +32,71 @@
 
         tbody tr:nth-child(even) {
             background-color: var(--table-row-stripe-background, #{theme.colour(surface-sunken)});
+        }
+    }
+
+    // A block wrapper, so the table can fill it (a table directly in a flex column does not always
+    // stretch) and scroll sideways on narrow screens instead of overflowing the page.
+    .base-table {
+        --table-column-gap: #{space('s')};
+        @include spaces(--table-column-gap, 'gap-');
+
+        max-inline-size: 100%;
+        overflow-x: auto;
+
+        &--fill > .base-table__table {
+            inline-size: 100%;
+        }
+
+        &--plain {
+            --table-row-stripe-background: transparent;
+        }
+
+        &__table {
+            :is(th, td):not(:last-child) {
+                padding-inline-end: var(--table-column-gap);
+            }
+        }
+
+        &__caption {
+            caption-side: top;
+            text-align: start;
+            padding-block-end: space('2xs');
+            color: theme.colour(text-muted);
+
+            // Hidden from view but still read by screen readers
+            &--hidden {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
+
+        &__cell {
+            &--center {
+                text-align: center;
+            }
+
+            &--end {
+                text-align: end;
+            }
+
+            // As narrow as the content allows; a width of 1% makes the browser give it no spare space
+            &--shrink {
+                inline-size: 1%;
+                white-space: nowrap;
+            }
+
+            &--break {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        &__empty {
+            color: theme.colour(text-muted);
         }
     }
 }
