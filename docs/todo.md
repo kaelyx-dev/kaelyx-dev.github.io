@@ -34,7 +34,6 @@
 * SHA-256 Hash Generator
 * File checksum tool
 * Password generator
-* Passphrase generator
 
 ### Generators
 * UUID/ULID Generator
