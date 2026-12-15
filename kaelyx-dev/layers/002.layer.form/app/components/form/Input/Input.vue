@@ -1,6 +1,7 @@
 <template>
   <FormField v-bind="fieldProps" v-slot="control">
     <input
+      v-bind="props.constraints"
       v-model="model"
       :class="['field__control', 'input', `input--${props.type}`]"
       :id="control.id"

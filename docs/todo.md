@@ -16,7 +16,7 @@
 
 ### Colour and Design
 * Colour Picker Tool (includes tints/ gradients from white to black, RGB2HEX, HEX2RGB, LAB, CMYK, HSL, OKLAB, etc.)
-* Contrast Checker tool (checks contrast ratios between foreground and background colors for accessibility)
+* Contrast Checker tool (checks contrast ratios between foreground and background colors for accessibility, gives a text colour too, white or black based on contrast)
 * CSS Gradient Generator
 * Box shadow generator
 * Cubic Bezier Easing Editor
@@ -37,7 +37,6 @@
 * Passphrase generator
 
 ### Generators
-* QR Code Generator Tool
 * UUID/ULID Generator
 
 ### Data and Format Conversion

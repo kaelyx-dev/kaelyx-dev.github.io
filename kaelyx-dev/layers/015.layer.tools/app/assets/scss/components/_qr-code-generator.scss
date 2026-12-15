@@ -1,0 +1,25 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// QR code generator tool: layers/015.layer.tools/app/tools/QrCodeGenerator.vue.
+@layer components {
+  .qr-code-generator {
+    &__canvas {
+      align-self: start;
+      max-inline-size: 100%;
+      block-size: auto !important;
+
+      // Checkerboard so transparent areas show as transparent, not as the page background
+      &--transparent {
+        background-color: theme.colour(background);
+        background-image: conic-gradient(
+          theme.colour(surface-sunken) 25%,
+          transparent 0 50%,
+          theme.colour(surface-sunken) 0 75%,
+          transparent 0
+        );
+        background-size: 16px 16px;
+      }
+    }
+  }
+}

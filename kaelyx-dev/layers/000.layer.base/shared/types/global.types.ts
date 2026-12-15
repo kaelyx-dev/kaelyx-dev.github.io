@@ -11,6 +11,13 @@ export type ActionType =
     | 'warning'
     | 'danger'
 
+/** Data for navigator.share, as built by useInteractive().createNativeShareObject. */
+export type NativeShareObject = {
+    title: string,
+    text: string,
+    url: string
+}
+
 /** Browsing context for a link, as in the HTML `target` attribute. */
 export type NavigationTarget = '_blank' | '_self' | '_parent' | '_top'
 

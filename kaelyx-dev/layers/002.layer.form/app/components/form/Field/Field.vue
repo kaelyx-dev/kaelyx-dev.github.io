@@ -12,8 +12,9 @@
     >
       {{ props.label }}<span v-if="props.required" class="field__required" aria-hidden="true"> *</span>
     </component>
-    <p v-if="props.hint" :id="hintId" class="field__hint">{{ props.hint }}</p>
+    <p v-if="props.hint && !hintBelowControl" :id="hintId" class="field__hint">{{ props.hint }}</p>
     <slot v-bind="control" />
+    <p v-if="props.hint && hintBelowControl" :id="hintId" class="field__hint">{{ props.hint }}</p>
     <p v-if="props.error" :id="errorId" class="field__error">{{ props.error }}</p>
   </component>
 </template>
@@ -23,7 +24,11 @@ import { computed, useId } from 'vue'
 import type { FieldProps } from './Field.type'
 import type { FormFieldSlotProps } from '#layers/form/shared/types/form.types'
 
-const props = defineProps<FieldProps>()
+const props = withDefaults(defineProps<FieldProps>(), {
+  hintPosition: 'below-control',
+})
+
+const hintBelowControl = computed(() => props.hintPosition === 'below-control')
 
 const generatedId = useId()
 const id = computed(() => props.id ?? generatedId)
@@ -44,6 +49,7 @@ const control = computed<FormFieldSlotProps>(() => ({
 
 const classes = computed(() => [
   'field',
+  `field--hint-${props.hintPosition}`,
   {
     'field--invalid': props.error,
     'field--disabled': props.disabled,

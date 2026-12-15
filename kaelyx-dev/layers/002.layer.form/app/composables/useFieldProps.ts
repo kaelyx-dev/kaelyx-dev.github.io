@@ -10,6 +10,7 @@ export const useFieldProps = (props: FormFieldProps) => computed<FormFieldProps>
     label: props.label,
     hideLabel: props.hideLabel,
     hint: props.hint,
+    hintPosition: props.hintPosition,
     error: props.error,
     required: props.required,
     disabled: props.disabled,

@@ -5,6 +5,9 @@ export interface FormOption {
     disabled?: boolean
 }
 
+/** Where FormField shows the hint, relative to the label and the control. */
+export type FormHintPosition = 'below-control' | 'beside-label' | 'below-label'
+
 /**
  * Props shared by every form control. The control passes them to FormField, which renders the label,
  * hint and error and links them to the control for assistive technology.
@@ -14,8 +17,10 @@ export interface FormFieldProps {
     label: string
     /** Hides the label on screen but keeps it for screen readers, e.g. in a compact filter bar. */
     hideLabel?: boolean
-    /** Help text shown under the label. */
+    /** Help text for the control. */
     hint?: string
+    /** Where the hint shows. Defaults to 'below-control'. */
+    hintPosition?: FormHintPosition
     /** Error message. When set, the field shows as invalid. */
     error?: string
     required?: boolean

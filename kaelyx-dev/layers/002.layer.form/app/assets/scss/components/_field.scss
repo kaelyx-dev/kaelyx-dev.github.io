@@ -79,6 +79,66 @@
       }
     }
 
+    &--hint-below-control &__hint {
+      padding-block-start: space('4xs');
+    }
+
+    // Hint on the label's line. Grid keeps the flat markup, so a fieldset's legend stays its first child.
+    &--hint-beside-label {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      column-gap: space('3xs');
+      row-gap: space('4xs');
+
+      > * {
+        grid-column: 1 / -1;
+        margin-block-start: 0;
+      }
+
+      // Float stops the legend rendering in the fieldset border, so it becomes a grid item
+      > .field__label {
+        grid-column: 1;
+        float: inline-start;
+      }
+
+      > .field__hint {
+        grid-column: 2;
+      }
+
+      > .field__label--hidden + .field__hint {
+        grid-column: 1 / -1;
+      }
+    }
+
+    // Control first with the label centred beside it, like a checkbox. Hint and error go under the
+    // label, whatever the hint position. Comes after the hint layouts so it wins over them.
+    &--inline {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: space('2xs');
+      row-gap: space('4xs');
+
+      > * {
+        grid-column: 2;
+        margin-block-start: 0;
+      }
+
+      > .field__control,
+      > .field__label {
+        grid-row: 1;
+      }
+
+      > .field__control {
+        grid-column: 1;
+      }
+
+      > .field__hint {
+        padding-block-start: 0;
+      }
+    }
+
     &--invalid &__control {
       border-color: theme.role(danger);
     }

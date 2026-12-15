@@ -1,0 +1,29 @@
+@use '@styles/tools' as *;
+
+// FormColour: layers/002.layer.form/app/components/form/Colour. A native colour input, using .field__control.
+@layer components {
+  .colour {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: space('4xs');
+    cursor: pointer;
+
+    // Let the chosen colour fill the control, without the browser's own inner border
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    // Kept apart: a browser drops a whole selector list if it has a pseudo-element it does not know
+    &::-webkit-color-swatch {
+      border: 0;
+    }
+
+    &::-moz-color-swatch {
+      border: 0;
+    }
+
+    &--stacked {
+      inline-size: 100%;
+    }
+  }
+}

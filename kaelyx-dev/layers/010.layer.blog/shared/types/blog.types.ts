@@ -7,12 +7,6 @@ export type BlogPost = {
     tags: string[]
 }
 
-export type NativeShareObject = {
-    title: string,
-    text: string,
-    url: string
-}
-
 export type SortField = 'date' | 'title'
 export type SortDirection = 'asc' | 'desc'
 export type SortOrder = `${SortField}-${SortDirection}`
