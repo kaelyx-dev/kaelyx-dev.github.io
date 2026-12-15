@@ -13,36 +13,49 @@
 
 
 ## Tool Ideas
+
+### Colour and Design
 * Colour Picker Tool (includes tints/ gradients from white to black, RGB2HEX, HEX2RGB, LAB, CMYK, HSL, OKLAB, etc.)
 * Contrast Checker tool (checks contrast ratios between foreground and background colors for accessibility)
-* QR Code Generator Tool
-* Timestamp converter
+* CSS Gradient Generator
 * Box shadow generator
-* MD5 Hash Generator
-* SHA-256 Hash Generator
-* SHA-1 Hash Generator
+* Cubic Bezier Easing Editor
+
+### Encoding and Decoding
 * URL Encoder/Decoder Tool
 * Base64 URL Safe Encoder/Decoder Tool
-* UUID/ULID Generator
-* Passphrase generator
-* Password generator
-* Filecheckshum tool
-* JWT Decoder tool
 * Html Entity enc/dec
-* CSS Gradient Generator
-* Cubic Bezier Easing Editor
+* Image to Base64 Data URI Converter
+* JWT Decoder tool
+
+### Hashing and Security
+* MD5 Hash Generator
+* SHA-1 Hash Generator
+* SHA-256 Hash Generator
+* File checksum tool
+* Password generator
+* Passphrase generator
+
+### Generators
+* QR Code Generator Tool
+* UUID/ULID Generator
+
+### Data and Format Conversion
 * JSON to YAML Converter
 * JSON to CSV Converter
+* Number Base Converter
+* Timestamp converter
+
+### Text
 * Word and Character Counter
 * Sort and Dedupe Lines Tool
 * Regex Tester
+
+### Dev and Sysadmin
 * Cron Expression Explainer
 * Chmod Calculator
 * CIDR / Subnet Calculator
 * User Agent Parser
-* Image to Base64 Data URI Converter
-* Number Base Converter
-* Cubic Bezier Easing Editor
 
 ## Blog Ideas
 * Turning Multiplayer Game Features into a web2print site
