@@ -1,0 +1,14 @@
+---
+name: "TS Kit"
+description: "A TypeScript utility library"
+live_link: "https://kaelyx.dev/ts-kit/"
+repository: "https://github.com/kaelyx-dev/ts-kit"
+tags: []
+promoted: true
+
+additional_info:
+  license: "MIT"
+  npm: "https://www.npmjs.com/package/@kaelyx/ts-kit"
+---
+
+Ts-kit is a TypeScript utility library that provides a collection of helpful functions and types to streamline development with TypeScript.

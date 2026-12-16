@@ -1,15 +1,21 @@
 <template>
-    <BaseAction icon-size="h3" icon="share" :tooltip="'Share this post'" @click="handleShareClick" />
+    <BaseAction icon-size="h3" icon="share" :tooltip="props.tooltip" @click="handleShareClick" />
 </template>
 <script lang="ts" setup>
+
+import type { ShareProps } from "./Share.type"
+
+const props = withDefaults(defineProps<ShareProps>(), {
+    text: 'Check out this page!',
+    tooltip: 'Share this page'
+})
 
 const handleShareClick = async () => {
     useInteractive().nativeShare(
         useInteractive().createNativeShareObject({
-            text: 'Check out this blog post!',
+            text: props.text,
         })
     )
 }
-
 
 </script>

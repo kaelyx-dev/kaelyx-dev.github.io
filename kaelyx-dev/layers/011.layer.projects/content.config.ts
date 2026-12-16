@@ -8,8 +8,20 @@ export default defineContentConfig({
       type: 'page',
       source: rootSource('projects/**/*.md'),
       schema: z.object({
-        date: z.date(),
-        tags: z.array(z.string()).default([])
+        name: z.string(),
+        description: z.string().optional(),
+        live_link: z.url().optional(),
+        image: z.string().optional().or(z.url().optional()),
+        repository: z.url().optional(),
+        tags: z.array(z.string()).default([]),
+        promoted: z.boolean().default(false),
+
+        additional_info: z.object({
+          documentation: z.url().optional(),
+          license: z.string().optional(),
+          npm: z.url().optional()
+        }).optional()
+        
       })
     })
   }

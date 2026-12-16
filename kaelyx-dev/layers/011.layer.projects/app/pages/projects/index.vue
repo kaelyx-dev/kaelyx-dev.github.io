@@ -29,5 +29,5 @@ definePageMeta({
 const { getCollection } = useContent()
 
 // Only the fields the listing needs, so full bodies are not shipped in the payload
-const { data: projects } = await getCollection('projects', ['title', 'path', 'description', 'date', 'tags'])
+const { data: projects } = await getCollection('projects', ['title', 'path', 'description', 'tags'])
 </script>

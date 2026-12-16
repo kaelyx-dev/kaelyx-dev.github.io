@@ -1,7 +1,11 @@
 <template>
+  <section v-if="project">
+  </section>
   <article v-if="project">
-    <h1>{{ project.title }}</h1>
-    <ContentRenderer :value="project" />
+    <BaseColumn>  
+      <BaseText component="h1" :text="project.title" />
+      <ContentRenderer :value="project" />
+    </BaseColumn>
   </article>
 </template>
 
@@ -14,4 +18,11 @@ const { data: project } = await getPage('projects', { path: route.path })
 if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
+
+definePageMeta({
+  NavigationMeta: {
+    parent: 'Projects',
+    visible: { header: false, footer: false }
+  }
+})
 </script>

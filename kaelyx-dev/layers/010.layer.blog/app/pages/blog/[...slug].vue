@@ -5,7 +5,7 @@
       <BaseRow align="center">
         <FeaturesReadTime v-if="contentElement" :el="contentElement" />
         <BaseRow gap="2xs">
-          <FeaturesShare />
+          <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />
           <FeaturesCopy />
         </BaseRow>
       </BaseRow>
