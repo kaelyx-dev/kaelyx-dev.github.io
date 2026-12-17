@@ -2,12 +2,10 @@
   <section>
     <BaseRow justify="between" align="center">
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
-      <BaseRow align="center">
         <FeaturesReadTime v-if="contentElement" :el="contentElement" />
         <BaseRow gap="2xs">
           <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />
           <FeaturesCopy />
-        </BaseRow>
       </BaseRow>
     </BaseRow>
   </section>
