@@ -13,7 +13,7 @@
 
       <BaseRow justify="between">
         <BaseColumn gap="2xs">
-          <BaseText component="h1" :text="project.title" />
+          <BaseText component="h1" :text="project.name" />
           <BaseText component="p" :text="project.description" colour="primary" />
         </BaseColumn>
         <BaseRow>
@@ -33,12 +33,12 @@
             <BaseAction component="p" :text="project.additional_info?.npm" colour="primary" :href="project.additional_info?.npm" />
           </BaseSection>
           
-          <BaseSection gap="3xs" title="Repository" v-if="project.repository">
-            <BaseAction component="p" :text="project.repository" colour="primary" :href="project.repository" />
+          <BaseSection gap="3xs" title="Repository" v-if="project.additional_info?.repository">
+            <BaseAction component="p" :text="project.additional_info?.repository" colour="primary" :href="project.additional_info?.repository" />
           </BaseSection>
           
-          <BaseSection gap="3xs" title="Live" v-if="project.live_link">
-            <BaseAction component="p" :text="project.live_link" colour="primary" :href="project.live_link" />
+          <BaseSection gap="3xs" title="Live" v-if="project.additional_info?.live_link">
+            <BaseAction component="p" :text="project.additional_info?.live_link" colour="primary" :href="project.additional_info?.live_link" />
           </BaseSection>
           
           <BaseSection gap="2xs" title="Licence" v-if="project.additional_info?.license">
