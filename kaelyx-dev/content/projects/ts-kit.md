@@ -3,7 +3,7 @@ name: "TS Kit"
 description: "A TypeScript utility library"
 live_link: "https://kaelyx.dev/ts-kit/"
 repository: "https://github.com/kaelyx-dev/ts-kit"
-tags: []
+tags: ["TypeScript", "Utility", "Library"]
 promoted: true
 
 additional_info:

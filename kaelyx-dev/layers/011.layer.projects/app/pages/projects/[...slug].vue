@@ -9,9 +9,47 @@
     </BaseRow>
   </section>
   <article v-if="project">
-    <BaseColumn>  
-      <BaseText component="h1" :text="project.title" />
+    <BaseColumn>
+
+      <BaseRow justify="between">
+        <BaseColumn gap="2xs">
+          <BaseText component="h1" :text="project.title" />
+          <BaseText component="p" :text="project.description" colour="primary" />
+        </BaseColumn>
+        <BaseRow>
+          <BaseText component="p" :text="project.tags.map(e => `#${e}`).join(', ')" colour="primary" />
+        </BaseRow>
+      </BaseRow>
+
+      <BaseSection gap="2xs" title="Project Information">
+        <BaseSeparator orientation="horizontal" />
+
+        <BaseRow gap="4xs">
+          <BaseSection gap="3xs" title="Documentation" v-if="project.additional_info?.documentation">
+            <BaseText component="p" :text="project.additional_info?.documentation" colour="primary" />
+          </BaseSection>
+          
+          <BaseSection gap="3xs" title="NPM" v-if="project.additional_info?.npm">
+            <BaseAction component="p" :text="project.additional_info?.npm" colour="primary" :href="project.additional_info?.npm" />
+          </BaseSection>
+          
+          <BaseSection gap="3xs" title="Repository" v-if="project.repository">
+            <BaseAction component="p" :text="project.repository" colour="primary" :href="project.repository" />
+          </BaseSection>
+          
+          <BaseSection gap="3xs" title="Live" v-if="project.live_link">
+            <BaseAction component="p" :text="project.live_link" colour="primary" :href="project.live_link" />
+          </BaseSection>
+          
+          <BaseSection gap="2xs" title="Licence" v-if="project.additional_info?.license">
+            <BaseText component="p" :text="project.additional_info?.license" colour="primary" />
+          </BaseSection>
+        </BaseRow>
+        
+        <BaseSeparator orientation="horizontal" />
+      </BaseSection>
       <ContentRenderer :value="project" />
+
     </BaseColumn>
   </article>
 </template>
