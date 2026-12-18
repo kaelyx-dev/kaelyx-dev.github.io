@@ -1,12 +1,12 @@
 ---
 name: "TS Kit"
 description: "A TypeScript utility library"
-live_link: "https://kaelyx.dev/ts-kit/"
-repository: "https://github.com/kaelyx-dev/ts-kit"
 tags: ["TypeScript", "Utility", "Library"]
 promoted: true
 
 additional_info:
+  live_link: "https://kaelyx.dev/ts-kit/"
+  repository: "https://github.com/kaelyx-dev/ts-kit"
   license: "MIT"
   npm: "https://www.npmjs.com/package/@kaelyx/ts-kit"
 ---

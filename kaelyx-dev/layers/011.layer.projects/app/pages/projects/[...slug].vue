@@ -30,15 +30,15 @@
           </BaseSection>
           
           <BaseSection gap="3xs" title="NPM" v-if="project.additional_info?.npm">
-            <BaseAction component="p" :text="project.additional_info?.npm" colour="primary" :href="project.additional_info?.npm" />
+            <BaseAction colour="primary" :href="project.additional_info.npm">{{ project.additional_info.npm }}</BaseAction>
           </BaseSection>
           
           <BaseSection gap="3xs" title="Repository" v-if="project.additional_info?.repository">
-            <BaseAction component="p" :text="project.additional_info?.repository" colour="primary" :href="project.additional_info?.repository" />
+            <BaseAction colour="primary" :href="project.additional_info.repository">{{ project.additional_info.repository }}</BaseAction>
           </BaseSection>
           
           <BaseSection gap="3xs" title="Live" v-if="project.additional_info?.live_link">
-            <BaseAction component="p" :text="project.additional_info?.live_link" colour="primary" :href="project.additional_info?.live_link" />
+            <BaseAction colour="primary" :href="project.additional_info.live_link">{{ project.additional_info.live_link }}</BaseAction>
           </BaseSection>
           
           <BaseSection gap="2xs" title="Licence" v-if="project.additional_info?.license">
