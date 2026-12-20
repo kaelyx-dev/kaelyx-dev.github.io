@@ -49,6 +49,17 @@ export default defineNuxtConfig({
       }
     }
   },
+  vite: {
+    optimizeDeps: {
+      // Pre-bundle ts-kit subpaths so Vite does not find them late and reload the page in dev
+      include: [
+        '@kaelyx/ts-kit',
+        '@kaelyx/ts-kit/object',
+        '@kaelyx/ts-kit/result',
+        '@kaelyx/ts-kit/string'
+      ]
+    }
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   typescript: {
