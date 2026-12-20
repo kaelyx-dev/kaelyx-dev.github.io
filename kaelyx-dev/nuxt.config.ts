@@ -51,7 +51,6 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      // Pre-bundle ts-kit subpaths so Vite does not find them late and reload the page in dev
       include: [
         '@kaelyx/ts-kit',
         '@kaelyx/ts-kit/object',
@@ -72,5 +71,3 @@ export default defineNuxtConfig({
     extends: loadDevelopmentLayers()
   }
 })
-
-

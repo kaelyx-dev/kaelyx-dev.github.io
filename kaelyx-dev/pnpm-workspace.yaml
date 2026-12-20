@@ -5,7 +5,6 @@ minimumReleaseAgeExclude:
   - '@rollup/plugin-alias@6.0.1'
   - '@rollup/plugin-terser@1.0.2'
   - rolldown@1.2.15
-# @nuxtjs/mdc (via @nuxt/content) adds `@nuxtjs/mdc > ...` optimizeDeps entries, which Vite can
-# only resolve when the package is linked at the root of node_modules
+
 publicHoistPattern:
   - '@nuxtjs/mdc'
