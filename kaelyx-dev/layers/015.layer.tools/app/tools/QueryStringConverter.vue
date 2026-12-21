@@ -45,7 +45,7 @@ defineToolMeta({
   description: 'Convert an object to a URL query string, and a query string back to an object.',
   keywords: ['query', 'querystring', 'search params', 'url', 'json', 'encode', 'decode', 'parse'],
   order: 2,
-  navigation: true,
+  navigation: false,
 })
 
 const objectInput = ref('{\n  "q": "red shoes",\n  "page": 2,\n  "tags": ["new", "sale"]\n}')

@@ -18,7 +18,7 @@ defineToolMeta({
   description: 'Convert text between camelCase, snake_case, kebab-case, PascalCase and other cases.',
   keywords: ['camel', 'snake', 'kebab', 'pascal', 'constant', 'title', 'case'],
   order: 1,
-  navigation: true,
+  navigation: false,
 })
 
 const CASES: readonly { style: ConvertCaseStyle, label: string }[] = [
