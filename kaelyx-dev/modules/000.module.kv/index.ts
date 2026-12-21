@@ -1,4 +1,7 @@
-import { defineNuxtModule, addTemplate, addTypeTemplate, addImports, createResolver, updateTemplates, useLogger } from '@nuxt/kit'
+import {
+  defineNuxtModule, addTemplate, addTypeTemplate, addServerTemplate, addImports, addServerImports, createResolver,
+  updateTemplates, useLogger,
+} from '@nuxt/kit'
 import { readFile, readdir } from 'node:fs/promises'
 import { watch, type FSWatcher } from 'node:fs'
 import { resolve } from 'pathe'
@@ -17,6 +20,8 @@ declare module '@nuxt/schema' {
 }
 
 const TEMPLATE_FILENAME = 'kv-defaults.mjs'
+/** Virtual module holding the same store for Nitro server code, read through useServerKv(). */
+const SERVER_TEMPLATE_FILENAME = '#kv-defaults'
 
 export default defineNuxtModule<KvOptions>({
   meta: { name: 'kv', configKey: 'kv' },
@@ -81,6 +86,28 @@ export default defineNuxtModule<KvOptions>({
         `declare module '#build/kv-defaults.mjs' { const d: Record<string, unknown>; export default d }`,
     })
 
+    // Server copy of the store. getContents runs on each Nitro build, so it picks up kv:extend changes and dev reloads
+    addServerTemplate({
+      filename: SERVER_TEMPLATE_FILENAME,
+      getContents: () => `export default ${JSON.stringify(kv, null, 2)}`,
+    })
+    addTypeTemplate({
+      filename: 'types/kv-server-defaults.d.ts',
+      getContents: () =>
+        `declare module '${SERVER_TEMPLATE_FILENAME}' { const d: Record<string, unknown>; export default d }`,
+    }, { nitro: true, nuxt: false })
+
+    addServerImports([
+      { name: 'useServerKv', from: r('./runtime/server/useServerKv') },
+      { name: 'LIST_DELIMITER', from: r('./runtime/shared') },
+    ])
+
+    // Captured so a dev config change can ask Nitro to rebuild with the new server template
+    let reloadNitro: (() => Promise<unknown>) | undefined
+    nuxt.hook('nitro:init', (nitro) => {
+      reloadNitro = () => nitro.hooks.callHook('rollup:reload')
+    })
+
     addImports([
       { name: 'useKv', from: r('./runtime/useKv') },
       { name: 'LIST_DELIMITER', from: r('./runtime/useKv') },
@@ -92,7 +119,8 @@ export default defineNuxtModule<KvOptions>({
     /**
      * Watches every config directory and extra .conf file. On a change the store is rebuilt and only the
      * kv-defaults template is regenerated, which Vite pushes to the client as an HMR update (handled in
-     * runtime/useKv.ts) rather than restarting the dev server.
+     * runtime/useKv.ts) rather than restarting the dev server. Nitro is also rebuilt so server code sees
+     * the change through useServerKv().
      */
     function watchConfig() {
       const watchers: FSWatcher[] = []
@@ -106,6 +134,7 @@ export default defineNuxtModule<KvOptions>({
             kv = await loadKv()
             await nuxt.callHook('kv:extend', kv)
             await updateTemplates({ filter: t => t.filename === TEMPLATE_FILENAME })
+            await reloadNitro?.()
             logger.info('Config reloaded')
           }
           catch (error) {

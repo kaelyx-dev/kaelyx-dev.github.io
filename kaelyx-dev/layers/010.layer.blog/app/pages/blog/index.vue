@@ -1,6 +1,9 @@
 <template>
   <BaseColumn gap="s">
-    <BaseText component="h1" text="Blog" />
+    <BaseRow justify="start" align="center" gap="xs">
+      <BaseText component="h1" text="Blog" />
+      <BaseAction :href="BLOG_RSS_FEED_PATH" icon="rss" font-size="h3" tooltip="RSS Feed" target="_blank"/>
+    </BaseRow>
     <BlogFilterAndSearch
       v-model:filtered="filteredPosts"
       :items="allPosts"

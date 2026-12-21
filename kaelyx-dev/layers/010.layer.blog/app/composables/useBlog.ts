@@ -10,6 +10,7 @@ import type {
     SortField,
     SortOrder,
 } from '#layers/blog/shared/types/blog.types'
+import { Feed } from 'feed'
 
 /** Name of the blog index route, as set by definePageMeta in pages/blog/index.vue. */
 const BLOG_ROUTE_NAME = 'Blog'

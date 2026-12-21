@@ -1,5 +1,6 @@
 import type { Collections } from '@nuxt/content'
 import type { ContentCollection, ContentPageCollection } from '#layers/content/shared/types/content.types'
+import { formatCopyrightText } from '#layers/content/shared/utils/copyright'
 
 // Collection registered by this layer's content.config.ts for general site content
 const SITE_COLLECTION = 'site' satisfies ContentCollection
@@ -10,6 +11,9 @@ const resolvePagePath = (options: GetPageOptions) =>
     options.path ?? `/${options.category}/${options.slug}`
 
 export const useContent = () => {
+    
+    const showCopyrightText = ():boolean => useKv().getBool('site.copyright.visible', true)
+    
     return {
         // Gets a single page from a page collection via its route path, e.g. getPage('blog', { path: '/blog/hello-world' })
         // or via category and slug, e.g. getPage('blog', { category: 'blog', slug: 'hello-world' })
@@ -29,7 +33,20 @@ export const useContent = () => {
         getContent: (slug: string) =>
             useAsyncData(`content:${SITE_COLLECTION}:${slug}`, () =>
                 queryCollection(SITE_COLLECTION).where('stem', '=', `site/${slug}`).first()
-            )
+            ),
+            
+        // Generataes copyright text
+        generateCopyrightText: (): ComputedRef<string> | undefined => {
+            if(!showCopyrightText()) return
+            
+            const copyrightText = computed(() => formatCopyrightText({
+                year: useKv().get('site.copyright.year'),
+                name: useKv().get('site.copyright.name'),
+            }));
+            
+            return copyrightText
+        },
+        showCopyrightText
     }
 }
 
