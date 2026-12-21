@@ -26,7 +26,7 @@
 
         <BaseRow gap="4xs">
           <BaseSection gap="3xs" title="Documentation" v-if="project.additional_info?.documentation">
-            <BaseText component="p" :text="project.additional_info?.documentation" colour="primary" />
+            <BaseAction component="p":href="project.additional_info?.documentation" colour="primary">{{ project.additional_info?.documentation }}</BaseAction>
           </BaseSection>
           
           <BaseSection gap="3xs" title="NPM" v-if="project.additional_info?.npm">
