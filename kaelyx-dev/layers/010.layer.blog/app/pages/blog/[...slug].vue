@@ -5,7 +5,7 @@
       
       <BaseRow>
         <BaseRow gap="2xs">
-          <ThemeSwitcher label-position="left" hide-label />
+          <ThemeSwitcher label-position="left" label="Reader Theme:"/>
         </BaseRow>
         <BaseRow gap="2xs">
           <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />

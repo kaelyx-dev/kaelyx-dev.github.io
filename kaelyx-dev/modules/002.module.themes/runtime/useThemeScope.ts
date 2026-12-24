@@ -9,7 +9,7 @@ import { enterThemeScope, leaveThemeScope, scopeStorageKey } from './useTheme'
  */
 const applyScopedTheme = (attribute: string, storageKey: string, schemes: Record<string, ThemeScheme>) => {
     try {
-        const root = document.documentElement
+        const root = globalThis.document.documentElement
         const siteScheme = schemes[root.getAttribute(attribute) ?? '']
         const picks = JSON.parse(localStorage.getItem(storageKey) ?? '{}')
         const pick = siteScheme && picks[siteScheme]
