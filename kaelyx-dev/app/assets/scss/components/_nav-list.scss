@@ -15,6 +15,20 @@
     align-items: flex-start;
   }
 
+  // Matches the text links beside it (.action--text), rather than inheriting the header's muted colour.
+  // :where() keeps the specificity level, so the active item rule below still wins.
+  .nav-list__item > .dropdown__trigger {
+    color: theme.colour(text);
+
+    &:where(:hover) {
+      color: theme.colour(text-muted);
+    }
+
+    &:where(:active) {
+      color: theme.colour(text-subtle);
+    }
+  }
+
   // The current page, or a parent of it. Only the item's own link or toggle is styled, not its sub-menu.
   .nav-list__item--active > :is(.action, .dropdown__trigger) {
     color: theme.colour(primary);

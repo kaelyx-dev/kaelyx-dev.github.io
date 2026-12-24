@@ -32,7 +32,7 @@
             </BaseDropdown>
 
             <li v-else :class="['nav-list__item', { 'nav-list__item--active': isActive(item) }]">
-                <BaseAction v-if="item.path" :type="item.type" :href="item.path" :target="item.target" :external="item.external">
+                <BaseAction :type="item.type" :href="item.path!" :target="item.target" :external="item.external">
                     <BaseText component="span" :text="item.name" />
                 </BaseAction>
             </li>

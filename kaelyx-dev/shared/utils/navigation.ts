@@ -15,6 +15,13 @@ const sortTree = (nodes: NavigationNode[]): NavigationNode[] => {
     return nodes
 }
 
+/** Drops headings with no path and nothing to show beneath them. */
+const pruneEmpty = (nodes: NavigationNode[]): NavigationNode[] =>
+    nodes.filter(node => {
+        node.children = pruneEmpty(node.children)
+        return !!node.path || node.children.length > 0
+    })
+
 export const buildNavigationTree = (
     sources: NavigationSource[],
     location: NavigationLocation,
@@ -77,7 +84,7 @@ export const buildNavigationTree = (
         ;(parent ? parent.children : roots).push(node)
     }
 
-    return sortTree(roots)
+    return sortTree(pruneEmpty(roots))
 }
 
 const normalisePath = (path: string): string => (path.length > 1 ? path.replace(/\/+$/, '') : path)

@@ -208,5 +208,6 @@ export default defineNuxtModule({
     ])
 
     addComponent({ name: 'ThemeSwitcher', filePath: r('./runtime/ThemeSwitcher.vue') })
+    addComponent({ name: 'SystemThemeSwitcher', filePath: r('./runtime/SystemThemeSwitcher.vue') })
   },
 })
