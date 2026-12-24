@@ -9,6 +9,7 @@ import type { FormFieldProps } from '#layers/form/shared/types/form.types'
 export const useFieldProps = (props: FormFieldProps) => computed<FormFieldProps>(() => ({
     label: props.label,
     hideLabel: props.hideLabel,
+    labelPosition: props.labelPosition,
     hint: props.hint,
     hintPosition: props.hintPosition,
     error: props.error,

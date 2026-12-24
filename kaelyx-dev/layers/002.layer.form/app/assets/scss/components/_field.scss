@@ -111,6 +111,72 @@
       }
     }
 
+    // Label beside or under the control. Hint and error follow the control, whatever the hint position.
+    // Comes after the hint layouts so it wins over them.
+    &--label-left,
+    &--label-right {
+      display: grid;
+      align-items: baseline;
+      column-gap: space('2xs');
+      row-gap: space('4xs');
+
+      > * {
+        margin-block-start: 0;
+      }
+
+      // Float stops the legend rendering in the fieldset border, so it becomes a grid item
+      > .field__label {
+        grid-row: 1;
+        float: inline-start;
+      }
+
+      > :not(.field__label, .field__hint, .field__error) {
+        grid-row: 1;
+      }
+    }
+
+    &--label-left {
+      grid-template-columns: auto 1fr;
+
+      > .field__label {
+        grid-column: 1;
+      }
+
+      > :not(.field__label) {
+        grid-column: 2;
+      }
+    }
+
+    &--label-right {
+      grid-template-columns: 1fr auto;
+
+      > .field__label {
+        grid-column: 2;
+      }
+
+      > :not(.field__label) {
+        grid-column: 1;
+      }
+    }
+
+    &--label-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: space('4xs');
+
+      > * {
+        margin-block-start: 0;
+      }
+
+      > .field__label {
+        float: inline-start;
+      }
+
+      > :not(.field__label, .field__hint, .field__error) {
+        order: -1;
+      }
+    }
+
     // Control first with the label centred beside it, like a checkbox. Hint and error go under the
     // label, whatever the hint position. Comes after the hint layouts so it wins over them.
     &--inline {

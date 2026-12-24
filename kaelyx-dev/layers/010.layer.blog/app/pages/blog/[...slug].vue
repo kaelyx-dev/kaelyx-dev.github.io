@@ -2,9 +2,15 @@
   <section>
     <BaseRow justify="between" align="center">
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
+      
+      <BaseRow>
+        <BaseRow gap="2xs">
+          <ThemeSwitcher label-position="left" hide-label />
+        </BaseRow>
         <BaseRow gap="2xs">
           <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />
           <FeaturesCopy />
+        </BaseRow>
       </BaseRow>
     </BaseRow>
   </section>
@@ -33,6 +39,8 @@ const route = useRoute()
 const { getPage } = useContent()
 const parent = useNavigation().getParent()
 const { generateSearchAndFilterQuery } = useBlog()
+
+useThemeScope('blog-post')
 
 const { data: post } = await getPage('blog', { path: route.path })
 

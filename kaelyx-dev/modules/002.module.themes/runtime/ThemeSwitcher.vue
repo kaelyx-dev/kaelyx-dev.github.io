@@ -1,14 +1,29 @@
 <template>
     <ClientOnly>
-        <FormSelect v-model="selectedTheme" :options="themeOptions" :placeholder="placeholder" label="Theme" />
+        <FormSelect
+            v-model="selectedTheme"
+            :options="themeOptions"
+            :placeholder="placeholder"
+            :label="label"
+            :hide-label="hideLabel"
+            :label-position="labelPosition"
+        />
     </ClientOnly>
 </template>
 
 <script lang="ts" setup>
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     /** Themes to leave out of the list. */
     exclude?: readonly ThemeName[]
-}>()
+    /** Label text. Defaults to 'Theme'. */
+    label?: string
+    /** Hides the label on screen but keeps it for screen readers. */
+    hideLabel?: boolean
+    /** Where the label shows, relative to the select. Defaults to 'top'. */
+    labelPosition?: FormLabelPosition
+}>(), {
+    label: 'Theme',
+})
 
 const { theme, setTheme, listThemes, getTheme } = useTheme()
 

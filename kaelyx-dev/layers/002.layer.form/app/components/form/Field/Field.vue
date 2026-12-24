@@ -26,6 +26,7 @@ import type { FormFieldSlotProps } from '#layers/form/shared/types/form.types'
 
 const props = withDefaults(defineProps<FieldProps>(), {
   hintPosition: 'below-control',
+  labelPosition: 'top',
 })
 
 const hintBelowControl = computed(() => props.hintPosition === 'below-control')
@@ -50,6 +51,8 @@ const control = computed<FormFieldSlotProps>(() => ({
 const classes = computed(() => [
   'field',
   `field--hint-${props.hintPosition}`,
+  // A hidden label takes no space, so it needs no layout
+  !props.hideLabel && `field--label-${props.labelPosition}`,
   {
     'field--invalid': props.error,
     'field--disabled': props.disabled,

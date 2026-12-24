@@ -2,7 +2,7 @@ import { readonly } from 'vue'
 import { useState } from '#imports'
 import { err, ok } from '@kaelyx/ts-kit/result'
 import type { Result } from '@kaelyx/ts-kit/types'
-import { themeConfig, themeNames, themes, type ThemeMeta, type ThemeName } from '#themes'
+import { themeConfig, themeNames, themes, type ThemeMeta, type ThemeName, type ThemeScheme } from '#themes'
 import { resolveTheme } from './resolve'
 
 export type ThemePreference = ThemeName | 'system'
@@ -35,6 +35,41 @@ const resolve = (preference: ThemePreference) =>
         system: themeConfig.system,
     })
 
+const toPreference = (stored: unknown): ThemePreference => isThemeName(stored) ? stored : 'system'
+
+type ScopePicks = Partial<Record<ThemeScheme, ThemeName>>
+
+/** The page scope in use, set by useThemeScope. Client only. */
+let activeScope: { id: symbol, key: string } | undefined
+
+export const scopeStorageKey = (key: string) => `${themeConfig.storageKey}:${key}`
+
+const readPicks = (key: string): ScopePicks => {
+    try { return JSON.parse(localStorage.getItem(scopeStorageKey(key)) ?? '{}') ?? {} } catch { return {} }
+}
+
+const writePick = (key: string, name: ThemeName) => {
+    try {
+        localStorage.setItem(scopeStorageKey(key), JSON.stringify({ ...readPicks(key), [themes[name].scheme]: name }))
+    } catch {}
+}
+
+/** The theme to show: the active scope's pick for the current scheme, otherwise the site's theme. */
+const resolveShown = (preference: ThemePreference) => {
+    const site = resolve(preference)
+    const pick = activeScope && readPicks(activeScope.key)[themes[site].scheme]
+    return isThemeName(pick) ? pick : site
+}
+
+/** The site preference to keep when a scoped page picks `value`: only ever 'system' or a system theme. */
+const toSitePreference = (value: ThemePreference, current: ThemePreference): ThemePreference => {
+    const { light, dark } = themeConfig.system
+    if (value === 'system' || value === light || value === dark) return value
+
+    const site = themes[value].scheme === 'dark' ? dark : light
+    return resolve(current) === site ? current : site
+}
+
 export const useTheme = () => {
     const preference = useState<ThemePreference>('themes:preference', () => 'system')
     const theme = useState<ThemeName>('themes:theme', () => themeConfig.default)
@@ -51,10 +86,12 @@ export const useTheme = () => {
             return err(message)
         }
 
-        preference.value = value
-        if (import.meta.client) writeStored(value)
-
         const name = resolve(value)
+        if (activeScope) writePick(activeScope.key, name)
+
+        preference.value = activeScope ? toSitePreference(value, preference.value) : value
+        if (import.meta.client) writeStored(preference.value)
+
         apply(name)
         return ok(name)
     }
@@ -73,28 +110,58 @@ export const useTheme = () => {
     }
 }
 
+/** Starts a scope and shows its remembered theme. Returns the id to leave it with. */
+export const enterThemeScope = (key: string) => {
+    const id = Symbol(key)
+    activeScope = { id, key }
+
+    // Read from storage, as this can run before syncTheme has filled the state
+    const stored = toPreference(readStored())
+    const site = toSitePreference(stored, 'system')
+    if (site !== stored) {
+        // A theme saved site-wide before scopes existed becomes this scope's pick
+        writePick(key, resolve(stored))
+        writeStored(site)
+    }
+
+    useState<ThemePreference>('themes:preference').value = site
+    show(resolveShown(site))
+    return id
+}
+
+/** Ends a scope and returns to the site's theme, unless another scope has already taken over. */
+export const leaveThemeScope = (id: symbol) => {
+    if (activeScope?.id !== id) return
+    activeScope = undefined
+    show(resolve(useState<ThemePreference>('themes:preference').value))
+}
+
+const show = (name: ThemeName) => {
+    useState<ThemeName>('themes:theme').value = name
+    document.documentElement.setAttribute(themeConfig.attribute, name)
+}
+
 export const syncTheme = () => {
     const preference = useState<ThemePreference>('themes:preference')
     const theme = useState<ThemeName>('themes:theme')
 
-    const stored = readStored()
-    preference.value = isThemeName(stored) ? stored : 'system'
+    preference.value = toPreference(readStored())
 
     const applied = document.documentElement.getAttribute(themeConfig.attribute)
-    theme.value = isThemeName(applied) ? applied : resolve(preference.value)
+    theme.value = isThemeName(applied) ? applied : resolveShown(preference.value)
     document.documentElement.setAttribute(themeConfig.attribute, theme.value)
 
     const follow = () => {
         if (preference.value !== 'system') return
-        theme.value = resolve('system')
+        theme.value = resolveShown('system')
         document.documentElement.setAttribute(themeConfig.attribute, theme.value)
     }
     window.matchMedia?.(DARK_QUERY).addEventListener('change', follow)
 
     window.addEventListener('storage', (event) => {
         if (event.key !== themeConfig.storageKey) return
-        preference.value = isThemeName(event.newValue) ? event.newValue : 'system'
-        theme.value = resolve(preference.value)
+        preference.value = toPreference(event.newValue)
+        theme.value = resolveShown(preference.value)
         document.documentElement.setAttribute(themeConfig.attribute, theme.value)
     })
 

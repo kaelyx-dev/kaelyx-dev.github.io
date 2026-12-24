@@ -200,6 +200,7 @@ export default defineNuxtModule({
 
     addImports([
       { name: 'useTheme', from: r('./runtime/useTheme') },
+      { name: 'useThemeScope', from: r('./runtime/useThemeScope') },
       { name: 'isThemeName', from: r('./runtime/useTheme') },
       { name: 'isThemePreference', from: r('./runtime/useTheme') },
       { name: 'ThemePreference', from: r('./runtime/useTheme'), type: true },
