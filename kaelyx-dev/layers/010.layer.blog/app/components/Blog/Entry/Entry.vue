@@ -10,6 +10,7 @@
                 <BaseText colour="primary" component="h2" font-size="h6" :text="props.title" />
                 <BaseText v-if="props.description" colour="secondary" component="p" font-size="p2" :text="props.description" />
                 <BaseText colour="primary" component="p" font-size="p3" :text="props.tags?.map(e => `#${e}`).join(' ')" />
+                <FeaturesReadTime v-if="props.wordCount" :count="props.wordCount" colour="secondary" font-size="p3" />
             </BaseColumn>
         </BaseColumn>
     </BaseAction>

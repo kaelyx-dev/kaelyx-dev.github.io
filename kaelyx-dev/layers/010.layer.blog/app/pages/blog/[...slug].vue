@@ -2,7 +2,6 @@
   <section>
     <BaseRow justify="between" align="center">
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
-        <FeaturesReadTime v-if="contentElement" :el="contentElement" />
         <BaseRow gap="2xs">
           <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />
           <FeaturesCopy />
@@ -20,10 +19,11 @@
           <BaseText component="p" text="Category: ">
             <BaseAction type="text" colour="primary" hover-colour="primary-hover" :href="generateSearchAndFilterQuery({ category: post.category })">{{ `#${post.category}` }}</BaseAction>
           </BaseText>
+          <FeaturesReadTime v-if="post?.wordCount" :count="post.wordCount" />
         </BaseRow>
         <FeaturesBlogTagList :tags="post.tags" />
       </BaseRow>
-      <ContentRenderer ref="contentElement" :value="post"/>
+      <ContentRenderer :value="post"/>
     </BaseColumn>
   </article>
 </template>
@@ -33,7 +33,6 @@ const route = useRoute()
 const { getPage } = useContent()
 const parent = useNavigation().getParent()
 const { generateSearchAndFilterQuery } = useBlog()
-const contentElement = ref<HTMLElement | undefined>()
 
 const { data: post } = await getPage('blog', { path: route.path })
 

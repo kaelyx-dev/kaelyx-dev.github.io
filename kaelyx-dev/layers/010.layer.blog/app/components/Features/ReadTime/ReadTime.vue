@@ -1,6 +1,6 @@
 <template>
-    <BaseText component="p" text="Read Time: ">
-        <BaseText component="span" :text="`${getReadTime} ${plural}`" colour="primary" />
+    <BaseText component="p" :text="labelText">
+        <BaseText component="span" :text="readTime" colour="primary" />
     </BaseText>
 </template>
 
@@ -8,24 +8,20 @@
 import type { ReadTimeProps } from "./ReadTime.types"
 
 const props = withDefaults(defineProps<ReadTimeProps>(), {
-  wpm: 200
+    wpm: 200,
+    label: 'Read Time: ',
+    showLabel: true,
+    // Vue would set a missing boolean to false; undefined keeps the useDuration default
+    collapse: undefined
 })
 
-const MINIMUM_READ_TIME = 1
-const getCalculatedWordsPerMinute = computed(() => +(useKv().get('blog.feature.read-time.wpm') ?? props.wpm))
+const { countWords, getReadTime, formatReadTime } = useBlog()
 
-const getContentCount = computed(() => {
-    if (props.el) {
-        return (props.el.textContent || '').trim().split(/\s+/).length
-    } else if (props.content) {
-        return (props.content || '').trim().split(/\s+/).length
-    } else if (props.count) return props.count
-    return 0
-})
-const getReadTime = computed(() => {
-    const wordCount = getContentCount.value
-    return Math.max(MINIMUM_READ_TIME, Math.ceil(wordCount / getCalculatedWordsPerMinute.value))
-})
-
-const plural = computed(() => getReadTime.value > 1 ? 'minutes' : 'minute')
+const wordCount = computed(() => props.count ?? countWords(props.el?.textContent ?? props.content ?? ''))
+const readTime = computed(() => formatReadTime(getReadTime(wordCount.value, props.wpm), {
+    collapse: props.collapse,
+    maxUnit: props.maxUnit
+}))
+/** Falls back to a space, as BaseText renders nothing when its text is empty. */
+const labelText = computed(() => (props.showLabel && props.label) || ' ')
 </script>

@@ -24,6 +24,7 @@
           :path="entry.path"
           :date="useBlog().parseBlogDateString(entry.date)"
           :tags="entry.tags"
+          :word-count="entry.wordCount"
         />
       </li>
     </BaseRow>
@@ -45,7 +46,7 @@ definePageMeta({
 
 const { getCollection } = useContent()
 
-const { data: posts } = await getCollection('blog', ['title', 'path', 'description', 'date', 'tags', 'category'])
+const { data: posts } = await getCollection('blog', ['title', 'path', 'description', 'date', 'tags', 'category', 'wordCount'])
 
 type Post = NonNullable<typeof posts.value>[number]
 

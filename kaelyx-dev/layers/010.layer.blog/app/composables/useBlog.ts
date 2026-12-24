@@ -1,5 +1,6 @@
 import type { Ref } from 'vue'
 import type { LocationQuery, LocationQueryRaw, LocationQueryValue, RouteLocationRaw } from 'vue-router'
+import type { FormatDurationOptions } from '#layers/base/shared/types/duration.types'
 import type { FormOption } from '#layers/form/shared/types/form.types'
 import type {
     BlogPostAccessors,
@@ -10,6 +11,7 @@ import type {
     SortField,
     SortOrder,
 } from '#layers/blog/shared/types/blog.types'
+import { countWords } from '#layers/blog/shared/utils/wordCount'
 
 /** Name of the blog index route, as set by definePageMeta in pages/blog/index.vue. */
 const BLOG_ROUTE_NAME = 'Blog'
@@ -31,6 +33,9 @@ const SORT_OPTIONS: FormOption[] = [
     { label: 'Title A to Z', value: 'title-asc' },
     { label: 'Title Z to A', value: 'title-desc' },
 ]
+
+const DEFAULT_WORDS_PER_MINUTE = 200
+const MINIMUM_READ_TIME = 1
 
 const SEARCH_DEBOUNCE_MS = 300
 const PENDING_ATTRIBUTE = 'data-blog-filter-pending'
@@ -296,6 +301,16 @@ export const useBlog = () => {
         return `${part('year')}-${part('month')}-${part('day')}`
     }
 
+    /** Read time in whole minutes, at least 1. The configured words per minute overrides wpm. */
+    const getReadTime = (wordCount: number, wpm: number = DEFAULT_WORDS_PER_MINUTE): number => {
+        const wordsPerMinute = +(useKv().get('blog.feature.read-time.wpm') ?? wpm)
+        return Math.max(MINIMUM_READ_TIME, Math.ceil(wordCount / wordsPerMinute))
+    }
+
+    /** Formats a read time, e.g. '5 minutes' or '1 hour, 1 minute'. See useDuration for the options. */
+    const formatReadTime = (minutes: number, options?: FormatDurationOptions): string =>
+        useDuration().formatDuration({ minutes }, options)
+
     return {
         getBlogRoot,
         createSearchAndFilterState,
@@ -308,6 +323,9 @@ export const useBlog = () => {
         syncSearchAndFilterQuery,
         parseBlogDateString,
         formatBlogDate,
+        countWords,
+        getReadTime,
+        formatReadTime,
         BLOG_ROUTE_NAME,
         SEARCH_QUERY_KEY,
         DEFAULT_SORT_ORDER,

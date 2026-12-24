@@ -12,7 +12,7 @@
     <BaseColumn>
 
       <BaseRow justify="between">
-        <BaseColumn gap="2xs">
+        <BaseColumn gap="xs">
           <BaseText component="h1" :text="project.name" />
           <BaseText component="p" :text="project.description" colour="primary" />
         </BaseColumn>

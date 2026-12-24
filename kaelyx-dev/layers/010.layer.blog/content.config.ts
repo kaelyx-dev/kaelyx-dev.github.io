@@ -10,7 +10,9 @@ export default defineContentConfig({
       schema: z.object({
         date: z.date(),
         category: z.string().optional(),
-        tags: z.array(z.string()).default([])
+        tags: z.array(z.string()).default([]),
+        // Set at build time by the content:file:afterParse hook in nuxt.config.ts
+        wordCount: z.number().optional()
       })
     })
   }
