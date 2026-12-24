@@ -1,0 +1,13 @@
+@use '@styles/tools' as *;
+
+// Post body: layers/010.layer.blog/app/pages/blog/[...slug].vue.
+@layer components {
+  .blog-post-content {
+    // Redefines the font size tokens, so headings and text scale together. Set by useReaderFontSize.
+    @each $name, $value in $font-size {
+      #{font-size-prop($name)}: calc(#{resolve-font-size($value)} * var(--reader-font-scale, 1));
+    }
+
+    @include font-size('p2');
+  }
+}

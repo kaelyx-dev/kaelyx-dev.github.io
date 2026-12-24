@@ -4,8 +4,13 @@
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
       
       <BaseRow>
-        <BaseRow gap="2xs">
+        <BaseRow gap="xs">
           <ThemeSwitcher label-position="left" label="Reader Theme:"/>
+          <BaseRow gap="2xs">
+            <BaseAction tooltip="Increase Font Size" icon-size="h3" icon="font-increase" @click="increaseFontSize" />
+            <BaseAction tooltip="Decrease Font Size" icon-size="h3" icon="font-decrease" @click="decreaseFontSize" />
+            <BaseAction tooltip="Reset Font Size" icon-size="h3" icon="font-reset" @click="resetFontSize" />
+          </BaseRow>
         </BaseRow>
         <BaseRow gap="2xs">
           <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />
@@ -29,7 +34,7 @@
         </BaseRow>
         <FeaturesBlogTagList :tags="post.tags" />
       </BaseRow>
-      <ContentRenderer :value="post"/>
+      <ContentRenderer class="blog-post-content" :style="fontSizeStyle" :value="post"/>
     </BaseColumn>
   </article>
 </template>
@@ -39,6 +44,7 @@ const route = useRoute()
 const { getPage } = useContent()
 const parent = useNavigation().getParent()
 const { generateSearchAndFilterQuery } = useBlog()
+const { fontSizeStyle, increaseFontSize, decreaseFontSize, resetFontSize } = useReaderFontSize()
 
 useThemeScope('blog-post')
 
