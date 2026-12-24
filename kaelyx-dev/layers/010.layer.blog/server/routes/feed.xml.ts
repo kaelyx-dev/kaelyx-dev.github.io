@@ -4,7 +4,7 @@ import { formatCopyrightText } from '#layers/content/shared/utils/copyright'
 import { BLOG_RSS_FEED_PATH, resolveBlogFeedDetails } from '#layers/blog/shared/utils/feed'
 
 /**
- * RSS 2.0 feed of all blog posts, newest first.
+ * RSS 2.0 feed of all published blog posts, newest first.
  * Prerendered at build time (see the blog layer's nuxt.config.ts). Details come from config/site.conf and
  * the blog layer's config/blog.conf.
  */
@@ -24,6 +24,7 @@ export default defineEventHandler(async (event) => {
 
     const posts = await queryCollection(event, 'blog')
         .select('title', 'description', 'path', 'date', 'category', 'tags')
+        .where('draft', '=', false)
         .order('date', 'DESC')
         .all()
 

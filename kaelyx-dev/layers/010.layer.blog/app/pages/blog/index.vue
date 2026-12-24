@@ -15,19 +15,7 @@
     />
   </BaseColumn>
   <BaseColumn>
-    <BaseRow component="ul" class="blog-filter-results" :columns="2" fill>
-      <li v-for="entry in filteredPosts" :key="entry.path">
-        <BlogEntry
-          :title="entry.title"
-          :description="entry.description"
-          :category="entry.category"
-          :path="entry.path"
-          :date="useBlog().parseBlogDateString(entry.date)"
-          :tags="entry.tags"
-          :word-count="entry.wordCount"
-        />
-      </li>
-    </BaseRow>
+    <BlogList class="blog-filter-results" :posts="filteredPosts" />
   </BaseColumn>
 </template>
 
@@ -44,9 +32,7 @@ definePageMeta({
   }
 })
 
-const { getCollection } = useContent()
-
-const { data: posts } = await getCollection('blog', ['title', 'path', 'description', 'date', 'tags', 'category', 'wordCount'])
+const { data: posts } = await useBlog().getPosts()
 
 type Post = NonNullable<typeof posts.value>[number]
 

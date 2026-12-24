@@ -46,14 +46,14 @@ import Separator from '#layers/base/app/components/base/Separator/Separator.vue'
 const route = useRoute()
 const { getPage } = useContent()
 const parent = useNavigation().getParent()
-const { generateSearchAndFilterQuery } = useBlog()
+const { generateSearchAndFilterQuery, showDrafts } = useBlog()
 const { fontSizeStyle, increaseFontSize, decreaseFontSize, resetFontSize } = useReaderFontSize()
 
 useThemeScope('blog-post')
 
 const { data: post } = await getPage('blog', { path: route.path })
 
-if (!post.value) {
+if (!post.value || (post.value.draft && !showDrafts())) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 }
 

@@ -11,6 +11,8 @@ export default defineContentConfig({
         date: z.date(),
         category: z.string().optional(),
         tags: z.array(z.string()).default([]),
+        draft: z.boolean().default(false),
+        promoted: z.boolean().default(false),
         // Set at build time by the content:file:afterParse hook in nuxt.config.ts
         wordCount: z.number().optional()
       })

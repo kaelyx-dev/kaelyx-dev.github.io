@@ -1,3 +1,4 @@
+import type { CollectionQueryBuilder, Collections } from '@nuxt/content'
 import type { Ref } from 'vue'
 import type { LocationQuery, LocationQueryRaw, LocationQueryValue, RouteLocationRaw } from 'vue-router'
 import type { FormatDurationOptions } from '#layers/base/shared/types/duration.types'
@@ -5,6 +6,7 @@ import type { FormOption } from '#layers/form/shared/types/form.types'
 import type {
     BlogPostAccessors,
     BlogPostDateValue,
+    BlogPostLookupOptions,
     BlogSearchAndFilterQueryObject,
     BlogSearchAndFilterState,
     SortDirection,
@@ -37,6 +39,11 @@ const SORT_OPTIONS: FormOption[] = [
 const DEFAULT_WORDS_PER_MINUTE = 200
 const MINIMUM_READ_TIME = 1
 
+/** Fields loaded for each post in a list. */
+const POST_LIST_FIELDS = ['title', 'path', 'description', 'date', 'tags', 'category', 'wordCount'] as const
+
+type BlogQuery = CollectionQueryBuilder<Collections['blog']>
+
 const SEARCH_DEBOUNCE_MS = 300
 const PENDING_ATTRIBUTE = 'data-blog-filter-pending'
 const PENDING_FALLBACK_MS = 3000
@@ -48,6 +55,38 @@ interface SearchAndFilterSyncOptions {
 
 
 export const useBlog = () => {
+
+    /** Drafts are shown in development only, unless includeDrafts is set. */
+    const showDrafts = (options?: BlogPostLookupOptions): boolean => options?.includeDrafts ?? import.meta.dev
+
+    /** Loads list posts, without their bodies. The key must be unique to what refine does. */
+    const fetchPosts = (
+        key: string,
+        options?: BlogPostLookupOptions,
+        refine: (query: BlogQuery) => BlogQuery = query => query,
+    ) => {
+        const drafts = showDrafts(options)
+        const count = options?.count
+        return useAsyncData(`blog:posts:${key}:${drafts ? 'all' : 'published'}:${count ?? '*'}`, async () => {
+            // The query builder reads a limit of 0 as no limit
+            if (count !== undefined && count <= 0) return []
+            const query = refine(queryCollection('blog'))
+            if (!drafts) query.where('draft', '=', false)
+            if (count !== undefined) query.limit(count)
+            return query.select(...POST_LIST_FIELDS).all()
+        })
+    }
+
+    /** Gets the posts for a list. */
+    const getPosts = (options?: BlogPostLookupOptions) => fetchPosts('list', options)
+
+    /** Gets posts with `promoted: true` in their front matter, newest first. */
+    const getPromotedPosts = (options?: BlogPostLookupOptions) =>
+        fetchPosts('promoted', options, query => query.where('promoted', '=', true).order('date', 'DESC'))
+
+    /** Gets posts, newest first. */
+    const getRecentPosts = (options?: BlogPostLookupOptions) =>
+        fetchPosts('recent', options, query => query.order('date', 'DESC'))
 
     const tagListToString = (tags: readonly string[]) => {
         return tags.join(',')
@@ -312,6 +351,10 @@ export const useBlog = () => {
         useDuration().formatDuration({ minutes }, options)
 
     return {
+        showDrafts,
+        getPosts,
+        getPromotedPosts,
+        getRecentPosts,
         getBlogRoot,
         createSearchAndFilterState,
         generateSearchAndFilterQuery,
