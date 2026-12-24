@@ -1,7 +1,7 @@
 <template>
   <BaseColumn gap="s">
     <BaseText component="h1" text="Projects" />
-    <BaseText component="p" text="Projects Search and Filter here" />
+    <BaseText component="p" text="Notable personal projects, for all projects please see my GitHub." />
   </BaseColumn>
   <BaseColumn>
     <BaseRow component="ul" class="blog-filter-results" :columns="2" fill>
