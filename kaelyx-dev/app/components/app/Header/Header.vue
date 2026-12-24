@@ -5,7 +5,7 @@
                 <BaseText colour="primary" component="h2" :text="useKv().get('site.name')" />
                 <PatternsNavList :items="navigation.getHeaderRoutes()" :opens-on="navigation.getOpensOn()" />
             </BaseColumn>
-            <ThemeSwitcher />
+            <ThemeToggle />
         </BaseRow>
         <BaseSeparator orientation="horizontal" colour="border" padding="xs"/>
     </header>
