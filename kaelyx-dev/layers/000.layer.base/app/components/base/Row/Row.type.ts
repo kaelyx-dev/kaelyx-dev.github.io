@@ -17,6 +17,8 @@ export interface RowProps {
      * - `evenly`: equal space between items and at the edges.
      */
     justify?: RowJustify
+    /** Wrap items onto new lines when they do not fit. Defaults to true. Has no effect with `columns`. */
+    wrap?: boolean
     /**
      * Maximum number of items on one line. When set, the row becomes a grid of equal-width items:
      * up to this many per line, wrapping one at a time onto new lines as the row narrows past

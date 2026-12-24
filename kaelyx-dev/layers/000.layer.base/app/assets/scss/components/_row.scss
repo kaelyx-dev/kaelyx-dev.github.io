@@ -1,6 +1,7 @@
 @use '@styles/tools' as *;
 
-// BaseRow: layers/000.layer.base/app/components/base/Row. Lays its children out in a row that wraps.
+// BaseRow: layers/000.layer.base/app/components/base/Row. Lays its children out in a row that wraps
+// (unless the `wrap` prop is false).
 // Each child starts at the width of its content, wraps to a new line when there is not enough
 // space, and grows to share any space left on its line. Pairs with a fluid BaseSection.
 // With the `columns` prop it is a grid of equal-width items instead (see &--columns).
@@ -28,6 +29,10 @@
 
     &--end {
       align-items: flex-end;
+    }
+
+    &--nowrap {
+      flex-wrap: nowrap;
     }
 
     // Justify modifiers: children keep their content width so the spare space on each line can be

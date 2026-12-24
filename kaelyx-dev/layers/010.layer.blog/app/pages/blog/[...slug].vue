@@ -2,15 +2,16 @@
   <section>
     <BaseRow justify="between" align="center">
       <BaseAction icon-size="h3" :href="parent?.path ?? ''" icon="arrow-left" :tooltip="`Back to ${parent?.name ?? ''} List`" />
-      
       <BaseRow>
+        <ThemeSwitcher label-position="left" label="Reader Theme:"/>
         <BaseRow gap="xs">
-          <ThemeSwitcher label-position="left" label="Reader Theme:"/>
           <BaseRow gap="2xs">
+            <Separator orientation="vertical" />
             <BaseAction tooltip="Increase Font Size" icon-size="h3" icon="font-increase" @click="increaseFontSize" />
             <BaseAction tooltip="Decrease Font Size" icon-size="h3" icon="font-decrease" @click="decreaseFontSize" />
             <BaseAction tooltip="Reset Font Size" icon-size="h3" icon="font-reset" @click="resetFontSize" />
           </BaseRow>
+          <Separator orientation="vertical" />
         </BaseRow>
         <BaseRow gap="2xs">
           <FeaturesShare text="Check out this blog post!" tooltip="Share this post" />
@@ -40,6 +41,8 @@
 </template>
 
 <script lang="ts" setup>
+import Separator from '#layers/base/app/components/base/Separator/Separator.vue'
+
 const route = useRoute()
 const { getPage } = useContent()
 const parent = useNavigation().getParent()

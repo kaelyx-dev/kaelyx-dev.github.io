@@ -7,6 +7,7 @@
         [`base-row--${props.align}`]: props.align !== 'stretch',
         [`base-row--gap-${props.gap}`]: props.gap !== 'm',
         [`base-row--justify-${props.justify}`]: props.justify !== 'stretch' && !props.columns,
+        'base-row--nowrap': !props.wrap && !props.columns,
         'base-row--columns': !!props.columns,
         'base-row--fill': !!props.columns && props.fill,
       },
@@ -26,6 +27,7 @@ const props = withDefaults(defineProps<RowProps>(), {
   align: 'stretch',
   gap: 'm',
   justify: 'stretch',
+  wrap: true,
 })
 
 const { backgroundClass, backgroundStyle } = useBackground(() => props.background)
