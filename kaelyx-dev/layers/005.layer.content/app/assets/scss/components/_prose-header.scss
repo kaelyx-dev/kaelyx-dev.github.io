@@ -1,0 +1,18 @@
+@use '@styles/tools' as *;
+
+// ProseHeader: layers/005.layer.content/app/components/content/prose/ProseHeader.vue.
+@layer components {
+  .prose-header {
+    &__copy {
+      margin-inline-start: space('3xs');
+      vertical-align: middle;
+    }
+
+    // Touch screens cannot hover, so the icon always shows there.
+    @media (hover: hover) {
+      &:not(:hover, :has(:focus-visible)) &__copy {
+        opacity: 0;
+      }
+    }
+  }
+}

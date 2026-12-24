@@ -2,6 +2,7 @@
 @use '@themes/api' as theme;
 @use '@styles/tools' as *;
 @use '@styles/global/order';
+@use 'components/prose-header';
 
 @layer prose {
   .prose {

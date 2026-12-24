@@ -1,5 +1,5 @@
 <template>
-    <component v-if="props.text" :is="props.component" :class="classes" :style="styles">
+    <component v-if="props.text || $slots.default" :is="props.component" :class="classes" :style="styles">
       {{ props.text }}<slot />
     </component>
 </template>
