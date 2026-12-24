@@ -1,15 +1,15 @@
 # Todo
 
-* Blog List Style
-* Hoz and Vert separators
 * Blog Promoted List
 * Blog Recent List
-* Blog Search and Filter
-* Project (all of it)
-* Tools (all of it)
 * Theme Recolouring
-* Toast Service
-* Blog Tags link to search with query param for that tag
+
+* Make some blog posts
+* Populate projects
+* Populate links
+* figure out the social links
+* set up anonymous site analytics
+* test rss feed
 
 
 ## Tool Ideas
