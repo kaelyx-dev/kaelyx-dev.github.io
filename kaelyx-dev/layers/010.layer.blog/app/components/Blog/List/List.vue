@@ -1,5 +1,5 @@
 <template>
-    <BaseRow component="ul" class="blog-list" :columns="2" fill>
+    <BaseRow component="ul" class="blog-list" :columns="props.columns" fill>
         <li v-for="post in props.posts" :key="post.path">
             <BlogEntry
                 :title="post.title"
@@ -16,7 +16,9 @@
 <script lang="ts" setup>
 import type { ListProps } from './List.types'
 
-const props = defineProps<ListProps>()
+const props = withDefaults(defineProps<ListProps>(), {
+    columns: 2,
+})
 
 const { parseBlogDateString } = useBlog()
 </script>
