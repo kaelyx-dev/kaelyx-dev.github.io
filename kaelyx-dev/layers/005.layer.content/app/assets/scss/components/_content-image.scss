@@ -1,0 +1,22 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// Image shortcode: layers/005.layer.content/app/components/content/shortcodes/ContentImage/ContentImage.vue.
+@layer components {
+  .content-image {
+    margin-block: space('m');
+    margin-inline: 0;
+
+    &__img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    &__caption {
+      margin-block-start: space('2xs');
+      color: theme.colour(text-muted);
+      font-size: 0.9em;
+    }
+  }
+}

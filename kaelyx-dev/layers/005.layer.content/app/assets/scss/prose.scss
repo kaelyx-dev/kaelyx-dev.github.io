@@ -2,6 +2,7 @@
 @use '@themes/api' as theme;
 @use '@styles/tools' as *;
 @use '@styles/global/order';
+@use 'components/content-image';
 @use 'components/prose-header';
 @use 'components/prose-paragraph';
 
