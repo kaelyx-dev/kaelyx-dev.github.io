@@ -1,6 +1,6 @@
 <template>
     <BaseSection :title="props.title" gap="2xs" flush>
-        <BaseRow component="ul" class="projects-list" :columns="props.columns" fill gap="4xs">
+        <BaseRow component="ul" class="projects-list" :columns="props.columns" fill gap="xs">
             <li v-for="project in visibleProjects" :key="project.path">
                 <ProjectsEntry
                 :slug="project.path"

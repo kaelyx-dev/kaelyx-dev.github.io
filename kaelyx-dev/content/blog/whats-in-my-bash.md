@@ -9,10 +9,10 @@ tags: [software, linux, programming]
 ## What is Bash?
 To people reading this who are unfamiliar around the Command Line and Linux, Bash, short for **B**orne-**A**gain **Sh**ell, is a popular command-line shell and scripting language for unix-like systems. Used by many Linux distrobutions as their default shell. Shell in this context is just program that reads and runs your commands. W3Schools points out that in [Bash vs. Bash Shell](https://www.w3schools.com/bash/bash_intro.php#:~:text=Shell%20vs.%20Bash%20Shell), Bash is often what people mean by default when they mention a shell.
 
-This will be updated as I change my setup.
+This will be updated as I change my setup, feel free to keep coming back to see what i've changed.
 
 ### The `.bashrc` file
-What is this `.bashrc` file?
+What is this `.bashrc` file? Simply put, this file is the file that `Bash` runs automatically whenever you open a new interactive terminal. This is where you could put scripts you want to run everytime someone opens a new terminal or specific configurations like aliases and functions and PATH variables which are mentioned below.
 
 ## WSL Development
 My primary development happens in a WSL2 Instance. This is due to other restrictions and needing continual use of a Windows Machine where the friction of Dual-Booting does not  outweigh the benefits it provides. Using WSL2, I can fine tune and easily share / duplicate my WSL2 Instance, allowing for me to mold it more tightly to my development style. One recurring issue I faced was **UNC** (Universal Naming Convention) paths, these parths are designed to point to a shared directory or device on a network using the format `\\server-name\directory\path`. This dictates certain limitations like using `cmd.exe` or `powershell.exe` proxies in the WSL2 Linux Instance while trying to automate certain functionality. Using SMB/Samba across my shares as well as setting WSL2 to mount windows drives in `mnt/*` where `*` is the drive letter means I have greate customisation across how I decide to develop any one project.
@@ -54,7 +54,8 @@ Most projects I keep in wsl, I develop on with Visual Studio Code. As such, I ha
 Weather is just a silly one, I use it to get the forcast in the terminal.
 
 ### utility functions
-
+There are several utility functions include `is_wsl` `silent` `does_command_exist` that all serve to make the output of wsl-kit more concise and more resistant to errors.
+ 
 ## Oh My Posh
 I use [Oh My Posh](https://ohmyposh.dev) in my console with a custom theme. One that simplifies where I am looking, since most development happens in a project directory.
 

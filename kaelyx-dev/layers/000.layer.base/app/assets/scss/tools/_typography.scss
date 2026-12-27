@@ -11,7 +11,7 @@
 // Base size and modular ratio at each end of the range.
 $type-scale: (
     min: (base: 12px, ratio: 1.2),
-    max: (base: 16px, ratio: 1.414),
+    max: (base: 18px, ratio: 1.414),
 ) !default;
 
 @function step-size($step, $end) {
