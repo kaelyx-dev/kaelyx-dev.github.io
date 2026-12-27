@@ -1,0 +1,27 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// Element defaults and the root custom properties the tools read from.
+@layer base {
+  :root {
+    @include font-size-properties;
+    @include space-properties;
+    
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    background: theme.colour(background);
+    color: theme.colour(text);
+    @include font(body);
+  }
+
+  a {
+    color: theme.tone(text);
+  }
+
+  @each $level in (1, 2, 3, 4, 5, 6) {
+    h#{$level} { @include text-size('h#{$level}'); }
+  }
+}

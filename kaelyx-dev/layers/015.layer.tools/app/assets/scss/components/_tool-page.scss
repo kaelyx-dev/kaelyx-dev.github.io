@@ -1,0 +1,8 @@
+// ToolPage: layers/015.layer.tools/app/components/tool/Page. The frame around every tool.
+@layer components {
+  .tool-page {
+    &__body {
+      min-inline-size: 0;
+    }
+  }
+}

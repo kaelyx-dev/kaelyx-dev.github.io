@@ -1,0 +1,10 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// AppFooter: app/components/app/Footer.
+@layer components {
+  .social-list {
+    @include cluster('s');
+    list-style: none;
+  }
+}

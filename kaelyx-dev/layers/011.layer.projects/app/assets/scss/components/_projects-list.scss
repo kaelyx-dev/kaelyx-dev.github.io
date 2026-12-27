@@ -1,0 +1,17 @@
+// ProjectsList: layers/011.layer.projects/app/components/projects/List.
+@layer components {
+  .projects-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    > li > * {
+      inline-size: 100%;
+
+      > * {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+    }
+  }
+}

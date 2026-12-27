@@ -1,0 +1,11 @@
+// ---------------------------------------------------------------------------
+// Toast module stylesheet, loaded once through nuxt.options.css in index.ts.
+//
+//   components/  one file per toast component, mirroring runtime/
+//
+// Toast styles go in the `components` cascade layer.
+// ---------------------------------------------------------------------------
+
+@use '@styles/global/order';
+@use 'components/toast-host';
+@use 'components/toast';

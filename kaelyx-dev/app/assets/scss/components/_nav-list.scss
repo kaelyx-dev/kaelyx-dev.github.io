@@ -1,0 +1,55 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// PatternsNavList: app/components/patterns/NavList. Items with children are a BaseDropdown, which shows,
+// hides and places the sub-menu; see layers/000.layer.base/app/assets/scss/components/_dropdown.scss.
+@layer components {
+  .nav-list {
+    @include cluster('xs-s');
+    list-style: none;
+  }
+
+  .nav-list__separator {
+    color: theme.colour(text-subtle);
+    user-select: none;
+  }
+
+  .nav-list__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  // Matches the text links beside it (.action--text), rather than inheriting the header's muted colour.
+  // :where() keeps the specificity level, so the active item rule below still wins.
+  .nav-list__item > .dropdown__trigger {
+    color: theme.colour(text);
+
+    &:where(:hover) {
+      color: theme.colour(text-muted);
+    }
+
+    &:where(:active) {
+      color: theme.colour(text-subtle);
+    }
+  }
+
+  // The current page, or a parent of it. Only the item's own link or toggle is styled, not its sub-menu.
+  .nav-list__item--active > :is(.action, .dropdown__trigger) {
+    color: theme.colour(primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .nav-list--level-1,
+  .nav-list--level-1 .nav-list {
+    @include stack('s');
+    align-items: flex-start;
+  }
+
+  // Set by the gap prop, e.g. .nav-list--gap-m. Last, so it overrides the default gaps above.
+  .nav-list {
+    @include spaces(gap, 'gap-');
+  }
+}

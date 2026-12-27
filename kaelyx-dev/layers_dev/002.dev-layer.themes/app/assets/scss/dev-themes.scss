@@ -1,0 +1,31 @@
+@use '@styles/tools' as *;
+@use '@themes/api' as theme;
+
+// Themes dev page: layers_dev/002.dev-layer.themes/app/pages/development/themes.vue
+@layer components {
+  .dev-themes {
+    &__tokens {
+      td,
+      th {
+        padding-inline-end: space('xs');
+      }
+
+      code {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    &__swatch-cell {
+      position: relative;
+      inline-size: 2.5em;
+      padding-inline-start: space('xs');
+    }
+
+    &__swatch {
+      position: absolute;
+      inset-block: calc(var(--table-row-vertical-space, 0px) / 2);
+      inset-inline: space('xs');
+      border: 1px solid theme.colour(text);
+    }
+  }
+}

@@ -1,0 +1,198 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'sass:string';
+@use 'settings.defaults' as settings;
+
+// ---------------------------------------------------------------------------
+// Fluid scale
+// ---------------------------------------------------------------------------
+
+// Base size and modular ratio at each end of the range.
+$type-scale: (
+    min: (base: 12px, ratio: 1.2),
+    max: (base: 18px, ratio: 1.414),
+) !default;
+
+@function step-size($step, $end) {
+    $scale: map.get($type-scale, $end);
+    @return map.get($scale, base) * math.pow(map.get($scale, ratio), $step);
+}
+
+@function fluid-step($step) {
+    @return settings.fluid(step-size($step, min), step-size($step, max));
+}
+
+// ---------------------------------------------------------------------------
+// Font sizes
+// Unitless value = step on the fluid scale; value with a unit = fixed size.
+// ---------------------------------------------------------------------------
+
+$font-size-prefix: 'fs-' !default;
+
+$font-size: (
+    'h1': 3,
+    'h2': 2,
+    'h3': 1.5,
+    'h4': 1.2,
+    'h5': 1,
+    'h6': 0.5,
+    'p1': 0.5,
+    'p2': 0,
+    'p3': -1,
+) !default;
+
+// Extra declarations per font size token, applied with the size by text-size() and the
+// font-sizes() modifiers. A token that is not in $font-size must set font-size to a base
+// token; it then shares that size (e.g. p1-bold uses the p1 size).
+// h4 to h6 sit close in size to h3 and p1, so weight, italics and case tell them apart.
+// Keep the token lists in step with FontSize in shared/types/style.types.ts.
+$font-size-style: (
+    'h4': (font-weight: 600),
+    'h5': (font-weight: 600, font-style: italic),
+    'h6': (font-weight: 600, text-transform: uppercase, letter-spacing: 0.08em),
+    'p1-bold': (font-size: 'p1', font-weight: 700),
+    'p2-bold': (font-size: 'p2', font-weight: 700),
+    'p3-bold': (font-size: 'p3', font-weight: 700),
+) !default;
+
+@function resolve-font-size($value) {
+    @if math.is-unitless($value) {
+        @return fluid-step($value);
+    }
+    @return $value;
+}
+
+@function font-size-prop($token) {
+    @return string.unquote('--#{$font-size-prefix}#{$token}');
+}
+
+@function font-size($size) {
+    @if map.has-key($font-size, $size) {
+        @return var(font-size-prop($size));
+    }
+    @if map.has-key($font-size-style, $size, font-size) {
+        @return font-size(map.get($font-size-style, $size, font-size));
+    }
+    @if meta.type-of($size) == 'number' and not math.is-unitless($size) {
+        @return $size;
+    }
+    @error "Unknown font-size token: '#{$size}'. Valid tokens: #{font-size-tokens()}, or pass a length (e.g. 18px).";
+}
+
+@mixin font-size($size) {
+    font-size: font-size($size);
+}
+
+@mixin font-size-properties($sizes: $font-size) {
+    @each $name, $value in $sizes {
+        #{font-size-prop($name)}: #{resolve-font-size($value)};
+    }
+}
+
+/// Every font size token: the base sizes followed by the styled-only tokens, e.g. p1-bold.
+@function font-size-tokens() {
+    @return map.keys(map.merge($font-size, $font-size-style));
+}
+
+/// Font size plus the token's extra declarations from $font-size-style.
+/// Use font-size() instead where only the size is wanted, e.g. for icons.
+/// @param $token Font size token, e.g. h5 or p2-bold.
+@mixin text-size($token) {
+    @include font-size($token);
+    @each $property, $value in map.get($font-size-style, $token) or () {
+        @if $property != font-size {
+            #{$property}: $value;
+        }
+    }
+}
+
+/// Emits one modifier per font size token, e.g. &--fontsize-h5.
+@mixin font-sizes($prefix: 'fontsize-') {
+    @each $name in font-size-tokens() {
+        &--#{$prefix}#{$name} {
+            @include text-size($name);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Font faces
+// ---------------------------------------------------------------------------
+
+$font-face-sources: () !default;
+
+$font-face: (
+    'styled': (Georgia, serif),
+    'alt':    (system-ui, sans-serif),
+    'body':   (system-ui, sans-serif),
+) !default;
+
+@mixin font-face-generator($sources: $font-face-sources) {
+    @each $key, $variant in $sources {
+        @font-face {
+            font-family: map.get($variant, family);
+            src: url('#{map.get($variant, file)}') format('woff2');
+            font-weight: map.get($variant, weight);
+            font-style: map.get($variant, style);
+            font-display: swap;
+        }
+    }
+}
+
+@function font-face($token) {
+    @if not map.has-key($font-face, $token) {
+        @error "Unknown font-face token: '#{$token}'. Valid tokens: #{map.keys($font-face)}.";
+    }
+    @return map.get($font-face, $token);
+}
+
+@mixin font-face($token) {
+    font-family: font-face($token);
+}
+
+// ---------------------------------------------------------------------------
+// Composite styles
+// ---------------------------------------------------------------------------
+
+$font: (
+    'title': (
+        font-face: 'styled',
+        font-size: 'h2',
+        font-weight: 600,
+        line-height: 1.1,
+    ),
+    'body': (
+        font-face: 'body',
+        font-size: 'p2',
+        font-weight: 400,
+        line-height: 1.5,
+    ),
+) !default;
+
+@function font-get($style) {
+    @if not map.has-key($font, $style) {
+        @error "Unknown font style: '#{$style}'. Valid styles: #{map.keys($font)}.";
+    }
+    @return map.get($font, $style);
+}
+
+@mixin font($style, $overrides: ()) {
+    @each $property, $value in map.merge(font-get($style), $overrides) {
+        @if $property == font-face {
+            @include font-face($value);
+        } @else if $property == font-size {
+            @include font-size($value);
+        } @else {
+            #{$property}: $value;
+        }
+    }
+}
+
+@mixin fonts() {
+    @each $name, $props in $font {
+        &--font-#{$name} {
+            @include font($name);
+        }
+    }
+}

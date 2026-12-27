@@ -1,0 +1,17 @@
+{
+    "folders": [
+        {
+            "name": "Site",
+            "path": "./kaelyx-dev",
+        },
+        {
+            "name": "Content",
+            "path": "./kaelyx-dev/content"
+        },
+        {
+            "name": "Docs",
+            "path": "./docs"
+        }
+    ],
+    "settings": {}
+}

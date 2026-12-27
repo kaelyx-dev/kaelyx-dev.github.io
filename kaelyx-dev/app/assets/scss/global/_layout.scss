@@ -1,0 +1,38 @@
+@use '@styles/tools' as *;
+
+@layer layout {
+  .container { @include container; }
+  .container--prose { @include container(prose); }
+  .container--wide { @include container(wide); }
+
+  .stack {
+    @include stack;
+    @include spaces(gap, 'gap-');
+  }
+
+  .cluster {
+    @include cluster;
+    @include spaces(gap, 'gap-');
+  }
+
+  .grid {
+    @include grid;
+    @include spaces(gap, 'gap-');
+  }
+
+  .switcher {
+    @include switcher;
+    @include spaces(gap, 'gap-');
+  }
+
+  .with-sidebar {
+    @include with-sidebar;
+    @include spaces(gap, 'gap-');
+  }
+
+  .with-sidebar--end {
+    @include with-sidebar-side(end);
+  }
+
+  .cq-container { @include cq-container; }
+}

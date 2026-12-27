@@ -1,0 +1,15 @@
+@use '@styles/tools' as *;
+
+// BaseText: layers/000.layer.base/app/components/base/Text. Font modifiers, e.g. .base-text--font-title.
+@layer components {
+  .base-text {
+    @include fonts;
+    // Set by the fontSize prop, e.g. .base-text--fontsize-h3.
+    @include font-sizes;
+
+    // Set by the colour prop; --base-text-colour holds a theme var() or a hex value.
+    &--coloured {
+      color: var(--base-text-colour);
+    }
+  }
+}

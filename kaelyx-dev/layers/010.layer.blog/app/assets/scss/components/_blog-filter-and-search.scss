@@ -1,0 +1,23 @@
+// BlogFilterAndSearch: layers/010.layer.blog/app/components/Blog/FilterAndSearch.
+@layer components {
+  
+  .blog-list,
+  .blog-filter-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    > li > * {
+      inline-size: 100%;
+
+      > * {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+    }
+  }
+
+  html[data-blog-filter-pending] .blog-filter-results {
+    visibility: hidden;
+  }
+}

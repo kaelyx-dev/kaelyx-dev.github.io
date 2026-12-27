@@ -1,0 +1,27 @@
+@use '@styles/tools' as *;
+@use '@themes/api' as theme;
+// BaseSection: layers/000.layer.base/app/components/base/Section. Padded section with a slot.
+@layer components {
+  .base-section {
+    @include stack('m');
+    @include spaces(gap, 'gap-');
+
+    padding: space('3xs-xs');
+
+    &--flush {
+      padding-inline: 0;
+    }
+
+    &--prose {
+      @include container(prose);
+    }
+
+    &--content {
+      @include container(content);
+    }
+
+    &--wide {
+      @include container(wide);
+    }
+  }
+}
