@@ -1,19 +1,14 @@
 <template>
   <ContentBlock slug="welcome" tag="section" />
   <FeaturesSocialList />
-  <BaseColumn>
-    <BaseText tag="h2" text="Promoted Posts" />
-    <BlogList :posts="promotedPosts ?? []" :columns="3" />
-  </BaseColumn>
-  <BaseColumn>
-    <BaseText tag="h2" text="Recent Posts" />
-    <BlogList :posts="recentPosts ?? []" :columns="3" />
-  </BaseColumn>
+  <BlogList title="Recent Posts" :posts="recentPosts ?? []" :columns="3" />
+  <ProjectsList title="Promoted Projects" :projects="promotedProjects ?? []" :columns="3" :limit="3" />
 </template>
 
 <script lang="ts" setup>
 const { data: recentPosts } = await useBlog().getRecentPosts()
 const { data: promotedPosts } = await useBlog().getPromotedPosts()
+const { data: promotedProjects } = await useProjects().getPromotedProjects()
 definePageMeta({
   name: 'Home',
   NavigationMeta: {

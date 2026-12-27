@@ -6,6 +6,7 @@
       {
         [`base-section--${props.width}`]: props.width !== 'fluid',
         [`base-section--gap-${props.gap}`]: props.gap !== 'm',
+        'base-section--flush': props.flush,
       },
       backgroundClass,
     ]"

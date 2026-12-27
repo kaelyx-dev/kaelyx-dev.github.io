@@ -1,0 +1,13 @@
+@use '@styles/tools' as *;
+
+// ProseP: layers/005.layer.content/app/components/content/prose/ProseP.vue.
+@layer components {
+  .prose-paragraph {
+    margin-block-end: space('m');
+
+    // No trailing space at the end of the content, or inside list items and quotes.
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+}

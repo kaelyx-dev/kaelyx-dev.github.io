@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 /**
  * Projects layer: project pages and content collection.
  *
@@ -5,4 +7,5 @@
  */
 export default defineNuxtConfig({
     $meta: { name: 'projects' },
+    css: [fileURLToPath(new URL('./app/assets/scss/projects.scss', import.meta.url))],
 })

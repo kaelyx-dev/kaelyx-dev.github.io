@@ -3,6 +3,7 @@
 @use '@styles/tools' as *;
 @use '@styles/global/order';
 @use 'components/prose-header';
+@use 'components/prose-paragraph';
 
 @layer prose {
   .prose {
@@ -12,7 +13,7 @@
       margin-block-start: space('m');
     }
 
-    :where(h2 + *, h3 + *, h4 + *) {
+    :where(h1 + *, h2 + *, h3 + *, h4 + *, h5 + *, h6 + *) {
       margin-block-start: space('s');
     }
 

@@ -10,6 +10,8 @@ export interface SectionProps {
      * matching key of $container-widths in tools/_layout.scss.
      */
     width?: 'fluid' | 'prose' | 'content' | 'wide'
+    /** Remove the left and right padding, so the content lines up with the page edges. Defaults to false. */
+    flush?: boolean
     /** Space token for the gap between children. Defaults to `m`. */
     gap?: SpaceToken
     /** Background colour: a theme colour (e.g. 'surface-sunken', 'primary-subtle') or a hex string. Without it, no background is set. */

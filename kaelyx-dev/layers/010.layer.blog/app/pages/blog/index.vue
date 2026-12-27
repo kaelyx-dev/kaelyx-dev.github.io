@@ -15,7 +15,7 @@
     />
   </BaseColumn>
   <BaseColumn>
-    <BlogList class="blog-filter-results" :posts="filteredPosts" />
+    <BlogList title="" class="blog-filter-results" :posts="filteredPosts" />
   </BaseColumn>
 </template>
 
