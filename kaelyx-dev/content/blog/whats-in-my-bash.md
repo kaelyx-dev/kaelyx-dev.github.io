@@ -3,7 +3,7 @@ title: "Whats in my bash?"
 description: "A short explanation of wsl-kit, my bash commands"
 date: 2026-12-27
 category: "Tech"
-tags: [software, linux, programming]
+tags: [linux, cli]
 ---
 
 ## What is Bash?

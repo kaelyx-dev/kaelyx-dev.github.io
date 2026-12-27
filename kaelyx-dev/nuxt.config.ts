@@ -3,9 +3,13 @@ import { fileURLToPath } from 'node:url'
 import  fs  from 'node:fs'
 import path from 'node:path'
 import type { Nuxt } from 'nuxt/schema'
+import { parseConf } from './modules/000.module.kv/runtime/parse'
 
 const isDev = process.env.NODE_ENV === 'development'
 const DEVELOPMENT_LAYERS_DIR = fileURLToPath(new URL('./layers_dev', import.meta.url))
+
+/** Site details from config/site.conf, so the sitemap, robots.txt and RSS feed share one URL. */
+const siteConf = parseConf(fs.readFileSync(new URL('./config/site.conf', import.meta.url), 'utf8'))
 
 const loadDevelopmentLayers = () => {
   if(!isDev || !fs.existsSync(DEVELOPMENT_LAYERS_DIR)) return []
@@ -32,8 +36,21 @@ export default defineNuxtConfig({
     watchLocalLayers,
     '@nuxt/content',
     '@nuxt/image', 
-    '@nuxt/scripts'
+    '@nuxt/scripts',
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap'
   ],
+  site: {
+    url: siteConf['site.url'],
+    name: siteConf['site.name']
+  },
+  // Pages are found by the crawler. Layers add their own entries through sitemap.sources in their nuxt.config.ts
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/sitemap.xml', '/robots.txt']
+    }
+  },
   content: {
     experimental: { sqliteConnector: 'native' }
   },

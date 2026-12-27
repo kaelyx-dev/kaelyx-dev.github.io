@@ -19,6 +19,10 @@ export default defineNuxtConfig({
     routeRules: {
         '/feed': { redirect: { to: '/feed.xml', statusCode: 301 } }
     },
+    // Served by server/routes/__sitemap__/blog.ts
+    sitemap: {
+        sources: ['/__sitemap__/blog']
+    },
     nitro: {
         prerender: {
             routes: ['/feed.xml', '/feed']

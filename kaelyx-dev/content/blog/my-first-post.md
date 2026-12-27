@@ -3,7 +3,7 @@ title: "Hello World"
 description: "An introduction to this site, me and the things I do."
 date: 2026-12-27
 category: "IRL"
-tags: [personal]
+tags: [personal, opinion]
 ---
 ## An Introduction
 I go by Kaelyx online. I feel as if I’m always on the next hobby before solving the previous one. Welcome to my website, my corner of the internet.

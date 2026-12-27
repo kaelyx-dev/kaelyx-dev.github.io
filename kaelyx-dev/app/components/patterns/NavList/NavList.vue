@@ -1,9 +1,18 @@
 <template>
     <ul
         v-if="props.items.length > 0"
-        :class="['nav-list', `nav-list--level-${props.level}`, `nav-list--${mode}`]"
+        :class="[
+            'nav-list',
+            `nav-list--level-${props.level}`,
+            `nav-list--${mode}`,
+            { [`nav-list--gap-${props.gap}`]: props.gap },
+        ]"
     >
-        <template v-for="item in props.items" :key="item.id">
+        <template v-for="(item, index) in props.items" :key="item.id">
+            <li v-if="props.separator && index > 0" class="nav-list__separator" aria-hidden="true">
+                {{ props.separator }}
+            </li>
+
             <BaseDropdown
                 v-if="hasChildren(item)"
                 as="li"

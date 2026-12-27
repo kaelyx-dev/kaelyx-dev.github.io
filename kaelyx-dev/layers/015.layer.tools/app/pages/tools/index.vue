@@ -23,7 +23,7 @@ definePageMeta({
   NavigationMeta: {
     visible: {
       header: true,
-      footer: true
+      footer: false
     },
     order: 5,
   }

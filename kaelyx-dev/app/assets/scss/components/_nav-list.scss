@@ -9,6 +9,11 @@
     list-style: none;
   }
 
+  .nav-list__separator {
+    color: theme.colour(text-subtle);
+    user-select: none;
+  }
+
   .nav-list__item {
     display: flex;
     flex-direction: column;
@@ -41,5 +46,10 @@
   .nav-list--level-1 .nav-list {
     @include stack('s');
     align-items: flex-start;
+  }
+
+  // Set by the gap prop, e.g. .nav-list--gap-m. Last, so it overrides the default gaps above.
+  .nav-list {
+    @include spaces(gap, 'gap-');
   }
 }

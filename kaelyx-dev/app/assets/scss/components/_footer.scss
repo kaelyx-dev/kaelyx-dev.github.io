@@ -3,9 +3,24 @@
 
 // AppFooter: app/components/app/Footer.
 @layer components {
-  .app-footer {
+  
+  .app-footer {  
     @include container(wide);
     padding-block: space('m');
     color: theme.colour(text-muted);
+
+    // Links set their own colour, so they do not inherit the one above. BaseAction reads these instead.
+    .nav-list__item {
+      --action--text-color: #{theme.colour(text-subtle)};
+      --action--text-hover-color: #{theme.colour(text-muted)};
+      --action--link-color: #{theme.colour(text-subtle)};
+      --action--link-hover-color: #{theme.colour(text-muted)};
+    }
+    
+    // The current page, or a parent of it. Only the item's own link or toggle is styled, not its sub-menu.
+    .nav-list__item--active> :is(.action, .dropdown__trigger) {
+      color: theme.colour(text-subtle);
+      text-decoration: none;
+    }
   }
 }

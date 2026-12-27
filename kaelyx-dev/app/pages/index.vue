@@ -15,7 +15,7 @@ definePageMeta({
     order: 0,
     visible: {
       header: true,
-      footer: true
+      footer: false
     }
   }
 })

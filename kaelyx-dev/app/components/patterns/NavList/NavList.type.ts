@@ -1,3 +1,5 @@
+import type { SpaceToken } from '#layers/base/shared/types/style.types'
+
 export interface NavListProps {
     items: NavigationNode[]
     /** Nesting depth, 0 for the top-level list. Set by NavList itself for child lists. */
@@ -14,4 +16,14 @@ export interface NavListProps {
      * its parent is still marked active when the current page is inside it. Passed down to child lists.
      */
     activeExclude?: string[]
+    /**
+     * Text shown between items, e.g. '|' or '/'. Hidden from screen readers. Without it, no separator is
+     * shown. Only applies to this list, not its sub-menus.
+     */
+    separator?: string
+    /**
+     * Space token for the gap between items, and on each side of a separator. Defaults to `xs-s`.
+     * Only applies to this list, not its sub-menus.
+     */
+    gap?: SpaceToken
 }
