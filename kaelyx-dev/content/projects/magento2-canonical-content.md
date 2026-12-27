@@ -8,3 +8,5 @@ additional_info:
   repository: "https://github.com/kaelyx-dev/magento2-configurable-csp"
   license: "MIT"
 ---
+
+This Magento Module allows for users to set custom pages, categories and products in Magento 2 as the canonical URL. Extending this ability from just basic content pages.

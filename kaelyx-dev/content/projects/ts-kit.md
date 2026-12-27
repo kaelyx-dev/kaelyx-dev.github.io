@@ -12,3 +12,4 @@ additional_info:
 ---
 
 Ts-kit is a TypeScript utility library that provides a collection of helpful functions and types to streamline development with TypeScript.
+This library contains types and functions that I use on a daily basis across many different projects. It felt easier consolidating them into one NPM package then having to implement them again and again, risking drift, bugs and having to start from scratch each time.

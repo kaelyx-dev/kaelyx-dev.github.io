@@ -8,3 +8,5 @@ additional_info:
   repository: "https://github.com/kaelyx-dev/magento2-configurable-csp"
   license: "MIT"
 ---
+
+This magento module moves some CSP controls into the CMS / Admin panel so that manging CSP Permissions for third-party applications becomes easier to manage and configurable.
