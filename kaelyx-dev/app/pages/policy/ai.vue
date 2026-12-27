@@ -5,6 +5,8 @@
 
 definePageMeta({
     name: "AI Policy",
+    title: 'AI Policy',
+    description: 'How Kaelyx approaches the use of generative AI in personal projects and professional work.',
     NavigationMeta: {
         label: "AI Policy",
         visible: {

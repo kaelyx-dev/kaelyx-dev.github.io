@@ -42,7 +42,8 @@ export default defineNuxtConfig({
   ],
   site: {
     url: siteConf['site.url'],
-    name: siteConf['site.name']
+    name: siteConf['site.name'],
+    trailingSlash: true
   },
   // Pages are found by the crawler. Layers add their own entries through sitemap.sources in their nuxt.config.ts
   nitro: {

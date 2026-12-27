@@ -20,6 +20,7 @@
 
 definePageMeta({
   name: useTools().TOOLS_ROUTE_NAME,
+  description: 'Free online developer tools.',
   NavigationMeta: {
     visible: {
       header: true,

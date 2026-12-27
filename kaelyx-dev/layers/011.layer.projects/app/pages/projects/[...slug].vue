@@ -65,6 +65,10 @@ if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
+useSeoMeta({
+  title: () => project.value?.name,
+  description: () => project.value?.description
+})
 
 definePageMeta({
   NavigationMeta: {

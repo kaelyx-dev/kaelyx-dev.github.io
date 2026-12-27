@@ -5,6 +5,7 @@
     :to="props.href"
     :target="props.target"
     :external="props.external"
+    :trailing-slash="trailingSlash"
     :title="props.tooltip"
     :style="styles"
   >
@@ -21,11 +22,19 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue'
+import { isFilePath } from '#layers/base/shared/utils/path'
 import { type ActionHandler, type ActionProps } from './Action.type';
 
 const props = withDefaults(defineProps<ActionProps>(), {
   type: 'text',
   iconPosition: 'left'
+})
+
+/** Page links end in a slash to match how pages are served. Links to files and other sites are left as written. */
+const trailingSlash = computed<'append' | undefined>(() => {
+  const { href } = props
+  if (typeof href !== 'string') return 'append'
+  return href.startsWith('/') && !isFilePath(href) ? 'append' : undefined
 })
 
 /**

@@ -7,7 +7,7 @@ tags: [linux, cli]
 ---
 
 ## What is Bash?
-To people reading this who are unfamiliar around the Command Line and Linux, Bash, short for **B**orne-**A**gain **Sh**ell, is a popular command-line shell and scripting language for unix-like systems. Used by many Linux distrobutions as their default shell. Shell in this context is just program that reads and runs your commands. W3Schools points out that in [Bash vs. Bash Shell](https://www.w3schools.com/bash/bash_intro.php#:~:text=Shell%20vs.%20Bash%20Shell), Bash is often what people mean by default when they mention a shell.
+To people reading this who are unfamiliar around the Command Line and Linux, Bash, short for **B**orne-**A**gain **Sh**ell, is a popular command-line shell and scripting language for unix-like systems. Used by many Linux distributions as their default shell. Shell in this context is just program that reads and runs your commands. W3Schools points out that in [Bash vs. Bash Shell](https://www.w3schools.com/bash/bash_intro.php#:~:text=Shell%20vs.%20Bash%20Shell), Bash is often what people mean by default when they mention a shell.
 
 This will be updated as I change my setup, feel free to keep coming back to see what i've changed.
 

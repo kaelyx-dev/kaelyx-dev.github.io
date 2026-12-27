@@ -10,6 +10,8 @@
 
 definePageMeta({
     name: 'Reading list',
+    title: 'Reading list',
+    description: 'Books Kaelyx is reading, has read or plans to read.',
     NavigationMeta: {
         label: 'Reading list',
         parent: 'More'

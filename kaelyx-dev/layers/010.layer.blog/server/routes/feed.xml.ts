@@ -1,6 +1,7 @@
 import { Feed } from 'feed'
 import { queryCollection } from '@nuxt/content/server'
 import { formatCopyrightText } from '#layers/content/shared/utils/copyright'
+import { toPagePath } from '#layers/base/shared/utils/path'
 import { BLOG_RSS_FEED_PATH, resolveBlogFeedDetails } from '#layers/blog/shared/utils/feed'
 
 /**
@@ -41,11 +42,11 @@ export default defineEventHandler(async (event) => {
     for (const post of posts) {
         const url = `${siteUrl}${post.path}`
         feed.addItem({
+            // No trailing slash, as changing an ID makes feed readers show the post again
             id: url,
             title: post.title,
-            link: url,
+            link: toPagePath(url),
             description: post.description,
-            // Nuxt Content stores dates as strings in SQLite, so convert back to a Date
             date: new Date(post.date),
             category: [
                 ...(post.category ? [{ name: post.category }] : []),

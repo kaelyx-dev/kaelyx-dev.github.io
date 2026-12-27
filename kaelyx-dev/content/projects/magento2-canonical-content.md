@@ -5,7 +5,7 @@ tags: ["Magento", "Plugin"]
 promoted: false
 
 additional_info:
-  repository: "https://github.com/kaelyx-dev/magento2-configurable-csp"
+  repository: "https://github.com/kaelyx-dev/magento2-canonical-content"
   license: "MIT"
 ---
 

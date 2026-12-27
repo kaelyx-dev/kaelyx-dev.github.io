@@ -1,16 +1,9 @@
 # Todo
 
-* Blog Promoted List
-* Blog Recent List
-* Theme Recolouring
-
-* Make some blog posts
-* Populate projects
 * Populate links
 * figure out the social links
-* set up anonymous site analytics
-* test rss feed
-
+* More tools
+* Do more on the SEO pass
 
 ## Tool Ideas
 
@@ -61,3 +54,12 @@
 * From inside a StyleSmuggled Server
 * OpSec in the modern age
 * Adversarial prompting our own Agents for improved responses (the canary in the coal mine)
+
+## SEO Pass
+* Add content to tool and project pages
+* Improve descriptions
+* OpenGraph and Structured Data automation
+* Automated SEO Checks as a npm command
+* Add Links to links page 
+* Fix typos
+* Look at heading level skips

@@ -12,6 +12,7 @@
 
 definePageMeta({
   name: useProjects().PROJECT_ROUTE_NAME,
+  description: 'Personal projects by Kaelyx.',
   NavigationMeta: {
     order: 2,
     visible: {
