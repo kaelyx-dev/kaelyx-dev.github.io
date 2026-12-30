@@ -10,12 +10,18 @@ const props = withDefaults(defineProps<ShareProps>(), {
     tooltip: 'Share this page'
 })
 
+const interactive = useInteractive()
+const toast = useToast()
+
 const handleShareClick = async () => {
-    useInteractive().nativeShare(
-        useInteractive().createNativeShareObject({
+    const result = await interactive.nativeShare(
+        interactive.createNativeShareObject({
             text: props.text,
         })
     )
+
+    if (result === 'copied') toast.success('Link copied to clipboard.', { duration: 5000 })
+    if (result === 'failed') toast.error('Could not share or copy the link. Your browser may not allow it.')
 }
 
 </script>

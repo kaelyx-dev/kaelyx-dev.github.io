@@ -1,6 +1,6 @@
 import {
   defineNuxtModule, addTemplate, addTypeTemplate, addServerTemplate, addNitroPlugin, addPlugin,
-  addImports, addComponent, createResolver, getLayerDirectories, useLogger,
+  addImports, createResolver, getLayerDirectories, useLogger,
 } from '@nuxt/kit'
 import { readFile, readdir } from 'node:fs/promises'
 import { basename, dirname, relative, resolve } from 'pathe'
@@ -208,8 +208,6 @@ export default defineNuxtModule({
       ...['ThemeName', 'ThemeMeta', 'ThemeRole', 'ThemeScheme'].map(name => ({ name, from: '#themes', type: true })),
     ])
 
-    addComponent({ name: 'ThemeSwitcher', filePath: r('./runtime/ThemeSwitcher.vue') })
-    addComponent({ name: 'SystemThemeSwitcher', filePath: r('./runtime/SystemThemeSwitcher.vue') })
-    addComponent({ name: 'ThemeToggle', filePath: r('./runtime/ThemeToggle.vue') })
+    // The theme controls (ThemeToggle, ThemeSwitcher) are in layers/003.layer.features, as they use base and form
   },
 })

@@ -18,6 +18,9 @@ export type NativeShareObject = {
     url: string
 }
 
+/** What happened after useInteractive().nativeShare. */
+export type NativeShareResult = 'shared' | 'cancelled' | 'copied' | 'failed'
+
 /** Browsing context for a link, as in the HTML `target` attribute. */
 export type NavigationTarget = '_blank' | '_self' | '_parent' | '_top'
 

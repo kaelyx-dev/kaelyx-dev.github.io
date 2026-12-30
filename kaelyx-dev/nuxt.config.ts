@@ -6,15 +6,17 @@ import type { Nuxt } from 'nuxt/schema'
 import { parseConf } from './modules/000.module.kv/runtime/parse'
 
 const isDev = process.env.NODE_ENV === 'development'
+const LAYERS_DIR = fileURLToPath(new URL('./layers', import.meta.url))
 const DEVELOPMENT_LAYERS_DIR = fileURLToPath(new URL('./layers_dev', import.meta.url))
 
 /** Site details from config/site.conf, so the sitemap, robots.txt and RSS feed share one URL. */
 const siteConf = parseConf(fs.readFileSync(new URL('./config/site.conf', import.meta.url), 'utf8'))
 
-const loadDevelopmentLayers = () => {
-  if(!isDev || !fs.existsSync(DEVELOPMENT_LAYERS_DIR)) return []
-  return fs.readdirSync(DEVELOPMENT_LAYERS_DIR)
-    .map(layer => path.join(DEVELOPMENT_LAYERS_DIR, layer))
+/** Lists the layer folders in a directory, highest number first, as Nuxt expects highest priority first. */
+const listLayers = (dir: string) => {
+  if(!fs.existsSync(dir)) return []
+  return fs.readdirSync(dir)
+    .map(layer => path.join(dir, layer))
     .filter(layerPath => fs.statSync(layerPath).isDirectory())
     .sort()
     .reverse()
@@ -32,6 +34,9 @@ const watchLocalLayers = (_options: unknown, nuxt: Nuxt) => {
 }
 
 export default defineNuxtConfig({
+  // Nuxt finds these by itself, but a layer's own `extends` can then move a low layer above a higher one.
+  // Listing them here keeps priority in folder number order.
+  extends: listLayers(LAYERS_DIR),
   modules: [
     watchLocalLayers,
     '@nuxt/content',
@@ -86,6 +91,6 @@ export default defineNuxtConfig({
   },
   
   $development : {
-    extends: loadDevelopmentLayers()
+    extends: isDev ? listLayers(DEVELOPMENT_LAYERS_DIR) : []
   }
 })

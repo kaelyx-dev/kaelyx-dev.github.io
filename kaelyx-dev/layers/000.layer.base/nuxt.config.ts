@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url'
  * and element defaults, and generic shared types. As the first layer in ~~/layers it has the lowest
  * priority, so any other layer or the root app can override a file here by adding one with the same name.
  *
- * Layers that use it should say so with `extends: ['~~/layers/000.layer.base']`.
+ * Layers that use it should say so with `extends: ['../000.layer.base']`. The path is relative to the
+ * layer itself, as `~~` always points at the root project.
  *
  * Named `base`, so its shared types import as `#layers/base/shared/types/*`.
  */

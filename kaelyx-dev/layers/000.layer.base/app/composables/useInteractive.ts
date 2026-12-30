@@ -79,23 +79,24 @@ export const useInteractive = () => {
         })
     }
 
-    const nativeShare = (shareObject: NativeShareObject, failoverToClipboard: boolean = true) => {
+    /**
+     * Opens the native share sheet, or copies the link where sharing is not available or fails.
+     * Shows no message itself, so the caller can use the result to tell the user what happened.
+     *
+     * @returns `shared`, `cancelled` if the user closed the sheet, `copied`, or `failed`.
+     */
+    const nativeShare = async (shareObject: NativeShareObject): Promise<NativeShareResult> => {
         if (canNativeShare(shareObject)) {
             try {
-                navigator.share(shareObject)
-                return
+                await navigator.share(shareObject)
+                return 'shared'
             } catch (error) {
+                if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled'
                 console.error('Error occurred while sharing:', error)
             }
         }
 
-        if (failoverToClipboard) {
-            if (shareObject.url) copyToClipboard(shareObject.url)
-            else copyCurrentUrlToClipboard()
-            useToast().info('Link copied to clipboard.', { duration: 5000 })
-        } else {
-            alert('Sharing is not supported on this device. Please copy the link manually. Apologies for the inconvenience.')
-        }
+        return await copyUrlToClipboard(shareObject.url) ? 'copied' : 'failed'
     }
 
     const canNativeShare = (shareObject?: NativeShareObject) => {

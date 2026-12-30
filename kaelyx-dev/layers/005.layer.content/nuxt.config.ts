@@ -8,5 +8,5 @@ import { fileURLToPath } from 'node:url'
 export default defineNuxtConfig({
     $meta: { name: 'content' },
     css: [fileURLToPath(new URL('./app/assets/scss/prose.scss', import.meta.url))],
-    extends: ['~~/layers/000.layer.base']
+    extends: ['../000.layer.base']
 })
