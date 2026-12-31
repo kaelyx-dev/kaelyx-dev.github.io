@@ -84,6 +84,10 @@ export const useBlog = () => {
     const getPromotedPosts = (options?: BlogPostLookupOptions) =>
         fetchPosts('promoted', options, query => query.where('promoted', '=', true).order('date', 'DESC'))
 
+    /** Gets posts with `pinned: true` in their front matter, newest first. */
+    const getPinnedPosts = (options?: BlogPostLookupOptions) =>
+        fetchPosts('pinned', options, query => query.where('pinned', '=', true).order('date', 'DESC'))
+
     /** Gets posts, newest first. */
     const getRecentPosts = (options?: BlogPostLookupOptions) =>
         fetchPosts('recent', options, query => query.order('date', 'DESC'))
@@ -354,6 +358,7 @@ export const useBlog = () => {
         showDrafts,
         getPosts,
         getPromotedPosts,
+        getPinnedPosts,
         getRecentPosts,
         getBlogRoot,
         createSearchAndFilterState,

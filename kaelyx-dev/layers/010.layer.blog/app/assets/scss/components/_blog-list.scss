@@ -1,0 +1,17 @@
+// BlogList: layers/010.layer.blog/app/components/Blog/List.
+@layer components {
+  // Set by the maxWidthDivisor prop when a line has too few posts to fill the row. The list is
+  // narrowed, not the posts, so the BaseRow grid still shares the space between them.
+  .blog-list--capped {
+    // Row width below which only one post fits on a line
+    --blog-list-single: calc(2 * var(--base-row-min-item) + var(--base-row-gap));
+
+    // The largest of: the capped share of the row, the least width that keeps the posts on one
+    // line, and, on narrow screens only, a very large value that removes the cap.
+    max-inline-size: max(
+      (100% + var(--base-row-gap)) * var(--blog-list-per-line) / var(--blog-list-divisor) - var(--base-row-gap),
+      (var(--base-row-min-item) + var(--base-row-gap)) * var(--blog-list-per-line) - var(--base-row-gap),
+      (var(--blog-list-single) - 100%) * 999
+    );
+  }
+}
