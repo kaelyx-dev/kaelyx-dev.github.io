@@ -1,0 +1,67 @@
+@use '@themes/api' as theme;
+@use '@styles/tools' as *;
+
+// Source shortcode and list: layers/005.layer.content/app/components/content/shortcodes/ContentSource and
+// ContentSourceList.
+@layer components {
+  .content-source {
+    &__numbers {
+      margin-inline-start: 0.1em;
+      font-size: 0.7em;
+      // Stops the raised numbers pushing lines apart
+      line-height: 0;
+    }
+
+    &__link {
+      color: theme.colour(primary);
+      text-decoration: none;
+      white-space: nowrap;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+
+    &__missing {
+      color: theme.colour(danger);
+    }
+  }
+
+  .content-source-list {
+    display: grid;
+    gap: space('2xs');
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+      display: grid;
+      grid-template-columns: minmax(2.5em, max-content) 1fr;
+      margin: 0;
+    }
+
+    &__reference {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    &__link {
+      color: theme.colour(primary);
+      text-underline-offset: 0.2em;
+    }
+
+    &__backlinks {
+      display: inline-flex;
+      gap: space('2xs');
+      margin-inline-start: space('2xs');
+    }
+  }
+
+  // Shows where a source link has landed
+  .content-source:target,
+  .content-source-list__item:target {
+    outline: 2px solid theme.colour(accent);
+    outline-offset: 0.2em;
+  }
+}

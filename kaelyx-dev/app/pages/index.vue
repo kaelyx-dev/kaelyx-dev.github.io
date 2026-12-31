@@ -2,7 +2,7 @@
   <BaseText component="h1" text="Hello World!" />
   <ContentBlock slug="welcome" tag="section" />
   <FeaturesSocialList />
-  <BlogList title="Recent Posts" :posts="recentPosts ?? []" :columns="3" />
+  <BlogList title="Recent Posts" :posts="recentPosts ?? []" :columns="3" :limit="3" />
   <ProjectsList title="Promoted Projects" :projects="promotedProjects ?? []" :columns="3" :limit="3" />
 </template>
 
