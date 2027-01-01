@@ -25,7 +25,11 @@ export default defineNuxtPlugin(() => {
             const meta = router.currentRoute.value.meta
             return (meta.title ?? meta.name) as string | undefined
         },
-        titleTemplate: (title) => (title ? `${title} | Kaelyx` : 'Kaelyx')
+        titleTemplate: (title) => {
+            const siteName = kv.get('site.name')
+            if (!title) return siteName ?? null
+            return siteName ? `${title} | ${siteName}` : title
+        },
     })
 
     useSeoMeta({

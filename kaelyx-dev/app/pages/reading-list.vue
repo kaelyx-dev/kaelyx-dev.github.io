@@ -11,11 +11,16 @@
 definePageMeta({
     name: 'Reading list',
     title: 'Reading list',
-    description: 'Books Kaelyx is reading, has read or plans to read.',
     NavigationMeta: {
         label: 'Reading list',
         parent: 'More'
     }
+})
+
+// Set here as useKv() cannot be used inside definePageMeta
+const siteName = useKv().get('site.name')
+useSeoMeta({
+    description: `Books ${siteName} is reading, has read or plans to read.`
 })
 
 </script>

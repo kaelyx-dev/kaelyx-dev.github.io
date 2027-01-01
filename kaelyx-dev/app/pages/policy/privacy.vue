@@ -6,7 +6,6 @@
 definePageMeta({
     name: "Privacy Policy",
     title: 'Privacy Policy',
-    description: 'How kaelyx handles your data. The site collects no data and uses no analytics or tracking.',
     NavigationMeta: {
         label: "Privacy Policy",
         visible: {
@@ -14,6 +13,12 @@ definePageMeta({
             header: false
         }
     }
+})
+
+// Set here as useKv() cannot be used inside definePageMeta
+const siteName = useKv().get('site.name')
+useSeoMeta({
+    description: `How ${siteName} handles your data. The site collects no data and uses no analytics or tracking.`
 })
 
 </script>

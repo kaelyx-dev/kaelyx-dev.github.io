@@ -23,7 +23,6 @@
 
 definePageMeta({
   name: useBlog().BLOG_ROUTE_NAME,
-  description: 'Blog posts by Kaelyx.',
   NavigationMeta: {
     order: 3,
     visible: {
@@ -31,6 +30,12 @@ definePageMeta({
       footer: false
     }
   }
+})
+
+// Set here as useKv() cannot be used inside definePageMeta
+const siteName = useKv().get('site.name')
+useSeoMeta({
+  description: `Blog posts by ${siteName}.`
 })
 
 const { data: posts } = await useBlog().getPosts()

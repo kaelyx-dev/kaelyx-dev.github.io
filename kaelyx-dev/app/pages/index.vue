@@ -14,8 +14,6 @@ const { data: promotedPosts } = await useBlog().getPromotedPosts()
 const { data: promotedProjects } = await useProjects().getPromotedProjects()
 definePageMeta({
   name: 'Home',
-  title: 'Full Stack Developer in Newcastle upon Tyne',
-  description: 'Kaelyx is a full stack software developer based in Newcastle upon Tyne. Browse projects, blog posts and free developer tools.',
   NavigationMeta: {
     order: 0,
     visible: {
@@ -23,6 +21,12 @@ definePageMeta({
       footer: false
     }
   }
+})
+
+// Set here as useKv() cannot be used inside definePageMeta
+const siteName = useKv().get('site.name')
+useSeoMeta({
+  description: `${siteName} is a full stack software developer based in Newcastle upon Tyne. Browse projects, blog posts and free developer tools.`
 })
 
 </script>

@@ -18,7 +18,7 @@ export interface BlogFeedDetails {
  */
 export const resolveBlogFeedDetails = (get: (key: string) => unknown): BlogFeedDetails => {
     const text = (key: string) => String(get(key) ?? '').trim()
-    const fallback = `${text('site.name') || 'Kaelyx'} Blog`
+    const fallback = `${text('site.name')} Blog`
     return {
         title: text('blog.feed.title') || fallback,
         description: text('blog.feed.description') || fallback,
