@@ -1,7 +1,7 @@
 ---
 title: "Using multiplayer techniques to hide lag in web-to-print sites"
 description: "Learning how multiplayer games hide lag through server authoritative reconcilliation and client side prediction and exploring how this can be applied to slow web requests to improve user experience."
-date: 2026-12-30
+date: 2027-01-01
 category: development
 tags: [web, performance, ux]
 
