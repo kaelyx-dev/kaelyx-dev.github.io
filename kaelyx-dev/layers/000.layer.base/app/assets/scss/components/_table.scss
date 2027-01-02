@@ -9,6 +9,11 @@
         th,
         td {
             vertical-align: middle;
+
+            // BaseTable sets the gap from its `gap` prop. Plain tables, such as those from Markdown, use the default.
+            &:not(:last-child) {
+                padding-inline-end: var(--table-column-gap, #{space('s')});
+            }
         }
 
         th {
@@ -50,12 +55,6 @@
 
         &--plain {
             --table-row-stripe-background: transparent;
-        }
-
-        &__table {
-            :is(th, td):not(:last-child) {
-                padding-inline-end: var(--table-column-gap);
-            }
         }
 
         &__caption {

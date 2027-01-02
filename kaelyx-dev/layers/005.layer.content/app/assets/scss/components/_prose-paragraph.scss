@@ -9,5 +9,10 @@
     &:last-child {
       margin-block-end: 0;
     }
+
+    // Tables have no margin of their own, so a paragraph straight after one adds the space.
+    table + & {
+      margin-block-start: space('s');
+    }
   }
 }
